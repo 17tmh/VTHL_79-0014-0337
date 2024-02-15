@@ -22,6 +22,9 @@
 #include "stm32g0xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
+#include "adc.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -147,11 +150,17 @@ void TIM14_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM14_IRQn 0 */
 
-	HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
+  HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
 
   /* USER CODE END TIM14_IRQn 0 */
   HAL_TIM_IRQHandler(&htim14);
   /* USER CODE BEGIN TIM14_IRQn 1 */
+
+  HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
+  adc0();
+  adc1();
+  adc2();
+  HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
 
   /* USER CODE END TIM14_IRQn 1 */
 }

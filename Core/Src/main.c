@@ -24,7 +24,12 @@
 
 #include "string.h"
 #include "stdio.h"
+
+#include "TimerInfo.h"
+#include "float_helper.h"
 #include "stopwatch_helper.h"
+
+#include "adc.h"
 
 /* USER CODE END Includes */
 
@@ -102,11 +107,20 @@ int main(void)
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
 
-  HAL_TIM_Base_Start_IT(&htim14);
+  InitStopWatchHelper();
 
   uint8_t buffer[128] = "start\n";
   HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 
+
+  uint32_t CalibrationValue = 0;
+  if(HAL_OK == HAL_ADCEx_Calibration_Start(&hadc1))
+  {
+	  CalibrationValue = HAL_ADCEx_Calibration_GetValue(&hadc1);
+  }
+  UNUSED(CalibrationValue);
+
+  HAL_TIM_Base_Start_IT(&htim14);
 
   /* USER CODE END 2 */
 
@@ -114,13 +128,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-//	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n", adcData[0],adcData[1],adcData[2]);
-
-	  sprintf((char*)buffer, "test\n");
-
+	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n", adcData[0],adcData[1],adcData[2]);
 	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
-
 	  HAL_Delay(100);
 
     /* USER CODE END WHILE */
@@ -278,6 +287,20 @@ static void MX_TIM14_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN TIM14_Init 2 */
+
+  float tickFreq_MHz;
+  float tickTime_us;
+  float overflowFreq_MHz;
+  float overflowTime_us;
+
+  GetTimerInfo(MHZ_AND_US, htim14.Init.Prescaler, htim14.Init.Period,
+               &tickFreq_MHz, &tickTime_us, &overflowFreq_MHz, &overflowTime_us);
+
+  float epsilon = 1.0e-05f;
+  assert(FloatsAreClose(tickFreq_MHz, 1.0, epsilon));
+  assert(FloatsAreClose(tickTime_us, 1.0, epsilon));
+  assert(FloatsAreClose(overflowFreq_MHz, 5. * 1e-3, epsilon));
+  assert(FloatsAreClose(overflowTime_us, 200., epsilon));
 
   /* USER CODE END TIM14_Init 2 */
 
