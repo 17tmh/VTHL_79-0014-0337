@@ -22,6 +22,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include "string.h"
+#include "stdio.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -100,12 +103,25 @@ int main(void)
 
   HAL_TIM_Base_Start_IT(&htim14);
 
+  uint8_t buffer[128] = "start\n";
+  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
+//	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n", adcData[0],adcData[1],adcData[2]);
+
+	  sprintf((char*)buffer, "test\n");
+
+	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+
+	  HAL_Delay(100);
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
