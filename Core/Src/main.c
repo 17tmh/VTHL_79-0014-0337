@@ -24,6 +24,7 @@
 
 #include "string.h"
 #include "stdio.h"
+#include "stopwatch_helper.h"
 
 /* USER CODE END Includes */
 
