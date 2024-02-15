@@ -147,6 +147,8 @@ void TIM14_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM14_IRQn 0 */
 
+	HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
+
   /* USER CODE END TIM14_IRQn 0 */
   HAL_TIM_IRQHandler(&htim14);
   /* USER CODE BEGIN TIM14_IRQn 1 */
