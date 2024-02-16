@@ -31,6 +31,7 @@
 #include "task_helper.h"
 #include "default_task.h"
 #include "uart.h"
+#include "Hs2DigitalIn.h"
 
 /* USER CODE END Includes */
 
@@ -103,6 +104,9 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+
+  Hs2DInInit();
+
 //  MX_USART1_UART_Init();
   uart_init();
 //  MX_TIM14_Init();
@@ -129,6 +133,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  Hs2DInUpdate();
+
 	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n",
 		adc_get_ain0(),
 		adc_get_ain1(),
@@ -385,13 +391,18 @@ static void MX_GPIO_Init(void)
                           |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
                           |BOOST0_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : DIN0_Pin DIN1_Pin DIN2_Pin DIN3_Pin
-                           DIN4_Pin DIN5_Pin PGOOD_Pin */
-  GPIO_InitStruct.Pin = DIN0_Pin|DIN1_Pin|DIN2_Pin|DIN3_Pin
-                          |DIN4_Pin|DIN5_Pin|PGOOD_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+//  /*Configure GPIO pins : DIN0_Pin DIN1_Pin DIN2_Pin DIN3_Pin
+//                           DIN4_Pin DIN5_Pin PGOOD_Pin */
+//  GPIO_InitStruct.Pin = DIN0_Pin|DIN1_Pin|DIN2_Pin|DIN3_Pin
+//                          |DIN4_Pin|DIN5_Pin|PGOOD_Pin;
+//  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+//  GPIO_InitStruct.Pull = GPIO_NOPULL;
+//  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    GPIO_InitStruct.Pin = PGOOD_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /*Configure GPIO pins : DOUT0_Pin DOUT1_Pin BOOST1_Pin BOOST2_Pin
                            BOOST3_Pin N_ENABLEBOOST_Pin DOUT2_Pin DOUT3_Pin
