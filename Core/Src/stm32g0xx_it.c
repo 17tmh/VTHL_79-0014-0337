@@ -59,6 +59,7 @@ static uint32_t GetBreakTime();
 static void turn_100V_on(uint32_t output);
 static void turn_24V_on(uint32_t output);
 static void turn_off(uint32_t output);
+static void Write_4567();
 
 /* USER CODE END 0 */
 
@@ -204,6 +205,8 @@ void TIM14_IRQHandler(void)
   	slotCounter++;
   }
 
+  Write_4567();
+
   /* USER CODE END TIM14_IRQn 0 */
   HAL_TIM_IRQHandler(&htim14);
   /* USER CODE BEGIN TIM14_IRQn 1 */
@@ -218,6 +221,46 @@ void TIM14_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+
+
+static void Write_4567()
+{
+	if(HAL_GPIO_ReadPin(DOUT0_GPIO_Port, DOUT0_Pin) || HAL_GPIO_ReadPin(DIN2_GPIO_Port, DIN2_Pin))
+	{
+		HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, SET);
+	}
+	else
+	{
+		HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, RESET);
+	}
+
+	if(HAL_GPIO_ReadPin(DOUT1_GPIO_Port, DOUT1_Pin) || HAL_GPIO_ReadPin(DIN3_GPIO_Port, DIN3_Pin))
+	{
+		HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, SET);
+	}
+	else
+	{
+		HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, RESET);
+	}
+
+	if(HAL_GPIO_ReadPin(DOUT2_GPIO_Port, DOUT2_Pin) || HAL_GPIO_ReadPin(DIN4_GPIO_Port, DIN4_Pin))
+	{
+		HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, SET);
+	}
+	else
+	{
+		HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, RESET);
+	}
+
+	if(HAL_GPIO_ReadPin(DOUT3_GPIO_Port, DOUT3_Pin) || HAL_GPIO_ReadPin(DIN5_GPIO_Port, DIN5_Pin))
+	{
+		HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, SET);
+	}
+	else
+	{
+		HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, RESET);
+	}
+}
 
 static uint32_t GetBreakTime()
 {
