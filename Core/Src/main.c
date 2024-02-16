@@ -127,7 +127,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n", adcData[0],adcData[1],adcData[2]);
+	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n",
+		adc_get_ain0(),
+		adc_get_ain1(),
+		adc_get_ain2()
+	  );
 	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 
 	  test_StartStopwatchCoarse1();

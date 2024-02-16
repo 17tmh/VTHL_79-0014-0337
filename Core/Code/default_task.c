@@ -23,9 +23,7 @@ void default_task()
 
     test_pin1_toggle();
     test_StartStopwatchFine1();
-    adc0();
-    adc1();
-    adc2();
+    adc_run();
     test_pin1_toggle();
     test_StopStopwatchFine1();
 

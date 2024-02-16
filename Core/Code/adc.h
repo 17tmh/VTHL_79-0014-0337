@@ -3,14 +3,11 @@
 
 #include <stdint.h>
 
-extern uint32_t adcData[3];
-
-void adc_init();
-
-void adc_calibrate();
-
-void adc0();
-void adc1();
-void adc2();
+void     adc_init();
+void     adc_calibrate();
+void     adc_run();
+uint32_t adc_get_ain0();
+uint32_t adc_get_ain1();
+uint32_t adc_get_ain2();
 
 #endif /* CODE_ADC_H_ */

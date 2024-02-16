@@ -2,9 +2,12 @@
 #include "stm32g0xx_hal.h"
 #include "main.h"
 
-uint32_t adcData[3];
-
+static uint32_t          adcData[3];
 static ADC_HandleTypeDef hadc1;
+
+static void adc0();
+static void adc1();
+static void adc2();
 
 void adc_init()
 {
@@ -87,7 +90,29 @@ void adc_calibrate()
     UNUSED(CalibrationValue);
 }
 
-void adc0()
+void adc_run()
+{
+    adc0();
+    adc1();
+    adc2();
+}
+
+uint32_t adc_get_ain0()
+{
+    return adcData[0];
+}
+
+uint32_t adc_get_ain1()
+{
+    return adcData[1];
+}
+
+uint32_t adc_get_ain2()
+{
+    return adcData[2];
+}
+
+static void adc0()
 {
     HAL_ADC_Start(&hadc1);
     if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
@@ -96,7 +121,7 @@ void adc0()
     }
 }
 
-void adc1()
+static void adc1()
 {
     HAL_ADC_Start(&hadc1);
     if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
@@ -105,7 +130,7 @@ void adc1()
     }
 }
 
-void adc2()
+static void adc2()
 {
     HAL_ADC_Start(&hadc1);
     if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
