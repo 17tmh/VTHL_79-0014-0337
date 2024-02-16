@@ -18,3 +18,8 @@ monitor speed auto
 monitor reset 0
 ```
 
+## TEST-Pins
+
+- Since no external oscillator is used, wires can be soldered to the pads. See pictures in `/TestPins`
+  - `TEST0` = PF0
+  - `TEST1` = PF1
