@@ -29,8 +29,8 @@
 ## TEST-Pins
 
 - Since no external oscillator is used, wires can be soldered to the dedicated pads. See pictures in directory `TestPins/`
-  - `TEST0` = PF0
-  - `TEST1` = PF1
+  - test_pin0  = PF0
+  - test_pin1  = PF1
   - Note: Configuration of TEST0 and TEST1 is not part of the configuration in `HS2_A3_Firmware.ioc`
 
 ## Stopwatch
