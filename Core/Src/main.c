@@ -29,6 +29,7 @@
 #include "float_helper.h"
 #include "testing.h"
 #include "adc.h"
+#include "task_helper.h"
 
 /* USER CODE END Includes */
 
@@ -50,7 +51,7 @@
 /* Private variables ---------------------------------------------------------*/
 ADC_HandleTypeDef hadc1;
 
-TIM_HandleTypeDef htim14;
+// TIM_HandleTypeDef htim14;
 
 UART_HandleTypeDef huart1;
 
@@ -62,7 +63,7 @@ UART_HandleTypeDef huart1;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART1_UART_Init(void);
-static void MX_TIM14_Init(void);
+//static void MX_TIM14_Init(void);
 static void MX_ADC1_Init(void);
 /* USER CODE BEGIN PFP */
 
@@ -102,7 +103,8 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USART1_UART_Init();
-  MX_TIM14_Init();
+//  MX_TIM14_Init();
+  InitTaskHelper();
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
 
@@ -119,7 +121,8 @@ int main(void)
   }
   UNUSED(CalibrationValue);
 
-  HAL_TIM_Base_Start_IT(&htim14);
+//  HAL_TIM_Base_Start_IT(&htim14);
+  StartTask1(test_pin0_toggle);
 
   test_ResetStopwatchCoarse1();
   /* USER CODE END 2 */
@@ -269,45 +272,45 @@ static void MX_ADC1_Init(void)
   * @param None
   * @retval None
   */
-static void MX_TIM14_Init(void)
-{
+// static void MX_TIM14_Init(void)
+// {
 
-  /* USER CODE BEGIN TIM14_Init 0 */
+//   /* USER CODE BEGIN TIM14_Init 0 */
 
-  /* USER CODE END TIM14_Init 0 */
+//   /* USER CODE END TIM14_Init 0 */
 
-  /* USER CODE BEGIN TIM14_Init 1 */
+//   /* USER CODE BEGIN TIM14_Init 1 */
 
-  /* USER CODE END TIM14_Init 1 */
-  htim14.Instance = TIM14;
-  htim14.Init.Prescaler = 63;
-  htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim14.Init.Period = 199;
-  htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-  if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN TIM14_Init 2 */
+//   /* USER CODE END TIM14_Init 1 */
+//   htim14.Instance = TIM14;
+//   htim14.Init.Prescaler = 63;
+//   htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
+//   htim14.Init.Period = 199;
+//   htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+//   htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+//   if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
+//   {
+//     Error_Handler();
+//   }
+//   /* USER CODE BEGIN TIM14_Init 2 */
 
-  float tickFreq_MHz;
-  float tickTime_us;
-  float overflowFreq_MHz;
-  float overflowTime_us;
+//   float tickFreq_MHz;
+//   float tickTime_us;
+//   float overflowFreq_MHz;
+//   float overflowTime_us;
 
-  GetTimerInfo(MHZ_AND_US, htim14.Init.Prescaler, htim14.Init.Period,
-               &tickFreq_MHz, &tickTime_us, &overflowFreq_MHz, &overflowTime_us);
+//   GetTimerInfo(MHZ_AND_US, htim14.Init.Prescaler, htim14.Init.Period,
+//                &tickFreq_MHz, &tickTime_us, &overflowFreq_MHz, &overflowTime_us);
 
-  float epsilon = 1.0e-05f;
-  assert(FloatsAreClose(tickFreq_MHz, 1.0, epsilon));
-  assert(FloatsAreClose(tickTime_us, 1.0, epsilon));
-  assert(FloatsAreClose(overflowFreq_MHz, 5. * 1e-3, epsilon));
-  assert(FloatsAreClose(overflowTime_us, 200., epsilon));
+//   float epsilon = 1.0e-05f;
+//   assert(FloatsAreClose(tickFreq_MHz, 1.0, epsilon));
+//   assert(FloatsAreClose(tickTime_us, 1.0, epsilon));
+//   assert(FloatsAreClose(overflowFreq_MHz, 5. * 1e-3, epsilon));
+//   assert(FloatsAreClose(overflowTime_us, 200., epsilon));
 
-  /* USER CODE END TIM14_Init 2 */
+//   /* USER CODE END TIM14_Init 2 */
 
-}
+// }
 
 /**
   * @brief USART1 Initialization Function
