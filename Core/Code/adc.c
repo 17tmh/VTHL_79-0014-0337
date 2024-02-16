@@ -4,7 +4,7 @@
 
 uint32_t adcData[3];
 
-extern ADC_HandleTypeDef hadc1;
+static ADC_HandleTypeDef hadc1;
 
 void adc_init()
 {
