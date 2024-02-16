@@ -5,12 +5,12 @@
 #include <stdbool.h>
 
 #define OUTPUTNUMBER_MAX 7
-#define BOOSTNUMBER_MAX 4
+#define BOOSTNUMBER_MAX  4
 
 typedef enum Level_t_tag
 {
-	LEVEL_LOW = 0,
-	LEVEL_HIGH
+    LEVEL_LOW = 0,
+    LEVEL_HIGH
 } Level_t;
 
 void Hs2DOutInit();

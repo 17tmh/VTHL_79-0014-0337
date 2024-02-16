@@ -6,7 +6,7 @@
 
 static uint8_t dOut;
 static uint8_t boost;
-static bool BoostIsEnabled;
+static bool    BoostIsEnabled;
 
 static void init();
 static void init_dout();
@@ -29,138 +29,136 @@ void Hs2DOutInit()
 
 void Hs2DOutUpdate()
 {
-	write_dOut();
-	write_boost();
-	write_boostenable();
+    write_dOut();
+    write_boost();
+    write_boostenable();
 }
 
 static void write_dOut()
 {
-	if(dOut & BITMASK_00)
-	{
-		HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, RESET);
-	}
+    if (dOut & BITMASK_00)
+    {
+        HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_01)
-	{
-		HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, RESET);
-	}
+    if (dOut & BITMASK_01)
+    {
+        HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_02)
-	{
-		HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, RESET);
-	}
+    if (dOut & BITMASK_02)
+    {
+        HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_03)
-	{
-		HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, RESET);
-	}
+    if (dOut & BITMASK_03)
+    {
+        HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_04)
-	{
-		HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, RESET);
-	}
+    if (dOut & BITMASK_04)
+    {
+        HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_05)
-	{
-		HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, RESET);
-	}
+    if (dOut & BITMASK_05)
+    {
+        HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_06)
-	{
-		HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, RESET);
-	}
+    if (dOut & BITMASK_06)
+    {
+        HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, RESET);
+    }
 
-	if(dOut & BITMASK_07)
-	{
-		HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, RESET);
-	}
+    if (dOut & BITMASK_07)
+    {
+        HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, RESET);
+    }
 }
 
 static void write_boost()
 {
-	if(boost & BITMASK_00)
-	{
-		HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
-	}
+    if (boost & BITMASK_00)
+    {
+        HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
+    }
 
-	if(boost & BITMASK_01)
-	{
-		HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
-	}
+    if (boost & BITMASK_01)
+    {
+        HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
+    }
 
-	if(boost & BITMASK_02)
-	{
-		HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
-	}
+    if (boost & BITMASK_02)
+    {
+        HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
+    }
 
-	if(boost & BITMASK_03)
-	{
-		HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, SET);
-	}
-	else
-	{
-		HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
-	}
+    if (boost & BITMASK_03)
+    {
+        HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
+    }
 }
-
 
 static void write_boostenable()
 {
-	if(BoostIsEnabled)
-	{
-		HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
-	}
-	else
+    if (BoostIsEnabled)
+    {
+        HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
+    }
+    else
 
-		{
-			HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
-		}
-
+    {
+        HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
+    }
 }
 
 void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level)
@@ -204,53 +202,54 @@ void Hs2DOut_BoostDisable()
 
 static void init()
 {
-	init_dout();
-	init_boost();
-	init_boostenable();
+    init_dout();
+    init_boost();
+    init_boostenable();
 }
 
 static void init_dout()
 {
-	GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-	__HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
 
-	  HAL_GPIO_WritePin(GPIOB, DOUT0_Pin|DOUT1_Pin|DOUT2_Pin|DOUT3_Pin
-	                          |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
-	                          , GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB,
+                      DOUT0_Pin | DOUT1_Pin | DOUT2_Pin | DOUT3_Pin | DOUT4_Pin | DOUT5_Pin |
+                          DOUT6_Pin | DOUT7_Pin,
+                      GPIO_PIN_RESET);
 
-	  GPIO_InitStruct.Pin = DOUT0_Pin|DOUT1_Pin|DOUT2_Pin|DOUT3_Pin
-	                          |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin;
-	  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-	  GPIO_InitStruct.Pull = GPIO_NOPULL;
-	  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-	  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+    GPIO_InitStruct.Pin = DOUT0_Pin | DOUT1_Pin | DOUT2_Pin | DOUT3_Pin | DOUT4_Pin | DOUT5_Pin |
+                          DOUT6_Pin | DOUT7_Pin;
+    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull  = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
 
 static void init_boost()
 {
-	GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-	__HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
 
-	  HAL_GPIO_WritePin(GPIOB, BOOST0_Pin|BOOST1_Pin|BOOST2_Pin|BOOST3_Pin, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin, GPIO_PIN_RESET);
 
-	  GPIO_InitStruct.Pin = BOOST0_Pin|BOOST1_Pin|BOOST2_Pin|BOOST3_Pin;
-	  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-	  GPIO_InitStruct.Pull = GPIO_NOPULL;
-	  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-	  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+    GPIO_InitStruct.Pin   = BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin;
+    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull  = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
 
 static void init_boostenable()
 {
-	GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-	  HAL_GPIO_WritePin(GPIOB, N_ENABLEBOOST_Pin, GPIO_PIN_SET); //inverted!
+    HAL_GPIO_WritePin(GPIOB, N_ENABLEBOOST_Pin, GPIO_PIN_SET); // inverted!
 
-	    GPIO_InitStruct.Pin = N_ENABLEBOOST_Pin;
-	    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-	    GPIO_InitStruct.Pull = GPIO_NOPULL;
-	    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-	    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+    GPIO_InitStruct.Pin   = N_ENABLEBOOST_Pin;
+    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull  = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
