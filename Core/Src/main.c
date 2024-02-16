@@ -22,8 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
-#include "string.h"
-#include "stdio.h"
+#include <stdio.h>
 
 #include "TimerInfo.h"
 #include "float_helper.h"
@@ -55,7 +54,7 @@
 
 // TIM_HandleTypeDef htim14;
 
-UART_HandleTypeDef huart1;
+//UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
 
@@ -115,7 +114,8 @@ int main(void)
   test_init();
 
   uint8_t buffer[128] = "start\n";
-  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+//  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+  uart_transmit_buffer(buffer);
 
   adc_calibrate();
 
@@ -134,7 +134,8 @@ int main(void)
 		adc_get_ain1(),
 		adc_get_ain2()
 	  );
-	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+//	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+	  uart_transmit_buffer(buffer);
 
 	  test_StartStopwatchCoarse1();
 	  HAL_Delay(100);

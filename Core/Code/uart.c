@@ -1,8 +1,10 @@
 #include "uart.h"
 #include "stm32g0xx_hal.h"
 #include "main.h"
+#include <stdio.h>
+#include <string.h>
 
-extern UART_HandleTypeDef huart1;
+static UART_HandleTypeDef huart1;
 
 void uart_init(void)
 {
@@ -46,3 +48,10 @@ void uart_init(void)
   /* USER CODE END USART1_Init 2 */
 
 }
+
+void uart_transmit_buffer(uint8_t buffer[])
+{
+	HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+}
+
+
