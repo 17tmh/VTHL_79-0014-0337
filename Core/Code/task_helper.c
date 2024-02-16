@@ -3,7 +3,7 @@
 #include "float_helper.h"
 #include <assert.h>
 #include "stm32g0xx_hal.h"
-
+#include "main.h"
 
 static TIM_HandleTypeDef htim14;
 static void (*CallbackTask1)();
@@ -49,7 +49,7 @@ static void Init_Timer14_Task1_200us()
   htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
   {
-//    Error_Handler();
+    Error_Handler();
   }
   /* USER CODE BEGIN TIM14_Init 2 */
 
