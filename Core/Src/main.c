@@ -28,6 +28,7 @@
 #include "TimerInfo.h"
 #include "float_helper.h"
 #include "stopwatch_helper.h"
+#include "stopwatch.h"
 
 #include "adc.h"
 
@@ -122,6 +123,8 @@ int main(void)
 
   HAL_TIM_Base_Start_IT(&htim14);
 
+  stopwatch_t sw;
+  StopwatchCoarseReset(&sw);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -130,7 +133,10 @@ int main(void)
   {
 	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n", adcData[0],adcData[1],adcData[2]);
 	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+
+	  StopwatchCoarseStart(&sw);
 	  HAL_Delay(100);
+	  StopwatchCoarseStop(&sw);
 
     /* USER CODE END WHILE */
 
