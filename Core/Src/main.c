@@ -32,6 +32,7 @@
 #include "default_task.h"
 #include "uart.h"
 #include "Hs2DigitalIn.h"
+#include "Hs2DigitalOut.h"
 
 /* USER CODE END Includes */
 
@@ -106,6 +107,7 @@ int main(void)
   MX_GPIO_Init();
 
   Hs2DInInit();
+  Hs2DOutInit();
 
 //  MX_USART1_UART_Init();
   uart_init();
@@ -134,6 +136,22 @@ int main(void)
   while (1)
   {
 	  Hs2DInUpdate();
+
+	  for(uint8_t i = 0; i<= 5; i++)
+	  {
+		  if(Hs2DIn_IsHigh(i))
+		  {
+			  Hs2DOut_SetOutput(i, LEVEL_HIGH);
+		  }
+		  else
+		  {
+			  Hs2DOut_SetOutput(i, LEVEL_LOW);
+		  }
+	  }
+
+	  Hs2DOutUpdate();
+
+
 
 	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n",
 		adc_get_ain0(),
@@ -382,14 +400,14 @@ static void MX_GPIO_Init(void)
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOB_CLK_ENABLE();
+//  __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, DOUT0_Pin|DOUT1_Pin|BOOST1_Pin|BOOST2_Pin
-                          |BOOST3_Pin|N_ENABLEBOOST_Pin|DOUT2_Pin|DOUT3_Pin
-                          |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
-                          |BOOST0_Pin, GPIO_PIN_RESET);
+//  HAL_GPIO_WritePin(GPIOB, DOUT0_Pin|DOUT1_Pin|BOOST1_Pin|BOOST2_Pin
+//                          |BOOST3_Pin|N_ENABLEBOOST_Pin|DOUT2_Pin|DOUT3_Pin
+//                          |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
+//                          |BOOST0_Pin, GPIO_PIN_RESET);
 
 //  /*Configure GPIO pins : DIN0_Pin DIN1_Pin DIN2_Pin DIN3_Pin
 //                           DIN4_Pin DIN5_Pin PGOOD_Pin */
@@ -404,18 +422,18 @@ static void MX_GPIO_Init(void)
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : DOUT0_Pin DOUT1_Pin BOOST1_Pin BOOST2_Pin
-                           BOOST3_Pin N_ENABLEBOOST_Pin DOUT2_Pin DOUT3_Pin
-                           DOUT4_Pin DOUT5_Pin DOUT6_Pin DOUT7_Pin
-                           BOOST0_Pin */
-  GPIO_InitStruct.Pin = DOUT0_Pin|DOUT1_Pin|BOOST1_Pin|BOOST2_Pin
-                          |BOOST3_Pin|N_ENABLEBOOST_Pin|DOUT2_Pin|DOUT3_Pin
-                          |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
-                          |BOOST0_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+//  /*Configure GPIO pins : DOUT0_Pin DOUT1_Pin BOOST1_Pin BOOST2_Pin
+//                           BOOST3_Pin N_ENABLEBOOST_Pin DOUT2_Pin DOUT3_Pin
+//                           DOUT4_Pin DOUT5_Pin DOUT6_Pin DOUT7_Pin
+//                           BOOST0_Pin */
+//  GPIO_InitStruct.Pin = DOUT0_Pin|DOUT1_Pin|BOOST1_Pin|BOOST2_Pin
+//                          |BOOST3_Pin|N_ENABLEBOOST_Pin|DOUT2_Pin|DOUT3_Pin
+//                          |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
+//                          |BOOST0_Pin;
+//  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+//  GPIO_InitStruct.Pull = GPIO_NOPULL;
+//  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /*Configure GPIO pins : DIP_VAL1_Pin DIP_VAL2_Pin DIP_VAL4_Pin DIP_VAL8_Pin */
   GPIO_InitStruct.Pin = DIP_VAL1_Pin|DIP_VAL2_Pin|DIP_VAL4_Pin|DIP_VAL8_Pin;
