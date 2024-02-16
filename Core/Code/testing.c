@@ -14,8 +14,8 @@ static void pins_init();
 
 void test_init()
 {
-	InitStopWatchHelper();
-	pins_init();
+    InitStopWatchHelper();
+    pins_init();
 }
 
 void test_StartStopwatchFine1()
