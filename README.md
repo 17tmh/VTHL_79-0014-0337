@@ -19,6 +19,13 @@
     monitor reset 0
     ```
 
+## ADC
+
+- Extensive tests have shown that the use of DMA leads to voltage changes on the analog input pins. 
+- ADC results are correct with respect to the input pins, but incorrect with respect to the analog input pins of the HS2
+- It looks like the analog input circuit is unsuitable for this application
+- Solution: Do not use DMA!
+
 ## TEST-Pins
 
 - Since no external oscillator is used, wires can be soldered to the dedicated pads. See pictures in directory `TestPins/`
