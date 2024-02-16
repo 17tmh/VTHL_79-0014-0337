@@ -5,6 +5,16 @@ uint32_t adcData[3];
 
 extern ADC_HandleTypeDef hadc1;
 
+void adc_calibrate()
+{
+	  uint32_t CalibrationValue = 0;
+	  if(HAL_OK == HAL_ADCEx_Calibration_Start(&hadc1))
+	  {
+		  CalibrationValue = HAL_ADCEx_Calibration_GetValue(&hadc1);
+	  }
+	  UNUSED(CalibrationValue);
+}
+
 void adc0()
 {
     HAL_ADC_Start(&hadc1);

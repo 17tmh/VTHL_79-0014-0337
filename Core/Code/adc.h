@@ -5,6 +5,8 @@
 
 extern uint32_t adcData[3];
 
+void adc_calibrate();
+
 void adc0();
 void adc1();
 void adc2();

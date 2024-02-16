@@ -114,13 +114,7 @@ int main(void)
   uint8_t buffer[128] = "start\n";
   HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 
-
-  uint32_t CalibrationValue = 0;
-  if(HAL_OK == HAL_ADCEx_Calibration_Start(&hadc1))
-  {
-	  CalibrationValue = HAL_ADCEx_Calibration_GetValue(&hadc1);
-  }
-  UNUSED(CalibrationValue);
+  adc_calibrate();
 
 //  HAL_TIM_Base_Start_IT(&htim14);
   StartTask1(default_task);
