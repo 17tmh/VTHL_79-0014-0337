@@ -24,3 +24,10 @@
 - Since no external oscillator is used, wires can be soldered to the dedicated pads. See pictures in directory `TestPins/`
   - `TEST0` = PF0
   - `TEST1` = PF1
+
+## Stopwatch
+
+- Init stopwatch functionality by calling `InitStopWatchHelper()`
+  - Uses `TIM16` for StopwatchCoarse
+  - Uses `TIM17` for StopwatchFine
+  - Note: Configuration of TIM16 and TIM17 is not part of the configuration in `HS2_A3_Firmware.ioc`
