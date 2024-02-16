@@ -109,7 +109,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   InitStopWatchHelper();
-  init_testing();
+  test_init();
 
   uint8_t buffer[128] = "start\n";
   HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);

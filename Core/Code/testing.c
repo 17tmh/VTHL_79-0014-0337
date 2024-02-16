@@ -6,7 +6,7 @@
 #define TEST1_Pin       GPIO_PIN_1
 #define TEST1_GPIO_Port GPIOF
 
-void init_testing()
+void test_init()
 {
     __HAL_RCC_GPIOF_CLK_ENABLE();
 
@@ -21,28 +21,28 @@ void init_testing()
     HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
 }
 
-void test0_on()
+void test_pin0_on()
 {
     HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, SET);
 }
-void test0_off()
+void test_pin0_off()
 {
     HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, RESET);
 }
-void test0_toggle()
+void test_pin0_toggle()
 {
     HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
 }
 
-void test1_on()
+void test_pin1_on()
 {
     HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, SET);
 }
-void test1_off()
+void test_pin1_off()
 {
     HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, RESET);
 }
-void test1_toggle()
+void test_pin1_toggle()
 {
     HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
 }

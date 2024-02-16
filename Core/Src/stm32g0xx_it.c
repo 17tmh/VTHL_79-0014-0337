@@ -163,18 +163,18 @@ void TIM14_IRQHandler(void)
   }
 
 
-  test0_toggle();
+  test_pin0_toggle();
 
   /* USER CODE END TIM14_IRQn 0 */
   HAL_TIM_IRQHandler(&htim14);
   /* USER CODE BEGIN TIM14_IRQn 1 */
 
-  test1_toggle();
+  test_pin1_toggle();
   StopwatchFineStart(&sw);
   adc0();
   adc1();
   adc2();
-  test1_toggle();
+  test_pin1_toggle();
   StopwatchFineStop(&sw);
 
   /* USER CODE END TIM14_IRQn 1 */
