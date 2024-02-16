@@ -26,6 +26,7 @@
 #include "adc.h"
 #include <stdbool.h>
 #include "stopwatch.h"
+#include "testing.h"
 
 /* USER CODE END Includes */
 

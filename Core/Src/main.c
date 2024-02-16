@@ -29,7 +29,7 @@
 #include "float_helper.h"
 #include "stopwatch_helper.h"
 #include "stopwatch.h"
-
+#include "testing.h"
 #include "adc.h"
 
 /* USER CODE END Includes */
@@ -109,6 +109,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   InitStopWatchHelper();
+  init_testing();
 
   uint8_t buffer[128] = "start\n";
   HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
@@ -372,26 +373,15 @@ static void MX_GPIO_Init(void)
 /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
-
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOF, TEST0_Pin|TEST1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, DOUT0_Pin|DOUT1_Pin|BOOST1_Pin|BOOST2_Pin
                           |BOOST3_Pin|N_ENABLEBOOST_Pin|DOUT2_Pin|DOUT3_Pin
                           |DOUT4_Pin|DOUT5_Pin|DOUT6_Pin|DOUT7_Pin
                           |BOOST0_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pins : TEST0_Pin TEST1_Pin */
-  GPIO_InitStruct.Pin = TEST0_Pin|TEST1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
 
   /*Configure GPIO pins : DIN0_Pin DIN1_Pin DIN2_Pin DIN3_Pin
                            DIN4_Pin DIN5_Pin PGOOD_Pin */
