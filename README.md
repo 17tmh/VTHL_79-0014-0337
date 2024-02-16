@@ -2,7 +2,7 @@
 
 ## Debug configuration
 
-- STM32CubeIDE:
+- STM32CubeIDE / Eclipse
   - Debugger: Add full path to your `arm-none-eabi-gdb.exe`
   - Startup Initialization Commands
     ```
