@@ -30,6 +30,7 @@
 #include "testing.h"
 #include "adc.h"
 #include "task_helper.h"
+#include "default_task.h"
 
 /* USER CODE END Includes */
 
@@ -122,7 +123,7 @@ int main(void)
   UNUSED(CalibrationValue);
 
 //  HAL_TIM_Base_Start_IT(&htim14);
-  StartTask1(test_pin0_toggle);
+  StartTask1(default_task);
 
   test_ResetStopwatchCoarse1();
   /* USER CODE END 2 */
