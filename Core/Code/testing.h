@@ -1,11 +1,14 @@
 #ifndef TESTING_H_
 #define TESTING_H_
 
-#define TEST0_Pin       GPIO_PIN_0
-#define TEST0_GPIO_Port GPIOF
-#define TEST1_Pin       GPIO_PIN_1
-#define TEST1_GPIO_Port GPIOF
-
 void init_testing();
+
+void test0_on();
+void test0_off();
+void test0_toggle();
+
+void test1_on();
+void test1_off();
+void test1_toggle();
 
 #endif /* TESTING_H_ */

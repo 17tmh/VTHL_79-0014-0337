@@ -1,6 +1,11 @@
 #include "testing.h"
 #include "stm32g0xx_hal.h"
 
+#define TEST0_Pin       GPIO_PIN_0
+#define TEST0_GPIO_Port GPIOF
+#define TEST1_Pin       GPIO_PIN_1
+#define TEST1_GPIO_Port GPIOF
+
 void init_testing()
 {
     __HAL_RCC_GPIOF_CLK_ENABLE();
@@ -14,4 +19,30 @@ void init_testing()
     GPIO_InitStruct.Pull  = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
+}
+
+void test0_on()
+{
+    HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, SET);
+}
+void test0_off()
+{
+    HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, RESET);
+}
+void test0_toggle()
+{
+    HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
+}
+
+void test1_on()
+{
+    HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, SET);
+}
+void test1_off()
+{
+    HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, RESET);
+}
+void test1_toggle()
+{
+    HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
 }

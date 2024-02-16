@@ -163,18 +163,18 @@ void TIM14_IRQHandler(void)
   }
 
 
-  HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
+  test0_toggle();
 
   /* USER CODE END TIM14_IRQn 0 */
   HAL_TIM_IRQHandler(&htim14);
   /* USER CODE BEGIN TIM14_IRQn 1 */
 
-  HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
+  test1_toggle();
   StopwatchFineStart(&sw);
   adc0();
   adc1();
   adc2();
-  HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
+  test1_toggle();
   StopwatchFineStop(&sw);
 
   /* USER CODE END TIM14_IRQn 1 */
