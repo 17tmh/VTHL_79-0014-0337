@@ -3,23 +3,24 @@
 ## Debug configuration
 
 - STM32CubeIDE:
-  - GDB: `c:\ST\STM32CubeIDE_1.13.1\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506\tools\bin\arm-none-eabi-gdb.exe`
-  - Startup Init
-```
-target remote localhost:2331
-monitor flash device = STM32G030C8
-monitor flash breakpoints = 1
-monitor flash download = 1
-monitor endian little
-monitor speed auto
-```
-  - Startup Run
-```
-monitor reset 0
-```
+  - Debugger: Add full path to your `arm-none-eabi-gdb.exe`
+  - Startup Initialization Commands
+    ```
+    target remote localhost:2331
+    monitor flash device = STM32G030C8
+    monitor flash breakpoints = 1
+    monitor flash download = 1
+    monitor endian little
+    monitor speed auto
+    ```
+  - Load image and symbols (checkboxes)
+  - Startup Run Commands
+    ```
+    monitor reset 0
+    ```
 
 ## TEST-Pins
 
-- Since no external oscillator is used, wires can be soldered to the pads. See pictures in `/TestPins`
+- Since no external oscillator is used, wires can be soldered to the dedicated pads. See pictures in directory `TestPins/`
   - `TEST0` = PF0
   - `TEST1` = PF1
