@@ -25,7 +25,6 @@
 
 #include "adc.h"
 #include <stdbool.h>
-#include "stopwatch.h"
 #include "testing.h"
 
 /* USER CODE END Includes */
@@ -152,13 +151,11 @@ void SysTick_Handler(void)
 void TIM14_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM14_IRQn 0 */
-
-  static stopwatch_t sw;
   static bool firstRun = true;
 
   if(firstRun)
   {
-	  StopwatchFineReset(&sw);
+	  test_ResetStopwatchFine1();
 	  firstRun = false;
   }
 
@@ -170,12 +167,12 @@ void TIM14_IRQHandler(void)
   /* USER CODE BEGIN TIM14_IRQn 1 */
 
   test_pin1_toggle();
-  StopwatchFineStart(&sw);
+  test_StartStopwatchFine1();
   adc0();
   adc1();
   adc2();
   test_pin1_toggle();
-  StopwatchFineStop(&sw);
+  test_StopStopwatchFine1();
 
   /* USER CODE END TIM14_IRQn 1 */
 }
