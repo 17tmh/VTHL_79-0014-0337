@@ -55,6 +55,11 @@
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
+static void ResetPins();
+static uint32_t GetBreakTime();
+static void turn_100V_on(uint32_t output);
+static void turn_100V_off(uint32_t output);
+
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
@@ -152,6 +157,46 @@ void TIM14_IRQHandler(void)
 
   HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
 
+#define FACTOR 5
+#define ON100V_TIME (4*FACTOR)
+#define OFF100V_TIME (21*FACTOR)
+
+  static uint32_t counter = 0;
+  static uint32_t output = 0;
+  static uint32_t break_time;
+  
+  if(counter == 0)
+  {
+  	break_time = ON100V_TIME + OFF100V_TIME + GetBreakTime() * FACTOR;
+  }
+  
+  if(counter == 0)
+  {
+  	turn_100V_on(output);
+  }
+  else if (counter == ON100V_TIME)
+  {
+  	turn_100V_off(output);
+  }
+  else if (counter == ON100V_TIME + OFF100V_TIME)
+  {
+  	ResetPins();
+  	output++;
+  	if(output == 4)
+  	{
+  		output = 0;
+  	}
+  }
+  
+  if(counter == break_time)
+  {
+  	counter = 0;
+  }
+  else
+  {
+  	counter++;
+  }
+
   /* USER CODE END TIM14_IRQn 0 */
   HAL_TIM_IRQHandler(&htim14);
   /* USER CODE BEGIN TIM14_IRQn 1 */
@@ -166,5 +211,85 @@ void TIM14_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+
+static void ResetPins()
+{
+	HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, RESET);
+	HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, RESET);
+	HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, RESET);
+	HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, RESET);
+
+	HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
+	HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
+	HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
+	HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
+}
+
+static uint32_t GetBreakTime()
+{
+#define MIN 0
+#define MAX 50
+
+	  float m = (MAX - MIN) / (4000. - 100.);
+	  float y_0 = -100. *m;
+
+	  uint32_t AdcValue = adcData[0];
+	  if(AdcValue < 100)
+  	  {
+		  AdcValue = 100;
+  	  }
+	  else if(AdcValue > 4000)
+	  {
+		  AdcValue = 4000;
+	  }
+
+	  return (uint32_t) AdcValue*m + y_0;
+}
+
+static void turn_100V_on(uint32_t output)
+{
+	switch(output)
+	{
+	case 0:
+			  HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, SET);
+			  HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, SET);
+		break;
+	case 1:
+			  HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, SET);
+			  HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, SET);
+		break;
+	case 2:
+			  HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, SET);
+			  HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, SET);
+		break;
+	case 3:
+			  HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, SET);
+			  HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, SET);
+		break;
+	default:
+		asm("bkpt");
+	}
+}
+
+static void turn_100V_off(uint32_t output)
+{
+	switch(output)
+	{
+	case 0:
+	      HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
+		break;
+	case 1:
+		  HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
+		break;
+	case 2:
+		  HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
+		break;
+	case 3:
+		  HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
+		break;
+	default:
+		asm("bkpt");
+	}
+}
 
 /* USER CODE END 1 */
