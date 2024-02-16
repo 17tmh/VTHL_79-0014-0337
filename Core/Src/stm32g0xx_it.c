@@ -24,6 +24,8 @@
 /* USER CODE BEGIN Includes */
 
 #include "adc.h"
+#include <stdbool.h>
+#include "stopwatch.h"
 
 /* USER CODE END Includes */
 
@@ -150,6 +152,16 @@ void TIM14_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM14_IRQn 0 */
 
+  static stopwatch_t sw;
+  static bool firstRun = true;
+
+  if(firstRun)
+  {
+	  StopwatchFineReset(&sw);
+	  firstRun = false;
+  }
+
+
   HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
 
   /* USER CODE END TIM14_IRQn 0 */
@@ -157,10 +169,12 @@ void TIM14_IRQHandler(void)
   /* USER CODE BEGIN TIM14_IRQn 1 */
 
   HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
+  StopwatchFineStart(&sw);
   adc0();
   adc1();
   adc2();
   HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
+  StopwatchFineStop(&sw);
 
   /* USER CODE END TIM14_IRQn 1 */
 }
