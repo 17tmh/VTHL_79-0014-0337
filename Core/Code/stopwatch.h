@@ -41,7 +41,7 @@ typedef struct stopwatch_t_tag
     uint32_t counterStart;
     uint32_t counterStartOld;
     bool     isFirstStartCall;
-}stopwatch_t ;
+} stopwatch_t;
 
 extern uint8_t stopwatch_t_objdirvectorentries;
 

@@ -42,8 +42,8 @@ static void Init_Timer16_StopwatchCoarse()
     float overflowFreq_MHz;
     float overflowTime_us;
 
-    GetTimerInfo(MHZ_AND_US, htim16.Init.Prescaler, htim16.Init.Period,
-                 &tickFreq_MHz, &tickTime_us, &overflowFreq_MHz, &overflowTime_us);
+    GetTimerInfo(MHZ_AND_US, htim16.Init.Prescaler, htim16.Init.Period, &tickFreq_MHz, &tickTime_us,
+                 &overflowFreq_MHz, &overflowTime_us);
 
     float epsilon = 1.0e-05f;
     assert(FloatsAreClose(tickFreq_MHz, 0.01, epsilon));
@@ -73,8 +73,8 @@ static void Init_Timer17_StopwatchFine()
     float tickTime_us;
     float overflowFreq_MHz;
     float overflowTime_us;
-    GetTimerInfo(MHZ_AND_US, htim17.Init.Prescaler, htim17.Init.Period,
-                 &tickFreq_MHz, &tickTime_us, &overflowFreq_MHz, &overflowTime_us);
+    GetTimerInfo(MHZ_AND_US, htim17.Init.Prescaler, htim17.Init.Period, &tickFreq_MHz, &tickTime_us,
+                 &overflowFreq_MHz, &overflowTime_us);
 
     float epsilon = 1.0e-05f;
     assert(FloatsAreClose(tickFreq_MHz, 1., epsilon));
