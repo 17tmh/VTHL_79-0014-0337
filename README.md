@@ -31,6 +31,7 @@
 - Since no external oscillator is used, wires can be soldered to the dedicated pads. See pictures in directory `TestPins/`
   - `TEST0` = PF0
   - `TEST1` = PF1
+  - Note: Configuration of TEST0 and TEST1 is not part of the configuration in `HS2_A3_Firmware.ioc`
 
 ## Stopwatch
 
@@ -41,6 +42,7 @@
 
 ## CubeMX configuration
 
+File: `HS2_A3_Firmware.ioc`
 - RCC
   - HSE and LSE disabled
   - HCLK@64MHz from internal clock (HSI-RC@16MHz)
@@ -58,8 +60,6 @@
   - BOOST2 (100V for DOUT2)
   - BOOST3 (100V for DOUT3)
   - N_ENABLEBOOST
-  - TEST0
-  - Test1
 - Digital input signals
   - DIN0
   - DIN1
