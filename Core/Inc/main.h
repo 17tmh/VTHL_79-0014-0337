@@ -5,6 +5,4 @@
 
 void Error_Handler(void);
 
-
-
 #endif /* __MAIN_H */
