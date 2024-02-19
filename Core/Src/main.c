@@ -44,7 +44,7 @@ int main(void)
 
     while (1)
     {
-    	uart_write();
+    	uart_mirror_input();
 //        Loop_P0048_25();
     }
 }

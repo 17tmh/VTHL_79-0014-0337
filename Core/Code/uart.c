@@ -1,10 +1,9 @@
 #include "uart.h"
-#include "stm32g0xx_hal.h"
 #include "main.h"
 #include <stdio.h>
 #include <string.h>
 
-static UART_HandleTypeDef huart1;
+UART_HandleTypeDef huart1;
 
 void uart_init(void)
 {
@@ -52,9 +51,9 @@ void uart_transmit_buffer(uint8_t buffer[])
     HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 }
 
-void uart_write()
+void uart_mirror_input()
 {
-    if ((huart1.Instance->ISR & USART_ISR_ORE) != 0)
+    if (RxGotOverrun())
     {
         // Overrun error: Bit is cleared by software sequence:
         // read to the USART_SR register followed by a read to the USART_DR register
@@ -63,12 +62,12 @@ void uart_write()
     	asm("bkpt");
     }
 
-    if ((huart1.Instance->ISR & USART_ISR_RXNE_RXFNE) != 0)
+    if (RxHasByteToRead())
     {
-        uint8_t received = huart1.Instance->RDR;
-        if ((huart1.Instance->ISR & USART_ISR_TXE_TXFNF) != 0)
+        uint8_t received = RxReadDataRegister();
+        if (CanWriteNextByteForTx())
         {
-        	huart1.Instance->TDR = received;
+        	TxWriteDataRegister(received);
         }
     }
 }
