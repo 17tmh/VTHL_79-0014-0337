@@ -3,7 +3,7 @@
 #include "Hs2DigitalOut.h"
 #include "Hs2Booster.h"
 #include "SwitchXBit.h"
-#include "stm32f4xx_hal.h"
+#include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <assert.h>
