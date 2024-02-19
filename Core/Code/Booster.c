@@ -2,9 +2,9 @@
 #include <assert.h>
 #include <stdlib.h>
 
-#define CAPACITOR_FULL 30000
-#define CAPACITOR_PUMP 5
-#define CAPACITOR_MIN 27500
+#define CAPACITOR_FULL  30000
+#define CAPACITOR_PUMP  5
+#define CAPACITOR_MIN   27500
 #define CAPACITOR_BOOST 625
 
 static uint32_t boostTicks;
@@ -23,21 +23,22 @@ void BoosterSetTicks(uint32_t ticks)
     boostTicks = ticks;
 }
 
-void BoosterInit(Booster_t *me, bool (*Input_IsHigh)(), bool (*Input_RisingEdgeDetected)(), void (*SetBooster)(BoosterLevel_t level))
+void BoosterInit(Booster_t* me, bool (*Input_IsHigh)(), bool (*Input_RisingEdgeDetected)(),
+                 void (*SetBooster)(BoosterLevel_t level))
 {
     assert(me != NULL);
     assert(Input_IsHigh != NULL);
     assert(Input_RisingEdgeDetected != NULL);
     assert(SetBooster != NULL);
 
-    me->State = BOOSTER_LOW;
-    me->Counter = 0;
-    me->Input_IsHigh = Input_IsHigh;
+    me->State                    = BOOSTER_LOW;
+    me->Counter                  = 0;
+    me->Input_IsHigh             = Input_IsHigh;
     me->Input_RisingEdgeDetected = Input_RisingEdgeDetected;
-    me->SetBooster = SetBooster;
+    me->SetBooster               = SetBooster;
 }
 
-void BoosterRun(Booster_t *me)
+void BoosterRun(Booster_t* me)
 {
     switch (me->State)
     {
@@ -46,7 +47,7 @@ void BoosterRun(Booster_t *me)
         {
             if (CapacitorCanBoost())
             {
-                me->State = BOOSTER_BOOST;
+                me->State   = BOOSTER_BOOST;
                 me->Counter = boostTicks;
                 capacitorLevel -= CAPACITOR_BOOST;
             }

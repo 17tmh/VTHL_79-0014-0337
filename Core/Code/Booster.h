@@ -14,7 +14,7 @@ typedef enum BoosterLevel_t_tag
 typedef struct Booster_t_tag
 {
     BoosterLevel_t State;
-    uint32_t Counter;
+    uint32_t       Counter;
     bool (*Input_IsHigh)();
     bool (*Input_RisingEdgeDetected)();
     void (*SetBooster)(BoosterLevel_t level);
@@ -23,7 +23,8 @@ typedef struct Booster_t_tag
 void BoosterSetTicks(uint32_t ticks);
 void BoosterCapacitorPump();
 
-void BoosterInit(Booster_t *me, bool (*Input_IsHigh)(), bool (*Input_RisingEdgeDetected)(), void (*SetBooster)(BoosterLevel_t level));
-void BoosterRun(Booster_t *me);
+void BoosterInit(Booster_t* me, bool (*Input_IsHigh)(), bool (*Input_RisingEdgeDetected)(),
+                 void (*SetBooster)(BoosterLevel_t level));
+void BoosterRun(Booster_t* me);
 
 #endif /* BOOSTER_H_ */

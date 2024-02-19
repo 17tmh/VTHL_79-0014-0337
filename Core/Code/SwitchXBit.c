@@ -8,7 +8,7 @@
 
 static uint16_t GetMaskWithXOnes(uint8_t x);
 
-static void    init();
+static void     init();
 static uint16_t read();
 
 void SwitchXBit_init()
@@ -40,21 +40,21 @@ static uint16_t GetMaskWithXOnes(uint8_t x)
     return result;
 }
 
-static void    init()
+static void init()
 {
-	GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-	__HAL_RCC_GPIOD_CLK_ENABLE();
+    __HAL_RCC_GPIOD_CLK_ENABLE();
 
-	  GPIO_InitStruct.Pin = DIP_VAL1_Pin|DIP_VAL2_Pin|DIP_VAL4_Pin|DIP_VAL8_Pin;
-	  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-	  GPIO_InitStruct.Pull = GPIO_NOPULL;
-	  HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+    GPIO_InitStruct.Pin  = DIP_VAL1_Pin | DIP_VAL2_Pin | DIP_VAL4_Pin | DIP_VAL8_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 }
 
 static uint16_t read()
 {
-	uint16_t result = 0;
+    uint16_t result = 0;
 
     if (HAL_GPIO_ReadPin(DIP_VAL1_GPIO_Port, DIP_VAL1_Pin))
     {
