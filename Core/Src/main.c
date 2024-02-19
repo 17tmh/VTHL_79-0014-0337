@@ -33,6 +33,7 @@
 #include "uart.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
+#include "SwitchXBit.h"
 
 /* USER CODE END Includes */
 
@@ -108,6 +109,7 @@ int main(void)
 
   Hs2DInInit();
   Hs2DOutInit();
+  SwitchXBit_init();
 
 //  MX_USART1_UART_Init();
   uart_init();
@@ -153,10 +155,11 @@ int main(void)
 
 
 
-	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\n",
+	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\nswitch = %u\n",
 		adc_get_ain0(),
 		adc_get_ain1(),
-		adc_get_ain2()
+		adc_get_ain2(),
+		SwitchXBit_getValue(4)
 	  );
 //	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 	  uart_transmit_buffer(buffer);
