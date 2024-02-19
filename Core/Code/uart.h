@@ -5,5 +5,6 @@
 
 void uart_init(void);
 void uart_transmit_buffer(uint8_t buffer[]);
+void uart_write();
 
 #endif /* CODE_UART_H_ */

@@ -52,6 +52,27 @@ void uart_transmit_buffer(uint8_t buffer[])
     HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 }
 
+void uart_write()
+{
+    if ((huart1.Instance->ISR & USART_ISR_ORE) != 0)
+    {
+        // Overrun error: Bit is cleared by software sequence:
+        // read to the USART_SR register followed by a read to the USART_DR register
+        // In case of an overrun error: The RDR register content will not be lost but the shift register will be overwritten
+//        X301_YellowOn();
+    	asm("bkpt");
+    }
+
+    if ((huart1.Instance->ISR & USART_ISR_RXNE_RXFNE) != 0)
+    {
+        uint8_t received = huart1.Instance->RDR;
+        if ((huart1.Instance->ISR & USART_ISR_TXE_TXFNF) != 0)
+        {
+        	huart1.Instance->TDR = received;
+        }
+    }
+}
+
 
 /**
 * @brief UART MSP Initialization

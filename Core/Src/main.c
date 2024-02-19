@@ -39,12 +39,13 @@ int main(void)
 
     test_ResetStopwatchCoarse1();
 
-    Init_P0048_25();
-    StartTask1(Task_P0048_25);
+//    Init_P0048_25();
+//    StartTask1(Task_P0048_25);
 
     while (1)
     {
-        Loop_P0048_25();
+    	uart_write();
+//        Loop_P0048_25();
     }
 }
 
