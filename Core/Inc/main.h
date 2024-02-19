@@ -10,7 +10,4 @@ void Error_Handler(void);
 #define RS232_RX_Pin       GPIO_PIN_10
 #define RS232_RX_GPIO_Port GPIOA
 
-#define PGOOD_Pin       GPIO_PIN_12
-#define PGOOD_GPIO_Port GPIOA
-
 #endif /* __MAIN_H */

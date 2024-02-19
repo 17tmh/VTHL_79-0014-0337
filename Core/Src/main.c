@@ -13,14 +13,11 @@
 #include "P0048_xx.h"
 
 static void SystemClock_Config(void);
-static void MX_GPIO_Init(void);
 
 int main(void)
 {
     HAL_Init();
     SystemClock_Config();
-
-    MX_GPIO_Init();
 
     Hs2DInInit();
     Hs2DOutInit();
@@ -39,13 +36,13 @@ int main(void)
 
     test_ResetStopwatchCoarse1();
 
-//    Init_P0048_25();
-//    StartTask1(Task_P0048_25);
+    //    Init_P0048_25();
+    //    StartTask1(Task_P0048_25);
 
     while (1)
     {
-    	uart_mirror_input();
-//        Loop_P0048_25();
+        uart_mirror_input();
+        //        Loop_P0048_25();
     }
 }
 
@@ -94,23 +91,6 @@ static void SystemClock_Config(void)
 }
 
 /**
- * @brief GPIO Initialization Function
- * @param None
- * @retval None
- */
-static void MX_GPIO_Init(void)
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-
-    GPIO_InitStruct.Pin  = PGOOD_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-}
-
-/**
  * @brief  This function is executed in case of error occurrence.
  * @retval None
  */
@@ -145,16 +125,16 @@ void assert_failed(uint8_t* file, uint32_t line)
 
 void HAL_MspInit(void)
 {
-  /* USER CODE BEGIN MspInit 0 */
+    /* USER CODE BEGIN MspInit 0 */
 
-  /* USER CODE END MspInit 0 */
+    /* USER CODE END MspInit 0 */
 
-  __HAL_RCC_SYSCFG_CLK_ENABLE();
-  __HAL_RCC_PWR_CLK_ENABLE();
+    __HAL_RCC_SYSCFG_CLK_ENABLE();
+    __HAL_RCC_PWR_CLK_ENABLE();
 
-  /* System interrupt init*/
+    /* System interrupt init*/
 
-  /* USER CODE BEGIN MspInit 1 */
+    /* USER CODE BEGIN MspInit 1 */
 
-  /* USER CODE END MspInit 1 */
+    /* USER CODE END MspInit 1 */
 }
