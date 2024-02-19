@@ -16,28 +16,15 @@ int main(void)
     HAL_Init();
     SystemClock_Config();
 
-    Hs2DInInit();
-    Hs2DOutInit();
-    SwitchXBit_init();
-
-    uart_init();
-    InitTaskHelper();
-    adc_init();
-
     test_init();
+    InitTaskHelper();
 
-    //  HAL_TIM_Base_Start_IT(&htim14);
-    //  StartTask1(default_task);
-
-    test_ResetStopwatchCoarse1();
-
-    //    Init_P0048_25();
-    //    StartTask1(Task_P0048_25);
+    Init_P0048_25();
+    StartTask1(Task_P0048_25);
 
     while (1)
     {
-        uart_mirror_input();
-        //        Loop_P0048_25();
+        Loop_P0048_25();
     }
 }
 
