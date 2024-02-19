@@ -34,6 +34,7 @@
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
+#include "P0048_xx.h"
 
 /* USER CODE END Includes */
 
@@ -128,45 +129,51 @@ int main(void)
   adc_calibrate();
 
 //  HAL_TIM_Base_Start_IT(&htim14);
-  StartTask1(default_task);
+//  StartTask1(default_task);
 
   test_ResetStopwatchCoarse1();
   /* USER CODE END 2 */
+
+  Init_P0048_25();
+
+  StartTask1(Task_P0048_25);
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  Hs2DInUpdate();
+	  Loop_P0048_25();
 
-	  for(uint8_t i = 0; i<= 5; i++)
-	  {
-		  if(Hs2DIn_IsHigh(i))
-		  {
-			  Hs2DOut_SetOutput(i, LEVEL_HIGH);
-		  }
-		  else
-		  {
-			  Hs2DOut_SetOutput(i, LEVEL_LOW);
-		  }
-	  }
-
-	  Hs2DOutUpdate();
-
-
-
-	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\nswitch = %u\n",
-		adc_get_ain0(),
-		adc_get_ain1(),
-		adc_get_ain2(),
-		SwitchXBit_getValue(4)
-	  );
-//	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
-	  uart_transmit_buffer(buffer);
-
-	  test_StartStopwatchCoarse1();
-	  HAL_Delay(100);
-	  test_StopStopwatchCoarse1();
+//	  Hs2DInUpdate();
+//
+//	  for(uint8_t i = 0; i<= 5; i++)
+//	  {
+//		  if(Hs2DIn_IsHigh(i))
+//		  {
+//			  Hs2DOut_SetOutput(i, LEVEL_HIGH);
+//		  }
+//		  else
+//		  {
+//			  Hs2DOut_SetOutput(i, LEVEL_LOW);
+//		  }
+//	  }
+//
+//	  Hs2DOutUpdate();
+//
+//
+//
+//	  sprintf((char*)buffer, "ain0 = %lu\nain1 = %lu\nain2 = %lu\nswitch = %u\n",
+//		adc_get_ain0(),
+//		adc_get_ain1(),
+//		adc_get_ain2(),
+//		SwitchXBit_getValue(4)
+//	  );
+////	  HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+//	  uart_transmit_buffer(buffer);
+//
+//	  test_StartStopwatchCoarse1();
+//	  HAL_Delay(100);
+//	  test_StopStopwatchCoarse1();
 
     /* USER CODE END WHILE */
 
