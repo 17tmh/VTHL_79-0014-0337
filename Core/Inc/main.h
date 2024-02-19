@@ -5,9 +5,6 @@
 
 void Error_Handler(void);
 
-#define RS232_TX_Pin       GPIO_PIN_9
-#define RS232_TX_GPIO_Port GPIOA
-#define RS232_RX_Pin       GPIO_PIN_10
-#define RS232_RX_GPIO_Port GPIOA
+
 
 #endif /* __MAIN_H */

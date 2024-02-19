@@ -1,7 +1,12 @@
 #include "uart.h"
-#include "main.h"
 #include <stdio.h>
 #include <string.h>
+#include "main.h"
+
+#define RS232_TX_Pin       GPIO_PIN_9
+#define RS232_TX_GPIO_Port GPIOA
+#define RS232_RX_Pin       GPIO_PIN_10
+#define RS232_RX_GPIO_Port GPIOA
 
 UART_HandleTypeDef huart1;
 
