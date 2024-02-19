@@ -10,15 +10,8 @@
 
 UART_HandleTypeDef huart1;
 
-void uart_init(void)
+void Rs232_Init(void)
 {
-    /* USER CODE BEGIN USART1_Init 0 */
-
-    /* USER CODE END USART1_Init 0 */
-
-    /* USER CODE BEGIN USART1_Init 1 */
-
-    /* USER CODE END USART1_Init 1 */
     huart1.Instance                    = USART1;
     huart1.Init.BaudRate               = 9600;
     huart1.Init.WordLength             = UART_WORDLENGTH_8B;
@@ -46,54 +39,40 @@ void uart_init(void)
     {
         Error_Handler();
     }
-    /* USER CODE BEGIN USART1_Init 2 */
-
-    /* USER CODE END USART1_Init 2 */
 }
 
-void uart_transmit_buffer(uint8_t buffer[])
+void Rs232_Transmit(uint8_t buffer[])
 {
     HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 }
 
-void uart_mirror_input()
+void Rs232_MirrorInputLoop()
 {
-    if (RxGotOverrun())
+    if (Rs232_RxGotOverrun())
     {
         // Overrun error: Bit is cleared by software sequence:
         // read to the USART_SR register followed by a read to the USART_DR register
         // In case of an overrun error: The RDR register content will not be lost but the shift
         // register will be overwritten
-        //        X301_YellowOn();
         asm("bkpt");
     }
 
-    if (RxHasByteToRead())
+    if (Rs232_RxHasByteToRead())
     {
-        uint8_t received = RxReadDataRegister();
-        if (CanWriteNextByteForTx())
+        uint8_t received = Rs232_RxReadDataRegister();
+        if (Rs232_CanWriteNextByteForTx())
         {
-            TxWriteDataRegister(received);
+            Rs232_TxWriteDataRegister(received);
         }
     }
 }
 
-/**
- * @brief UART MSP Initialization
- * This function configures the hardware resources used in this example
- * @param huart: UART handle pointer
- * @retval None
- */
 void HAL_UART_MspInit(UART_HandleTypeDef* huart)
 {
     GPIO_InitTypeDef         GPIO_InitStruct = {0};
     RCC_PeriphCLKInitTypeDef PeriphClkInit   = {0};
     if (huart->Instance == USART1)
     {
-        /* USER CODE BEGIN USART1_MspInit 0 */
-
-        /* USER CODE END USART1_MspInit 0 */
-
         /** Initializes the peripherals clocks
          */
         PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USART1;
@@ -117,26 +96,13 @@ void HAL_UART_MspInit(UART_HandleTypeDef* huart)
         GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_LOW;
         GPIO_InitStruct.Alternate = GPIO_AF1_USART1;
         HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-        /* USER CODE BEGIN USART1_MspInit 1 */
-
-        /* USER CODE END USART1_MspInit 1 */
     }
 }
 
-/**
- * @brief UART MSP De-Initialization
- * This function freeze the hardware resources used in this example
- * @param huart: UART handle pointer
- * @retval None
- */
 void HAL_UART_MspDeInit(UART_HandleTypeDef* huart)
 {
     if (huart->Instance == USART1)
     {
-        /* USER CODE BEGIN USART1_MspDeInit 0 */
-
-        /* USER CODE END USART1_MspDeInit 0 */
         /* Peripheral clock disable */
         __HAL_RCC_USART1_CLK_DISABLE();
 
@@ -145,9 +111,5 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* huart)
         PA10     ------> USART1_RX
         */
         HAL_GPIO_DeInit(GPIOA, RS232_TX_Pin | RS232_RX_Pin);
-
-        /* USER CODE BEGIN USART1_MspDeInit 1 */
-
-        /* USER CODE END USART1_MspDeInit 1 */
     }
 }

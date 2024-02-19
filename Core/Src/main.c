@@ -19,12 +19,15 @@ int main(void)
     test_init();
     InitTaskHelper();
 
+    Rs232_Init();
+
     Init_P0048_25();
     StartTask1(Task_P0048_25);
 
     while (1)
     {
         Loop_P0048_25();
+        Rs232_MirrorInputLoop();
     }
 }
 
