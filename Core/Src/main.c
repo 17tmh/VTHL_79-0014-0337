@@ -1,7 +1,4 @@
 #include "main.h"
-#include <stdio.h>
-#include "TimerInfo.h"
-#include "float_helper.h"
 #include "testing.h"
 #include "adc.h"
 #include "task_helper.h"
