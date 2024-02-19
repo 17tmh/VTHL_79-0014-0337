@@ -1,4 +1,3 @@
-
 #include "main.h"
 #include <stdio.h>
 #include "TimerInfo.h"
@@ -13,7 +12,7 @@
 #include "SwitchXBit.h"
 #include "P0048_xx.h"
 
-void        SystemClock_Config(void);
+static void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 
 int main(void)
@@ -53,7 +52,7 @@ int main(void)
  * @brief System Clock Configuration
  * @retval None
  */
-void SystemClock_Config(void)
+static void SystemClock_Config(void)
 {
     RCC_OscInitTypeDef RCC_OscInitStruct = {0};
     RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
