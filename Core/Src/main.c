@@ -26,8 +26,6 @@ int main(void)
 
     test_init();
 
-    adc_calibrate();
-
     //  HAL_TIM_Base_Start_IT(&htim14);
     //  StartTask1(default_task);
 

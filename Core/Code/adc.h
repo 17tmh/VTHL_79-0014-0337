@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 void     adc_init();
-void     adc_calibrate();
 void     adc_run();
 uint32_t adc_get_ain0();
 uint32_t adc_get_ain1();

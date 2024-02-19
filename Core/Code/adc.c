@@ -5,21 +5,14 @@
 static uint32_t          adcData[3];
 static ADC_HandleTypeDef hadc1;
 
+static void adc_calibrate();
 static void adc0();
 static void adc1();
 static void adc2();
 
 void adc_init()
 {
-    /* USER CODE BEGIN ADC1_Init 0 */
-
-    /* USER CODE END ADC1_Init 0 */
-
     ADC_ChannelConfTypeDef sConfig = {0};
-
-    /* USER CODE BEGIN ADC1_Init 1 */
-
-    /* USER CODE END ADC1_Init 1 */
 
     /** Configure the global features of the ADC (Clock, Resolution, Data Alignment and number of
      * conversion)
@@ -75,12 +68,11 @@ void adc_init()
     {
         Error_Handler();
     }
-    /* USER CODE BEGIN ADC1_Init 2 */
 
-    /* USER CODE END ADC1_Init 2 */
+    adc_calibrate();
 }
 
-void adc_calibrate()
+static void adc_calibrate()
 {
     uint32_t CalibrationValue = 0;
     if (HAL_OK == HAL_ADCEx_Calibration_Start(&hadc1))
