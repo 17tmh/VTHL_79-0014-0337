@@ -3,7 +3,7 @@
 #include "adc.h"
 #include "task_helper.h"
 #include "default_task.h"
-#include "uart.h"
+#include "Rs232.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"

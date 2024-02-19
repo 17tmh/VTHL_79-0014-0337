@@ -1,5 +1,5 @@
-#ifndef CODE_UART_H_
-#define CODE_UART_H_
+#ifndef RS232_H_h
+#define RS232_H_h
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -41,4 +41,4 @@ __attribute__((always_inline)) __STATIC_INLINE bool RxGotOverrun()
     return (huart1.Instance->ISR & USART_ISR_ORE) != 0;
 }
 
-#endif /* CODE_UART_H_ */
+#endif /* RS232_H_h */
