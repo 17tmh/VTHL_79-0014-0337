@@ -1,0 +1,208 @@
+#include "P0048_xx.h"
+#include "Hs2DigitalIn.h"
+#include "Hs2DigitalOut.h"
+#include "Hs2Booster.h"
+#include "SwitchXBit.h"
+#include "stm32f4xx_hal.h"
+#include <stdint.h>
+#include <stdbool.h>
+#include <assert.h>
+
+#define P0048_xx_VERSION_MAJOR 48
+#define P0048_24_VERSION_MINOR 25
+#define P0048_03_VERSION_MINOR 3
+
+typedef enum v_t_tag
+{
+    V25,
+    V03,
+} v_t;
+
+#define DEFAULT_BOOST_TIME_MS 4
+#define NUMBER_OF_BLINKS 3
+
+enum
+{
+    HS2_MODE_0 = 0,
+    HS2_MODE_1 = 1,
+    HS2_MODE_2 = 2,
+    HS2_MODE_3_SELFTEST = 3,
+    HS2_MODE_4 = 4,
+    HS2_MODE_5 = 5,
+    HS2_MODE_6 = 6,
+    HS2_MODE_7 = 7,
+    HS2_MODE_8 = 8,
+};
+
+static uint8_t GetMajorVersion_P0048_xx();
+static void Task(v_t version);
+static void InitFirmware(v_t version);
+static void InitHardware();
+static uint32_t GetBoostTicks(uint8_t switchBits);
+static void StartupBlinky();
+
+uint8_t GetMajorVersion_P0048_25()
+{
+    return GetMajorVersion_P0048_xx();
+}
+
+uint8_t GetMinorVersion_P0048_25()
+{
+    return P0048_24_VERSION_MINOR;
+}
+
+uint8_t GetMajorVersion_P0048_03()
+{
+    return GetMajorVersion_P0048_xx();
+}
+
+uint8_t GetMinorVersion_P0048_03()
+{
+    return P0048_03_VERSION_MINOR;
+}
+
+static uint8_t GetMajorVersion_P0048_xx()
+{
+    return P0048_xx_VERSION_MAJOR;
+}
+
+void Init_P0048_25()
+{
+    InitHardware();
+    InitFirmware(V25);
+}
+
+void Init_P0048_03()
+{
+    InitHardware();
+    InitFirmware(V03);
+}
+
+void Loop_P0048_25()
+{
+    // Nothing...
+}
+
+void Loop_P0048_03()
+{
+    // Nothing...
+}
+
+/* Call every 200us */
+void Task_P0048_25()
+{
+    Task(V25);
+}
+
+/* Call every 200us */
+void Task_P0048_03()
+{
+    Task(V03);
+}
+
+static void Task(v_t version)
+{
+    Hs2DInUpdate();
+    switch (version)
+    {
+    case V25:
+        Hs2BoosterRun(BOOSTERS_FOUR);
+        break;
+    case V03:
+        Hs2BoosterRun(BOOSTERS_TWO);
+        break;
+    default:
+        assert(0);
+    }
+    Hs2DOutUpdate();
+}
+
+static void InitFirmware(v_t version)
+{
+    Hs2DOut_BoostDisable();
+    uint32_t boostTicks;
+    switch (version)
+    {
+    case V25:
+        boostTicks = GetBoostTicks(4);
+        Hs2BoosterInit(BOOSTERS_FOUR, boostTicks);
+        break;
+    case V03:
+        boostTicks = GetBoostTicks(2);
+        Hs2BoosterInit(BOOSTERS_TWO, boostTicks);
+        break;
+    default:
+        assert(0);
+    }
+    StartupBlinky();
+}
+
+static void InitHardware()
+{
+    SwitchXBit_init();
+    Hs2DInInit();
+    Hs2DOutInit();
+}
+
+static uint32_t GetBoostTicks(uint8_t switchBits)
+{
+    uint8_t BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
+
+    switch (SwitchXBit_getValue(switchBits))
+    {
+    case HS2_MODE_0:
+        BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_1:
+        BoostTimeInMs = 3;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_2:
+        BoostTimeInMs = 5;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_3_SELFTEST:
+        // TODO selftest
+        break;
+    case HS2_MODE_4:
+        BoostTimeInMs = 6;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_5:
+        BoostTimeInMs = 7;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_6:
+        BoostTimeInMs = 8;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_7:
+        BoostTimeInMs = 10;
+        Hs2DOut_BoostEnable();
+        break;
+    case HS2_MODE_8:
+        BoostTimeInMs = 12;
+        Hs2DOut_BoostEnable();
+        break;
+    default:
+        // TODO
+        Hs2DOut_BoostDisable();
+        break;
+    }
+
+    return BoostTimeInMs * 5;
+}
+
+static void StartupBlinky()
+{
+    for (uint8_t i = 0; i < NUMBER_OF_BLINKS; i++)
+    {
+        Hs2DOut_SetOutput(5, LEVEL_HIGH);
+        Hs2DOutUpdate();
+        HAL_Delay(250);
+        Hs2DOut_SetOutput(5, LEVEL_LOW);
+        Hs2DOutUpdate();
+        HAL_Delay(250);
+    }
+}
