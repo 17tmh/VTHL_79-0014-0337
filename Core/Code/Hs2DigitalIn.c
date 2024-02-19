@@ -7,6 +7,19 @@
 
 #define INPUTNUMBER_MAX 5
 
+#define DIN0_Pin       GPIO_PIN_0
+#define DIN0_GPIO_Port GPIOA
+#define DIN1_Pin       GPIO_PIN_1
+#define DIN1_GPIO_Port GPIOA
+#define DIN2_Pin       GPIO_PIN_2
+#define DIN2_GPIO_Port GPIOA
+#define DIN3_Pin       GPIO_PIN_3
+#define DIN3_GPIO_Port GPIOA
+#define DIN4_Pin       GPIO_PIN_4
+#define DIN4_GPIO_Port GPIOA
+#define DIN5_Pin       GPIO_PIN_5
+#define DIN5_GPIO_Port GPIOA
+
 static uint8_t dIn;
 static uint8_t dInOld;
 

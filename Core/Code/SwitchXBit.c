@@ -6,6 +6,15 @@
 
 #define X_MAX 4
 
+#define DIP_VAL1_Pin       GPIO_PIN_0
+#define DIP_VAL1_GPIO_Port GPIOD
+#define DIP_VAL2_Pin       GPIO_PIN_1
+#define DIP_VAL2_GPIO_Port GPIOD
+#define DIP_VAL4_Pin       GPIO_PIN_2
+#define DIP_VAL4_GPIO_Port GPIOD
+#define DIP_VAL8_Pin       GPIO_PIN_3
+#define DIP_VAL8_GPIO_Port GPIOD
+
 static uint16_t GetMaskWithXOnes(uint8_t x);
 
 static void     init();
