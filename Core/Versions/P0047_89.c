@@ -2299,11 +2299,17 @@ void Init_P0047_89()
 
     mHS2_SET_DOUT_NOERROR; // Bis jetzt kein Fehler ...
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmultistatement-macros"
+
+    // Warning:
     // mMC_SET_STATE is a 2-statement macro but this if withouth braces
-    // applies onlfy for the first statemen
-    // We keep this error on purpose!
+    // applies only for the first statement
+    // We keep this obvious programming error on purpose!
     if (objDir.ubParm_MODE == 0x03)
         mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED);
+
+#pragma GCC diagnostic pop
 }
 
 void Loop_P0047_89()
