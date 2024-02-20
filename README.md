@@ -40,6 +40,23 @@
   - Uses `TIM17` for StopwatchFine
   - Note: Configuration of TIM16 and TIM17 is not part of the configuration in `HS2_A3_Firmware.ioc`
 
+## Known issues
+
+- In file `P0047_89.c`:
+  ```
+  #pragma GCC diagnostic push
+  #pragma GCC diagnostic ignored "-Wmultistatement-macros"
+
+  // Warning:
+  // mMC_SET_STATE is a 2-statement macro but this if withouth braces
+  // applies only for the first statement
+  // We keep this obvious programming error on purpose!
+  if (objDir.ubParm_MODE == 0x03)
+      mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED);
+
+  #pragma GCC diagnostic pop
+  ```
+
 ## CubeMX configuration
 
 File: `HS2_A3_Firmware.ioc`
