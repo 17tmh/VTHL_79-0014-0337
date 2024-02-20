@@ -996,7 +996,7 @@ static void Hs2ReadAIN0()
     uwBuf[1] = uwBuf[0];
     //         uwBuf[0] = ((uint16_t)ADRESH) << 8;
     //         uwBuf[0] += (uint16_t)ADRESL;
-//    uwBuf[0] = Adc_getValue();
+    //    uwBuf[0] = Adc_getValue();
     uwBuf[0] = adc_get_ain0();
     //         adgo = 1;                                                  // Nächste Wandlung
     adc_run();
@@ -2591,7 +2591,7 @@ static uint8_t Asy232comHandler()
         // }
         if (Rs232_CanWriteNextByteForTx() && (mASY232_GET_INDEX_COM)) // UART frei ?
         {
-        	Rs232_TxWriteDataRegister(
+            Rs232_TxWriteDataRegister(
                 ubComBuffer[ASY232_PROT_LENGTH -
                             mASY232_GET_INDEX_COM]); // Zeichen aus TX-Buffer auf UART schreiben
             mASY232_SET_INDEX_COM((mASY232_GET_INDEX_COM - 1)); // TX-Buf Ptr weiterschalten
@@ -2616,9 +2616,9 @@ void Init_P0047_10()
     Hs2DInInit();
     Hs2DOutInit();
     SwitchXBit_init();
-//    UartInit();
+    //    UartInit();
     Rs232_Init();
-//    Adc_init();
+    //    Adc_init();
     adc_init();
 
     ubSignal = 0;
