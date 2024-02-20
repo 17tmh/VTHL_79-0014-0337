@@ -5,7 +5,6 @@
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
-#include "X301Pins.h"
 
 #define HS2_FW_VERSION_MAJOR 47
 #define HS2_FW_VERSION_MINOR 33
