@@ -4,8 +4,9 @@
 #include "P0048_xx.h"
 #include "P0047_10.h"
 #include "P0047_55.h"
+#include "P0047_33.h"
 
-#define HS2_FW_VERSION 4
+#define HS2_FW_VERSION 5
 
 typedef enum Version_t_tag
 {
@@ -55,6 +56,11 @@ int main(void)
 			init = Init_P0047_55;
 			task = Task_P0047_55;
 			loop = Loop_P0047_55;
+			break;
+		case P0047_33:
+			init = Init_P0047_33;
+			task = Task_P0047_33;
+			loop = Loop_P0047_33;
 			break;
 		default:
 			break;
