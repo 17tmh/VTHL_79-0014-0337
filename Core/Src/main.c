@@ -1,13 +1,8 @@
 #include "main.h"
-#include "testing.h"
-#include "Adc.h"
 #include "task_helper.h"
-#include "default_task.h"
-#include "Rs232.h"
-#include "Hs2DigitalIn.h"
-#include "Hs2DigitalOut.h"
-#include "SwitchXBit.h"
+
 #include "P0048_xx.h"
+#include "P0047_10.h"
 
 static void SystemClock_Config(void);
 
@@ -16,10 +11,7 @@ int main(void)
     HAL_Init();
     SystemClock_Config();
 
-    test_init();
     InitTaskHelper();
-
-    Rs232_Init();
 
     Init_P0048_25();
     StartTask1(Task_P0048_25);
@@ -27,7 +19,6 @@ int main(void)
     while (1)
     {
         Loop_P0048_25();
-        Rs232_MirrorInputLoop();
     }
 }
 
