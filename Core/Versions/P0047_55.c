@@ -1,13 +1,14 @@
 #include "P0047_55.h"
 #include <stdbool.h>
 #include <stdint.h>
-#include "stm32f4xx_hal.h"
+#include "stm32g0xx_hal.h"
 #include "Rs232.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
 #include "Adc.h"
 // #include "X301Pins.h"
+#include "main.h"
 
 #define HS2_FW_VERSION_MAJOR 47
 #define HS2_FW_VERSION_MINOR 55
@@ -395,20 +396,21 @@ uint8_t Asy232init(uint8_t ubBaudrate)
 //*********************************************************************
 static uint8_t Asy232comHandler()
 {
-    if (RxGotOverrun()) // Overrun?
+    if (Rs232_RxGotOverrun()) // Overrun?
     {
-        uint8_t received = RxReadDataRegister(); // reset ORE bit by reading RDR
+        uint8_t received = Rs232_RxReadDataRegister(); // reset ORE bit by reading RDR
         UNUSED(received);
         // cren = 0;                 // RX anhalten ..
         // cren = 1;                 // und freigeben - löscht den OERR !
         mASY232_CLR_INDEX_COM;    // RX-Buf reset
         mASY232_SET_ERR_COM_FLAG; // Fehler signalisieren
                                   //        X301_YellowOn();
+        Error_Handler();
     }
 
-    if (RxHasByteToRead() && mASY232_GET_RX_FLAG) // RX-Mode und Zeichen im UART
+    if (Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG) // RX-Mode und Zeichen im UART
     {
-        ubComBuffer[mASY232_GET_INDEX_COM] = RxReadDataRegister(); // Zeichen ablegen
+        ubComBuffer[mASY232_GET_INDEX_COM] = Rs232_RxReadDataRegister(); // Zeichen ablegen
 
         ubTimer0 = 250; // Timeout für nächstes Zeichen
         mTIMER_SET_TMR0RUN;
@@ -433,14 +435,14 @@ static uint8_t Asy232comHandler()
         // {
         //     mASY232_AKTIVATE_TX;
         // }
-        if (CanWriteNextByteForTx() && (mASY232_GET_INDEX_COM)) // UART frei ?
+        if (Rs232_CanWriteNextByteForTx() && (mASY232_GET_INDEX_COM)) // UART frei ?
         {
-            TxWriteDataRegister(
+        	Rs232_TxWriteDataRegister(
                 ubComBuffer[ASY232_PROT_LENGTH -
                             mASY232_GET_INDEX_COM]); // Zeichen aus TX-Buffer auf UART schreiben
             mASY232_SET_INDEX_COM((mASY232_GET_INDEX_COM - 1)); // TX-Buf Ptr weiterschalten
         }
-        if (TxIsCompleted() && !mASY232_GET_INDEX_COM) // Telegramm vollst. 'raus ?
+        if (Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM) // Telegramm vollst. 'raus ?
         {
             mASY232_CLR_TX_FLAG; // Fertig melden
             // mASY232_AKTIVATE_RX; // Auf Empfang schalten
@@ -1402,8 +1404,10 @@ void Hs2ReadAIN0(void)
     uwBuf[1] = uwBuf[0];
     //         uwBuf[0] = ((uint16_t)ADRESH) << 8;
     //         uwBuf[0] += (uint16_t)ADRESL;
-    uwBuf[0] = Adc_getValue();
+//    uwBuf[0] = Adc_getValue();
+    uwBuf[0] = adc_get_ain0();
     //         adgo = 1;                                                  // Nächste Wandlung
+    adc_run();
     //         starten
     objDir.uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
     //     }
@@ -3427,8 +3431,10 @@ void Init_P0047_55()
     Hs2DInInit();
     Hs2DOutInit();
     SwitchXBit_init();
-    UartInit();
-    Adc_init();
+    //    UartInit();
+    Rs232_Init();
+    //    Adc_init();
+    adc_init();
 
     ubSignal = 0;
 
