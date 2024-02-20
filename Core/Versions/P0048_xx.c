@@ -19,27 +19,27 @@ typedef enum v_t_tag
 } v_t;
 
 #define DEFAULT_BOOST_TIME_MS 4
-#define NUMBER_OF_BLINKS 3
+#define NUMBER_OF_BLINKS      3
 
 enum
 {
-    HS2_MODE_0 = 0,
-    HS2_MODE_1 = 1,
-    HS2_MODE_2 = 2,
+    HS2_MODE_0          = 0,
+    HS2_MODE_1          = 1,
+    HS2_MODE_2          = 2,
     HS2_MODE_3_SELFTEST = 3,
-    HS2_MODE_4 = 4,
-    HS2_MODE_5 = 5,
-    HS2_MODE_6 = 6,
-    HS2_MODE_7 = 7,
-    HS2_MODE_8 = 8,
+    HS2_MODE_4          = 4,
+    HS2_MODE_5          = 5,
+    HS2_MODE_6          = 6,
+    HS2_MODE_7          = 7,
+    HS2_MODE_8          = 8,
 };
 
-static uint8_t GetMajorVersion_P0048_xx();
-static void Task(v_t version);
-static void InitFirmware(v_t version);
-static void InitHardware();
+static uint8_t  GetMajorVersion_P0048_xx();
+static void     Task(v_t version);
+static void     InitFirmware(v_t version);
+static void     InitHardware();
 static uint32_t GetBoostTicks(uint8_t switchBits);
-static void StartupBlinky();
+static void     StartupBlinky();
 
 uint8_t GetMajorVersion_P0048_25()
 {
