@@ -1,5 +1,5 @@
 #include "default_task.h"
-#include "adc.h"
+#include "Adc.h"
 #include "testing.h"
 #include <stdbool.h>
 

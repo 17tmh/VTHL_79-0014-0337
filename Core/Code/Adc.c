@@ -1,4 +1,4 @@
-#include "adc.h"
+#include "Adc.h"
 #include "stm32g0xx_hal.h"
 #include "main.h"
 

@@ -1,6 +1,6 @@
 #include "main.h"
 #include "testing.h"
-#include "adc.h"
+#include "Adc.h"
 #include "task_helper.h"
 #include "default_task.h"
 #include "Rs232.h"
