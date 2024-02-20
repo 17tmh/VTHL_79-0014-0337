@@ -6,8 +6,8 @@
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
 #include "Rs232.h"
-#include "X301Pins.h"
 #include "Adc.h"
+#include "main.h"
 
 #define HS2_FW_VERSION_MAJOR 47 // P0047
 #define HS2_FW_VERSION_MINOR 10 // -10
@@ -2557,7 +2557,7 @@ static uint8_t Asy232comHandler()
         // cren = 1;                 // und freigeben - löscht den OERR !
         mASY232_CLR_INDEX_COM;    // RX-Buf reset
         mASY232_SET_ERR_COM_FLAG; // Fehler signalisieren
-        X301_YellowOn();
+        Error_Handler();
     }
 
     if (RxHasByteToRead() && mASY232_GET_RX_FLAG) // RX-Mode und Zeichen im UART
