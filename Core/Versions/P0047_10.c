@@ -1,7 +1,7 @@
 #include "P0047_10.h"
 #include <stdbool.h>
 #include <stdint.h>
-#include "stm32f4xx_hal.h"
+#include "stm32g0xx_hal.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
