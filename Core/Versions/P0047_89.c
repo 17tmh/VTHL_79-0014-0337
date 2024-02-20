@@ -1,13 +1,13 @@
 #include "P0047_89.h"
 #include <stdbool.h>
 #include <stdint.h>
-#include "stm32f4xx_hal.h"
+#include "stm32g0xx_hal.h"
 #include "Rs232.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
 // #include "Adc.h"
-// #include "X301Pins.h"
+#include "main.h"
 
 #define HS2_FW_VERSION_MAJOR 47
 #define HS2_FW_VERSION_MINOR 89
@@ -1514,6 +1514,8 @@ static uint8_t Asy232comHandler(void)
         // cren = 1;                 // und freigeben - löscht den OERR !
         mASY232_CLR_INDEX_COM;    // RX-Buf reset
         mASY232_SET_ERR_COM_FLAG; // Fehler signalisieren
+
+        Error_Handler();
                                   //        X301_YellowOn();
     }
 
