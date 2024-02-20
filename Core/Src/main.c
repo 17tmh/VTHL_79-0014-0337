@@ -4,7 +4,26 @@
 #include "P0048_xx.h"
 #include "P0047_10.h"
 
+#define HS2_FW_VERSION 1
+
+typedef enum Version_t_tag
+{
+    Empty    = 0, // S1[5..8] = 0000
+    P0048_03 = 1, // S1[5..8] = 1000
+    P0048_25 = 2, // S1[5..8] = 0100
+    P0047_10 = 3, // S1[5..8] = 1100
+    P0047_55 = 4, // S1[5..8] = 0010
+    P0047_33 = 5, // S1[5..8] = 1010
+    P0047_89 = 6, // S1[5..8] = 0110
+    P0047_78 = 7, // S1[5..8] = 1110
+    P0047_44 = 8, // S1[5..8] = 0001
+} Version_t;
+
 static void SystemClock_Config(void);
+
+static void (*init)();
+static void (*task)();
+static void (*loop)();
 
 int main(void)
 {
@@ -13,12 +32,39 @@ int main(void)
 
     InitTaskHelper();
 
-    Init_P0048_25();
-    StartTask1(Task_P0048_25);
+    switch (HS2_FW_VERSION) {
+		case Empty:
+			break;
+		case P0048_03:
+			init = Init_P0048_03;
+			task = Task_P0048_03;
+			loop = Loop_P0048_03;
+			break;
+		case P0048_25:
+			init = Init_P0048_25;
+			task = Task_P0048_25;
+			loop = Loop_P0048_25;
+			break;
+		case P0047_10:
+			init = Init_P0047_10;
+			task = Task_P0047_10;
+			loop = Loop_P0047_10;
+			break;
+		case P0047_55:
+//			init = Init_P0047_55;
+//			task = Task_P0047_55;
+//			loop = Loop_P0047_55;
+			break;
+		default:
+			break;
+	}
+
+    init();
+    StartTask1(task);
 
     while (1)
     {
-        Loop_P0048_25();
+        loop();
     }
 }
 
