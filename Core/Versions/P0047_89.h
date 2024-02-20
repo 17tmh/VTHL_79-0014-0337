@@ -5,8 +5,8 @@
 
 uint8_t GetMajorVersion_P0047_89();
 uint8_t GetMinorVersion_P0047_89();
-void Init_P0047_89();
-void Loop_P0047_89();
-void Task_P0047_89();
+void    Init_P0047_89();
+void    Loop_P0047_89();
+void    Task_P0047_89();
 
 #endif /* P0047_89_H_ */

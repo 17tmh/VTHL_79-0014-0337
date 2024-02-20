@@ -44,24 +44,24 @@ typedef struct __packed ObjDir_t_tag
                             //		FLAG0.2 = OT Drift Kompensations Zyklus
                             //		FLAG0.3 = H+L Test Mode (Reserved)
 
-    uint8_t ubParm_STATUS0;    /* 08: Status Code während Zyklusbearbeitung */
-    uint8_t ubParm_STATUS1;    /* 09: Erweiterter Statuscode (z.B.: bei Fehlersituation) */
-    uint16_t uwParm_RAMPOS;    /* 0A: Aktuelle Stößelposition (=AIN0 gefiltert) */
-    uint8_t ubParm_DIN0;       /* 0C: Digitale Eingänge */
-    uint8_t ubParm_UTREACHED;  /* 0D: Schaltabstand: PUNCH UT reached */
-    uint8_t ubParm_DOUT0;      /* 0E: Digitale Ausgänge (nur Rücklesen) */
-    uint8_t ubParm_BOOSTREQ;   /* 0F: BOOST Output   */
-    uint16_t uwParm_POS1;      /* 10: Position:    Werkzeugwechsel     Low-Byte */
-    uint16_t uwParm_POS2;      /* 12: Position:    Startlage bzw. OT       Low-Byte */
-    uint16_t uwParm_POS5;      /* 14: Position:    Endlage bzw. UT     Low-Byte */
-    uint16_t uwParm_POS6;      /* 16: Position:    Lage für X/Y Freigabe (READY)   Low-Bye */
-    uint8_t ubParm_TIME2;      /* 18: Zeit:    Verweilzeit in UT (für Umformung) */
-    uint8_t ubParm_PARM_BOOST; /* 19: Boost Time in ms */
-    uint8_t ubParm_PARM_OT1;   /* 1A: Schaltabstand (Incremente) für PUNCH (def.: 40) */
-    uint8_t ubParm_PARM_UT1;   /* 1B: Schaltabstand (Incremente) für PUNCH (def.: 40) */
-    uint8_t ubParm_PARM_OT2;   /* 1C: Schaltabstand (Incremente) für FORM  (def.:  4) */
-    uint8_t ubParm_PARM_UT2;   /* 1D: Schaltabstand (Incremente) für FORM  (def.:  4) */
-    uint16_t uwParm_POS_OT;    /* 1E: Wirksamer OT  */
+    uint8_t  ubParm_STATUS0;    /* 08: Status Code während Zyklusbearbeitung */
+    uint8_t  ubParm_STATUS1;    /* 09: Erweiterter Statuscode (z.B.: bei Fehlersituation) */
+    uint16_t uwParm_RAMPOS;     /* 0A: Aktuelle Stößelposition (=AIN0 gefiltert) */
+    uint8_t  ubParm_DIN0;       /* 0C: Digitale Eingänge */
+    uint8_t  ubParm_UTREACHED;  /* 0D: Schaltabstand: PUNCH UT reached */
+    uint8_t  ubParm_DOUT0;      /* 0E: Digitale Ausgänge (nur Rücklesen) */
+    uint8_t  ubParm_BOOSTREQ;   /* 0F: BOOST Output   */
+    uint16_t uwParm_POS1;       /* 10: Position:    Werkzeugwechsel     Low-Byte */
+    uint16_t uwParm_POS2;       /* 12: Position:    Startlage bzw. OT       Low-Byte */
+    uint16_t uwParm_POS5;       /* 14: Position:    Endlage bzw. UT     Low-Byte */
+    uint16_t uwParm_POS6;       /* 16: Position:    Lage für X/Y Freigabe (READY)   Low-Bye */
+    uint8_t  ubParm_TIME2;      /* 18: Zeit:    Verweilzeit in UT (für Umformung) */
+    uint8_t  ubParm_PARM_BOOST; /* 19: Boost Time in ms */
+    uint8_t  ubParm_PARM_OT1;   /* 1A: Schaltabstand (Incremente) für PUNCH (def.: 40) */
+    uint8_t  ubParm_PARM_UT1;   /* 1B: Schaltabstand (Incremente) für PUNCH (def.: 40) */
+    uint8_t  ubParm_PARM_OT2;   /* 1C: Schaltabstand (Incremente) für FORM  (def.:  4) */
+    uint8_t  ubParm_PARM_UT2;   /* 1D: Schaltabstand (Incremente) für FORM  (def.:  4) */
+    uint16_t uwParm_POS_OT;     /* 1E: Wirksamer OT  */
 
     // Ende der Variablen, welche über die Datenleitung zugänglich sind
 } ObjDir_t;
@@ -79,111 +79,111 @@ static uint8_t ubHS2Flags = 0; // HS2Flags.0 = ACK_BUSY
 
 static uint8_t ubDilSwitch = 0;
 
-#define HS2_MSG_INIT 0           // 22.07.02/Bra
-#define HS2_MSG_WAIT_REC 1       // 22.07.02/Bra
-#define HS2_MSG_CHK_DATA 2       // 22.07.02/Bra
-#define HS2_MSG_DATA_ERROR 3     // 22.07.02/Bra
-#define HS2_MSG_PROCESS_DATA 4   // 22.07.02/Bra
-#define HS2_MSG_TX_ACK 5         // 22.07.02/Bra
+#define HS2_MSG_INIT           0 // 22.07.02/Bra
+#define HS2_MSG_WAIT_REC       1 // 22.07.02/Bra
+#define HS2_MSG_CHK_DATA       2 // 22.07.02/Bra
+#define HS2_MSG_DATA_ERROR     3 // 22.07.02/Bra
+#define HS2_MSG_PROCESS_DATA   4 // 22.07.02/Bra
+#define HS2_MSG_TX_ACK         5 // 22.07.02/Bra
 #define HS2_MSG_WAIT_TX_ACK_OK 6 // 22.07.02/Bra
 
-#define HS2_STATUS1_NOERR 0    // Kein Fehler
-#define HS2_STATUS1_RX_CHK 1   // Empfangsfehler, z.B. Checksum
-#define HS2_STATUS1_CMD_ERR 2  // Kommandofehler, z.B. Adresse
-#define HS2_STATUS1_PARMERR 3  // Keine gültigen Hub-Parameter
+#define HS2_STATUS1_NOERR    0 // Kein Fehler
+#define HS2_STATUS1_RX_CHK   1 // Empfangsfehler, z.B. Checksum
+#define HS2_STATUS1_CMD_ERR  2 // Kommandofehler, z.B. Adresse
+#define HS2_STATUS1_PARMERR  3 // Keine gültigen Hub-Parameter
 #define HS2_STATUS1_STARTERR 4 // Start nicht in POS2
 
-#define HS2_STATUS1_PUNCH_BUSY 10 // PUNCH
+#define HS2_STATUS1_PUNCH_BUSY     10 // PUNCH
 #define HS2_STATUS1_PUNCH_TMOUT_UT 11
 #define HS2_STATUS1_PUNCH_TMOUT_OT 12
-#define HS2_STATUS1_PUNCH_NOUT 13
-#define HS2_STATUS1_PUNCH_OK 19
+#define HS2_STATUS1_PUNCH_NOUT     13
+#define HS2_STATUS1_PUNCH_OK       19
 
-#define HS2_STATUS1_FORM_BUSY 20 // FORM
+#define HS2_STATUS1_FORM_BUSY     20 // FORM
 #define HS2_STATUS1_FORM_TMOUT_UT 21
 #define HS2_STATUS1_FORM_TMOUT_OT 22
-#define HS2_STATUS1_FORM_OK 29
+#define HS2_STATUS1_FORM_OK       29
 
-#define HS2_STATUS1_HOME_BUSY 30     // HOME
+#define HS2_STATUS1_HOME_BUSY     30 // HOME
 #define HS2_STATUS1_HOME_TMOUT_OT 31 // HOME
 #define HS2_STATUS1_HOME_TMOUT_UT 32 // HOME
-#define HS2_STATUS1_HOME_OK 39
+#define HS2_STATUS1_HOME_OK       39
 
-#define HS2_STATUS1_SEEK_BUSY 40     // SEEK
+#define HS2_STATUS1_SEEK_BUSY     40 // SEEK
 #define HS2_STATUS1_SEEK_TMOUT_UT 41 // SEEK
 #define HS2_STATUS1_SEEK_TMOUT_OT 42 // SEEK
-#define HS2_STATUS1_SEEK_OK 49
+#define HS2_STATUS1_SEEK_OK       49
 
 #define HS2_BOOST_REQ0 0x01 // 22.07.02/Bra
 #define HS2_BOOST_REQ1 0x02 // 22.07.02/Bra
 #define HS2_BOOST_REQ2 0x04 // 22.07.02/Bra
 #define HS2_BOOST_REQ3 0x08 // 22.07.02/Bra
 
-#define HS2_ACK_ERROR 0x80       // 22.07.02/Bra
-#define HS2_ACK_BUSY 0xFF        // 22.07.02/Bra
+#define HS2_ACK_ERROR       0x80 // 22.07.02/Bra
+#define HS2_ACK_BUSY        0xFF // 22.07.02/Bra
 #define HS2_REQ_WRITE_1BYTE 0x2F // 22.07.02/Bra
-#define HS2_REQ_READ 0x40        // 22.07.02/Bra
-#define HS2_ACK_WRITE 0x60       // 22.07.02/Bra
-#define HS2_ACK_RD1BYTE 0x4F     // 22.07.02/Bra
+#define HS2_REQ_READ        0x40 // 22.07.02/Bra
+#define HS2_ACK_WRITE       0x60 // 22.07.02/Bra
+#define HS2_ACK_RD1BYTE     0x4F // 22.07.02/Bra
 
 #define HS2_MAX_OBJECTS 0x1F
 
-#define mHS2_GET_FLAG0_PARMOK (objDir.ubParm_FLAG0 & 0x01)
-#define mHS2_SET_FLAG0_PARMOK (objDir.ubParm_FLAG0 |= 0x01)
-#define mHS2_CLR_FLAG0_PARMOK (objDir.ubParm_FLAG0 &= ~0x01)
-#define mHS2_GET_FLAG0_HOMEOK (objDir.ubParm_FLAG0 & 0x02)
-#define mHS2_SET_FLAG0_HOMEOK (objDir.ubParm_FLAG0 |= 0x02)
-#define mHS2_CLR_FLAG0_HOMEOK (objDir.ubParm_FLAG0 &= ~0x02)
+#define mHS2_GET_FLAG0_PARMOK  (objDir.ubParm_FLAG0 & 0x01)
+#define mHS2_SET_FLAG0_PARMOK  (objDir.ubParm_FLAG0 |= 0x01)
+#define mHS2_CLR_FLAG0_PARMOK  (objDir.ubParm_FLAG0 &= ~0x01)
+#define mHS2_GET_FLAG0_HOMEOK  (objDir.ubParm_FLAG0 & 0x02)
+#define mHS2_SET_FLAG0_HOMEOK  (objDir.ubParm_FLAG0 |= 0x02)
+#define mHS2_CLR_FLAG0_HOMEOK  (objDir.ubParm_FLAG0 &= ~0x02)
 #define mHS2_GET_FLAG0_RESERVE (objDir.ubParm_FLAG0 & 0x04)
 #define mHS2_SET_FLAG0_RESERVE (objDir.ubParm_FLAG0 |= 0x04)
 #define mHS2_CLR_FLAG0_RESERVE (objDir.ubParm_FLAG0 &= ~0x04)
-#define mHS2_GET_FLAG0_HLTEST (objDir.ubParm_FLAG0 & 0x08)
-#define mHS2_SET_FLAG0_HLTEST (objDir.ubParm_FLAG0 |= 0x08)
-#define mHS2_CLR_FLAG0_HLTEST (objDir.ubParm_FLAG0 &= ~0x08)
-#define mHS2_GET_HS2_FULL 1
+#define mHS2_GET_FLAG0_HLTEST  (objDir.ubParm_FLAG0 & 0x08)
+#define mHS2_SET_FLAG0_HLTEST  (objDir.ubParm_FLAG0 |= 0x08)
+#define mHS2_CLR_FLAG0_HLTEST  (objDir.ubParm_FLAG0 &= ~0x08)
+#define mHS2_GET_HS2_FULL      1
 
-#define mHS2_GET_HS2_FLAG_ACK_BUSY (ubHS2Flags & 0x01)
-#define mHS2_SET_HS2_FLAG_ACK_BUSY (ubHS2Flags |= 0x01)
-#define mHS2_CLR_HS2_FLAG_ACK_BUSY (ubHS2Flags &= ~0x01)
-#define mHS2_GET_HS2_FLAG_OTTIMER (ubHS2Flags & 0x02)
-#define mHS2_SET_HS2_FLAG_OTTIMER (ubHS2Flags |= 0x02)
-#define mHS2_CLR_HS2_FLAG_OTTIMER (ubHS2Flags &= ~0x02)
-#define mHS2_GET_HS2_FLAG_PUNCHREQ (ubHS2Flags & 0x04)
-#define mHS2_SET_HS2_FLAG_PUNCHREQ (ubHS2Flags |= 0x04)
-#define mHS2_CLR_HS2_FLAG_PUNCHREQ (ubHS2Flags &= ~0x04)
-#define mHS2_GET_HS2_FLAG_FORMREQ (ubHS2Flags & 0x08)
-#define mHS2_SET_HS2_FLAG_FORMREQ (ubHS2Flags |= 0x08)
-#define mHS2_CLR_HS2_FLAG_FORMREQ (ubHS2Flags &= ~0x08)
+#define mHS2_GET_HS2_FLAG_ACK_BUSY   (ubHS2Flags & 0x01)
+#define mHS2_SET_HS2_FLAG_ACK_BUSY   (ubHS2Flags |= 0x01)
+#define mHS2_CLR_HS2_FLAG_ACK_BUSY   (ubHS2Flags &= ~0x01)
+#define mHS2_GET_HS2_FLAG_OTTIMER    (ubHS2Flags & 0x02)
+#define mHS2_SET_HS2_FLAG_OTTIMER    (ubHS2Flags |= 0x02)
+#define mHS2_CLR_HS2_FLAG_OTTIMER    (ubHS2Flags &= ~0x02)
+#define mHS2_GET_HS2_FLAG_PUNCHREQ   (ubHS2Flags & 0x04)
+#define mHS2_SET_HS2_FLAG_PUNCHREQ   (ubHS2Flags |= 0x04)
+#define mHS2_CLR_HS2_FLAG_PUNCHREQ   (ubHS2Flags &= ~0x04)
+#define mHS2_GET_HS2_FLAG_FORMREQ    (ubHS2Flags & 0x08)
+#define mHS2_SET_HS2_FLAG_FORMREQ    (ubHS2Flags |= 0x08)
+#define mHS2_CLR_HS2_FLAG_FORMREQ    (ubHS2Flags &= ~0x08)
 #define mHS2_GET_HS2_FLAG_SEEKFINISH (ubHS2Flags & 0x10)
 #define mHS2_SET_HS2_FLAG_SEEKFINISH (ubHS2Flags |= 0x10)
 #define mHS2_CLR_HS2_FLAG_SEEKFINISH (ubHS2Flags &= ~0x10)
-#define mHS2_GET_HS2_FLAG_OTCORR (ubHS2Flags & 0x20)
-#define mHS2_SET_HS2_FLAG_OTCORR (ubHS2Flags |= 0x20)
-#define mHS2_CLR_HS2_FLAG_OTCORR (ubHS2Flags &= ~0x20)
-#define mHS2_GET_HS2_FLAG_NH (ubHS2Flags & 0x40)
-#define mHS2_SET_HS2_FLAG_NH (ubHS2Flags |= 0x40)
-#define mHS2_CLR_HS2_FLAG_NH (ubHS2Flags &= ~0x40)
+#define mHS2_GET_HS2_FLAG_OTCORR     (ubHS2Flags & 0x20)
+#define mHS2_SET_HS2_FLAG_OTCORR     (ubHS2Flags |= 0x20)
+#define mHS2_CLR_HS2_FLAG_OTCORR     (ubHS2Flags &= ~0x20)
+#define mHS2_GET_HS2_FLAG_NH         (ubHS2Flags & 0x40)
+#define mHS2_SET_HS2_FLAG_NH         (ubHS2Flags |= 0x40)
+#define mHS2_CLR_HS2_FLAG_NH         (ubHS2Flags &= ~0x40)
 
-#define HS2_CMD_RESET 0x00
-#define HS2_CMD_HOME 0x01
-#define HS2_CMD_SEEK 0x02
-#define HS2_CMD_PUNCH 0x03
-#define HS2_CMD_FORM 0x04
-#define HS2_CMD_WHEEL 0x05
-#define HS2_CMD_JOG 0x06
-#define HS2_CMD_GETDA 0x10
-#define HS2_CMD_LOCK 0x11
+#define HS2_CMD_RESET  0x00
+#define HS2_CMD_HOME   0x01
+#define HS2_CMD_SEEK   0x02
+#define HS2_CMD_PUNCH  0x03
+#define HS2_CMD_FORM   0x04
+#define HS2_CMD_WHEEL  0x05
+#define HS2_CMD_JOG    0x06
+#define HS2_CMD_GETDA  0x10
+#define HS2_CMD_LOCK   0x11
 #define HS2_CMD_UNLOCK 0x12
 
 #define HS2_CMD_GETDA_FWREV_MIN 0
 #define HS2_CMD_GETDA_FWREV_MAJ 1
 
-#define HS2_MODE_0 0x00
-#define HS2_MODE_1 0x01
-#define HS2_MODE_2 0x02
-#define HS2_MODE_3 0x03
-#define HS2_MODE_4 0x04
-#define HS2_MODE_5 0x05
+#define HS2_MODE_0  0x00
+#define HS2_MODE_1  0x01
+#define HS2_MODE_2  0x02
+#define HS2_MODE_3  0x03
+#define HS2_MODE_4  0x04
+#define HS2_MODE_5  0x05
 #define HS2_MODE_14 0x0E
 #define HS2_MODE_15 0x0F
 
@@ -199,32 +199,32 @@ static uint8_t ubDilSwitch = 0;
 #define mHS2_GET_DOUT_L1_DOWN (objDir.ubParm_DOUT0 & 0x01)
 #define mHS2_SET_DOUT_L1_DOWN (objDir.ubParm_DOUT0 |= 0x01)
 #define mHS2_CLR_DOUT_L1_DOWN (objDir.ubParm_DOUT0 &= ~0x01)
-#define mHS2_GET_DOUT_L2_UP (objDir.ubParm_DOUT0 & 0x02)
-#define mHS2_SET_DOUT_L2_UP (objDir.ubParm_DOUT0 |= 0x02)
-#define mHS2_CLR_DOUT_L2_UP (objDir.ubParm_DOUT0 &= ~0x02)
-#define mHS2_GET_DOUT_L1_NH (objDir.ubParm_DOUT0 & 0x04)
-#define mHS2_SET_DOUT_L1_NH (objDir.ubParm_DOUT0 |= 0x04)
-#define mHS2_CLR_DOUT_L1_NH (objDir.ubParm_DOUT0 &= ~0x04)
-#define mHS2_GET_DOUT_L2_NH (objDir.ubParm_DOUT0 & 0x08)
-#define mHS2_SET_DOUT_L2_NH (objDir.ubParm_DOUT0 |= 0x08)
-#define mHS2_CLR_DOUT_L2_NH (objDir.ubParm_DOUT0 &= ~0x08)
+#define mHS2_GET_DOUT_L2_UP   (objDir.ubParm_DOUT0 & 0x02)
+#define mHS2_SET_DOUT_L2_UP   (objDir.ubParm_DOUT0 |= 0x02)
+#define mHS2_CLR_DOUT_L2_UP   (objDir.ubParm_DOUT0 &= ~0x02)
+#define mHS2_GET_DOUT_L1_NH   (objDir.ubParm_DOUT0 & 0x04)
+#define mHS2_SET_DOUT_L1_NH   (objDir.ubParm_DOUT0 |= 0x04)
+#define mHS2_CLR_DOUT_L1_NH   (objDir.ubParm_DOUT0 &= ~0x04)
+#define mHS2_GET_DOUT_L2_NH   (objDir.ubParm_DOUT0 & 0x08)
+#define mHS2_SET_DOUT_L2_NH   (objDir.ubParm_DOUT0 |= 0x08)
+#define mHS2_CLR_DOUT_L2_NH   (objDir.ubParm_DOUT0 &= ~0x08)
 #define mHS2_GET_DOUT_SCODE_0 (objDir.ubParm_DOUT0 & 0x10)
 #define mHS2_SET_DOUT_SCODE_0 (objDir.ubParm_DOUT0 |= 0x10)
 #define mHS2_CLR_DOUT_SCODE_0 (objDir.ubParm_DOUT0 &= ~0x10)
 #define mHS2_GET_DOUT_SCODE_1 (objDir.ubParm_DOUT0 & 0x20)
 #define mHS2_SET_DOUT_SCODE_1 (objDir.ubParm_DOUT0 |= 0x20)
 #define mHS2_CLR_DOUT_SCODE_1 (objDir.ubParm_DOUT0 &= ~0x20)
-#define mHS2_GET_DOUT_READY (objDir.ubParm_DOUT0 & 0x40)
-#define mHS2_SET_DOUT_READY (objDir.ubParm_DOUT0 |= 0x40)
-#define mHS2_CLR_DOUT_READY (objDir.ubParm_DOUT0 &= ~0x40)
+#define mHS2_GET_DOUT_READY   (objDir.ubParm_DOUT0 & 0x40)
+#define mHS2_SET_DOUT_READY   (objDir.ubParm_DOUT0 |= 0x40)
+#define mHS2_CLR_DOUT_READY   (objDir.ubParm_DOUT0 &= ~0x40)
 #define mHS2_GET_DOUT_NOERROR (objDir.ubParm_DOUT0 & 0x80)
 #define mHS2_SET_DOUT_NOERROR (objDir.ubParm_DOUT0 |= 0x80)
 #define mHS2_CLR_DOUT_NOERROR (objDir.ubParm_DOUT0 &= ~0x80)
-#define mHS2_CLR_DOUT0_ALL (objDir.ubParm_DOUT0 = 0x00)
-#define mHS2_CLR_DOUT0_VALVES \
-    mHS2_CLR_DOUT_L1_DOWN;    \
-    mHS2_CLR_DOUT_L2_UP;      \
-    mHS2_CLR_DOUT_L1_NH;      \
+#define mHS2_CLR_DOUT0_ALL    (objDir.ubParm_DOUT0 = 0x00)
+#define mHS2_CLR_DOUT0_VALVES                                                                      \
+    mHS2_CLR_DOUT_L1_DOWN;                                                                         \
+    mHS2_CLR_DOUT_L2_UP;                                                                           \
+    mHS2_CLR_DOUT_L1_NH;                                                                           \
     mHS2_CLR_DOUT_L2_NH
 
 #define mHS2_SET_ENABLE_BOOSTER (ENBOOST = 0)
@@ -250,20 +250,20 @@ static uint8_t ubDilSwitch = 0;
 // #define mHS2_GET_DIN_UDSEL   	(objDir.ubParm_DIN0   &  0x02)
 #define mHS2_GET_DIN_START1 (objDir.ubParm_DIN0 & 0x04)
 #define mHS2_GET_DIN_START2 (objDir.ubParm_DIN0 & 0x08)
-#define mHS2_GET_DIN_UT (objDir.ubParm_DIN0 & 0x10)
-#define mHS2_GET_DIN_OT (objDir.ubParm_DIN0 & 0x20)
-#define mHS2_GET_DIN_NH (objDir.ubParm_DIN0 & 0x02)
+#define mHS2_GET_DIN_UT     (objDir.ubParm_DIN0 & 0x10)
+#define mHS2_GET_DIN_OT     (objDir.ubParm_DIN0 & 0x20)
+#define mHS2_GET_DIN_NH     (objDir.ubParm_DIN0 & 0x02)
 
 #define mHS2_GET_DIN_RUN_OLD (ubDIN0_OLD & 0x01) // P0047-82/Hai
 // #define mHS2_GET_DIN_UDSEL_OLD  (ubDIN0_OLD & 0x02)			// P0047-01/Bra
 #define mHS2_GET_DIN_START1_OLD (ubDIN0_OLD & 0x04) // P0047-01/Bra
 #define mHS2_GET_DIN_START2_OLD (ubDIN0_OLD & 0x08) // P0047-01/Bra
-#define mHS2_GET_DIN_NH_OLD (ubDIN0_OLD & 0x02)     // P0047-85/Hai
+#define mHS2_GET_DIN_NH_OLD     (ubDIN0_OLD & 0x02) // P0047-85/Hai
 
 #define mHS2_SET_STATUS0(x) (objDir.ubParm_STATUS0 = x)
-#define mHS2_GET_STATUS0 (objDir.ubParm_STATUS0)
+#define mHS2_GET_STATUS0    (objDir.ubParm_STATUS0)
 #define mHS2_SET_STATUS1(x) (objDir.ubParm_STATUS1 = x)
-#define mHS2_GET_STATUS1 (objDir.ubParm_STATUS1)
+#define mHS2_GET_STATUS1    (objDir.ubParm_STATUS1)
 
 // Port defines
 
@@ -296,18 +296,18 @@ static bool BOOST3;
 // static bool SWITCH_BIT4;
 
 // void main( void);
-static void HS2InitVariables(void);
+static void    HS2InitVariables(void);
 static uint8_t Hs2MessageHandler(uint8_t);
 static uint8_t Hs2WriteData(void);
 static uint8_t Hs2ReadData(void);
-static void Hs2GenerateBoosterSignal(void);
-static void Hs2ReadDINs(void);
-static void Hs2WriteDOUTs(void);
-static void Hs2ReadAIN0(void);
+static void    Hs2GenerateBoosterSignal(void);
+static void    Hs2ReadDINs(void);
+static void    Hs2WriteDOUTs(void);
+static void    Hs2ReadAIN0(void);
 static uint8_t Hs2GetSignal(void);
 static uint8_t HS2ParameterCheck(void);
-static void HS2ParmSet1(void);
-static void HS2ParmSet2(void);
+static void    HS2ParmSet1(void);
+static void    HS2ParmSet2(void);
 
 //--------------------------------------------------------------------------------
 //
@@ -339,16 +339,16 @@ static void HS2ParmSet2(void);
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
 
-static uint8_t ubTimer0 = 0;
-static uint8_t ubTimer1;
+static uint8_t  ubTimer0 = 0;
+static uint8_t  ubTimer1;
 static uint16_t uwTimer2;
 static uint16_t uwTimer3;
 static uint16_t ubTimer1msPrescale;
-static uint8_t ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
-                            // ubTimerFlag.1 = TMR1RUN
-                            // ubTimerFlag.2 = TMR2RUN
-                            // ubTimerFlag.3 = TMR3RUN
-                            // ubTimerFlag.4..7 = frei
+static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
+                             // ubTimerFlag.1 = TMR1RUN
+                             // ubTimerFlag.2 = TMR2RUN
+                             // ubTimerFlag.3 = TMR3RUN
+                             // ubTimerFlag.4..7 = frei
 
 //---------------------------- Ende: TIMER.C -----------------------------------------
 
@@ -366,55 +366,55 @@ static uint8_t ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
 
 //------------ Konstanten ------------------------------------------------
 
-#define ASY_BAUD_1200_8_20MHZ 0
-#define ASY_BAUD_9600_8_20MHZ 1
+#define ASY_BAUD_1200_8_20MHZ  0
+#define ASY_BAUD_9600_8_20MHZ  1
 #define ASY_BAUD_19200_8_20MHZ 2
 #define ASY_BAUD_38400_8_20MHZ 3
 
 #define ASY232_RECEIVED_4BYTE 0
-#define ASY232_TIMEOUT 1
-#define ASY232_OVERRUN 2
+#define ASY232_TIMEOUT        1
+#define ASY232_OVERRUN        2
 
 #define mASY232_SET_INDEX_COM(x) (ubComCtrl = (ubComCtrl & 0xF0) | (0x0F & x))
-#define mASY232_SET_RX_FLAG (ubComCtrl |= 0x10)
-#define mASY232_SET_TX_FLAG (ubComCtrl |= 0x20)
+#define mASY232_SET_RX_FLAG      (ubComCtrl |= 0x10)
+#define mASY232_SET_TX_FLAG      (ubComCtrl |= 0x20)
 #define mASY232_SET_ERR_COM_FLAG (ubComCtrl |= 0x40)
 // #define mASY232_SET_RX_COMP_FLAG    ( ubComCtrl |=  0x80 )	// Beudeutung unklar, nicht
 // verwendet ?!
 
-#define mASY232_GET_INDEX_COM (ubComCtrl & 0x0F)
-#define mASY232_GET_RX_FLAG (ubComCtrl & 0x10)
-#define mASY232_GET_TX_FLAG (ubComCtrl & 0x20)
+#define mASY232_GET_INDEX_COM    (ubComCtrl & 0x0F)
+#define mASY232_GET_RX_FLAG      (ubComCtrl & 0x10)
+#define mASY232_GET_TX_FLAG      (ubComCtrl & 0x20)
 #define mASY232_GET_ERR_COM_FLAG (ubComCtrl & 0x40)
 // #define mASY232_GET_RX_COMP_FLAG    ( ubComCtrl  &  0x80 )
 
-#define mASY232_CLR_INDEX_COM (ubComCtrl &= ~0x0F)
-#define mASY232_CLR_RX_FLAG (ubComCtrl &= ~0x10)
-#define mASY232_CLR_TX_FLAG (ubComCtrl &= ~0x20)
+#define mASY232_CLR_INDEX_COM    (ubComCtrl &= ~0x0F)
+#define mASY232_CLR_RX_FLAG      (ubComCtrl &= ~0x10)
+#define mASY232_CLR_TX_FLAG      (ubComCtrl &= ~0x20)
 #define mASY232_CLR_ERR_COM_FLAG (ubComCtrl &= ~0x40)
 // #define mASY232_CLR_RX_COMP_FLAG    ( ubComCtrl &= ~0x80 )
 #define mASY232_CLR_COM_CTRL (ubComCtrl = 0x00)
 
 #define ASY232_PROT_LENGTH 0x04
 
-#define mASY232_AKTIVATE_RX \
-    spen = 1;               \
-    oerr = 0;               \
-    ferr = 0;               \
-    cren = 1;               \
-    txen = 0;               \
-    rcie = 0;               \
+#define mASY232_AKTIVATE_RX                                                                        \
+    spen = 1;                                                                                      \
+    oerr = 0;                                                                                      \
+    ferr = 0;                                                                                      \
+    cren = 1;                                                                                      \
+    txen = 0;                                                                                      \
+    rcie = 0;                                                                                      \
     rcif = 0
 
-#define mASY232_AKTIVATE_TX \
-    cren = 0;               \
+#define mASY232_AKTIVATE_TX                                                                        \
+    cren = 0;                                                                                      \
     txen = 1
 
-#define ASY_FLAG_RECEIVE \
-    ASY_FLAGS, 0;        \
+#define ASY_FLAG_RECEIVE                                                                           \
+    ASY_FLAGS, 0;                                                                                  \
     Receive active
-#define ASY_FLAG_TRANSMIT \
-    ASY_FLAGS, 1;         \
+#define ASY_FLAG_TRANSMIT                                                                          \
+    ASY_FLAGS, 1;                                                                                  \
     Transmit active
 
 //------------ Variablen -------------------------------------------------
@@ -452,123 +452,123 @@ static uint8_t ubMcCycle; // MSB
 static uint8_t ubMcState; // LSB
 
 #define MC_STATE_BASIC_UNLOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_UNLOCKED)
-#define MC_STATE_BASIC_LOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
-#define MC_STATE_BASIC_READY ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_READY)
+#define MC_STATE_BASIC_LOCKED   ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
+#define MC_STATE_BASIC_READY    ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_READY)
 
-#define MC_STATE_HOME ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_START)
-#define MC_STATE_HOME_F_UP ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_F_UP)
+#define MC_STATE_HOME           ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_START)
+#define MC_STATE_HOME_F_UP      ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_F_UP)
 #define MC_STATE_HOME_F_UP_WAIT ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_F_UP_WAIT)
-#define MC_STATE_HOME_SEEK_1 ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_SEEK_1)
-#define MC_STATE_HOME_SEEK_2 ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_SEEK_2)
-#define MC_STATE_HOME_READY ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_READY)
-#define MC_STATE_HOME_TIMEOUT ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_TIMEOUT)
+#define MC_STATE_HOME_SEEK_1    ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_SEEK_1)
+#define MC_STATE_HOME_SEEK_2    ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_SEEK_2)
+#define MC_STATE_HOME_READY     ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_READY)
+#define MC_STATE_HOME_TIMEOUT   ((MC_CYCLE_HOME << 8) | MC_CYCLE_HOME_TIMEOUT)
 
-#define MC_STATE_PUNCH ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_START0)
+#define MC_STATE_PUNCH             ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_START0)
 #define MC_STATE_PUNCH_START1_WAIT ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_START1_WAIT)
-#define MC_STATE_PUNCH_START1 ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_START1)
-#define MC_STATE_PUNCH_DOWN ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_DOWN)
-#define MC_STATE_PUNCH_UT ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_UT)
-#define MC_STATE_PUNCH_UP ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_UP)
-#define MC_STATE_PUNCH_READY ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_READY)
-#define MC_STATE_PUNCH_OT ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_OT)
-#define MC_STATE_PUNCH_TIMEOUT ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_TIMEOUT)
+#define MC_STATE_PUNCH_START1      ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_START1)
+#define MC_STATE_PUNCH_DOWN        ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_DOWN)
+#define MC_STATE_PUNCH_UT          ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_UT)
+#define MC_STATE_PUNCH_UP          ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_UP)
+#define MC_STATE_PUNCH_READY       ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_READY)
+#define MC_STATE_PUNCH_OT          ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_OT)
+#define MC_STATE_PUNCH_TIMEOUT     ((MC_CYCLE_PUNCH << 8) | MC_CYCLE_PUNCH_TIMEOUT)
 
-#define MC_STATE_FORM ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_START0)
+#define MC_STATE_FORM             ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_START0)
 #define MC_STATE_FORM_START1_WAIT ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_START1_WAIT)
-#define MC_STATE_FORM_START1 ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_START1)
-#define MC_STATE_FORM_DOWN ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_DOWN)
-#define MC_STATE_FORM_UT_WAIT ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_UT_WAIT)
-#define MC_STATE_FORM_UT ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_UT)
-#define MC_STATE_FORM_UP ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_UP)
-#define MC_STATE_FORM_READY ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_READY)
-#define MC_STATE_FORM_OT ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_OT)
-#define MC_STATE_FORM_TIMEOUT ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_TIMEOUT)
+#define MC_STATE_FORM_START1      ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_START1)
+#define MC_STATE_FORM_DOWN        ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_DOWN)
+#define MC_STATE_FORM_UT_WAIT     ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_UT_WAIT)
+#define MC_STATE_FORM_UT          ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_UT)
+#define MC_STATE_FORM_UP          ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_UP)
+#define MC_STATE_FORM_READY       ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_READY)
+#define MC_STATE_FORM_OT          ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_OT)
+#define MC_STATE_FORM_TIMEOUT     ((MC_CYCLE_FORM << 8) | MC_CYCLE_FORM_TIMEOUT)
 
-#define MC_STATE_JOG ((MC_CYCLE_JOG << 8) | MC_CYCLE_JOG_START)
+#define MC_STATE_JOG      ((MC_CYCLE_JOG << 8) | MC_CYCLE_JOG_START)
 #define MC_STATE_JOG_WAIT ((MC_CYCLE_JOG << 8) | MC_CYCLE_JOG_WAIT)
 #define MC_STATE_JOG_S_DN ((MC_CYCLE_JOG << 8) | MC_CYCLE_JOG_S_DN)
 #define MC_STATE_JOG_S_UP ((MC_CYCLE_JOG << 8) | MC_CYCLE_JOG_S_UP)
 
-#define MC_STATE_SEEK ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_START)
-#define MC_STATE_SEEK_DOWN ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_DOWN)
-#define MC_STATE_SEEK_UP ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_UP)
-#define MC_STATE_SEEK_END ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_END)
+#define MC_STATE_SEEK         ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_START)
+#define MC_STATE_SEEK_DOWN    ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_DOWN)
+#define MC_STATE_SEEK_UP      ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_UP)
+#define MC_STATE_SEEK_END     ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_END)
 #define MC_STATE_SEEK_TIMEOUT ((MC_CYCLE_SEEK << 8) | MC_CYCLE_SEEK_TIMEOUT)
 
-#define mMC_SET_STATE(x)  \
-    ubMcCycle = (x >> 8); \
+#define mMC_SET_STATE(x)                                                                           \
+    ubMcCycle = (x >> 8);                                                                          \
     ubMcState = (x & 0x0FF);
 
 #define MC_CYCLE_BASIC 0x00 // Grundzustand: kein Arbeitshub aktiv
-#define MC_CYCLE_HOME 0x01  // Referenzfahrt
-#define MC_CYCLE_SEEK 0x02  // POS1 / POS2 anfahren
+#define MC_CYCLE_HOME  0x01 // Referenzfahrt
+#define MC_CYCLE_SEEK  0x02 // POS1 / POS2 anfahren
 #define MC_CYCLE_PUNCH 0x03 // Stanzhub
-#define MC_CYCLE_FORM 0x04  // Umformhub
-#define MC_CYCLE_JOG 0x05   // Jogbetrieb
+#define MC_CYCLE_FORM  0x04 // Umformhub
+#define MC_CYCLE_JOG   0x05 // Jogbetrieb
 
-#define MC_CYCLE_BASIC_LOCKED 0x00   // Nach Power-Up
+#define MC_CYCLE_BASIC_LOCKED   0x00 // Nach Power-Up
 #define MC_CYCLE_BASIC_UNLOCKED 0x01 // Nach Power-Up
-#define MC_CYCLE_BASIC_PARMOK 0x02   // Parameter sind gültig
-#define MC_CYCLE_BASIC_READY 0x03    // Referenzpunkt wurde gefahren
+#define MC_CYCLE_BASIC_PARMOK   0x02 // Parameter sind gültig
+#define MC_CYCLE_BASIC_READY    0x03 // Referenzpunkt wurde gefahren
 
-#define MC_CYCLE_PUNCH_START0 0x00      // Stanzhub wird gestartet
+#define MC_CYCLE_PUNCH_START0      0x00 // Stanzhub wird gestartet
 #define MC_CYCLE_PUNCH_START1_WAIT 0x01 // Warten bis Vorerregung freigegeben
-#define MC_CYCLE_PUNCH_START1 0x02      // Stanzhub ist gestartet, noch in OT
-#define MC_CYCLE_PUNCH_DOWN 0x03        // Stanzhub hat OT verlassen
-#define MC_CYCLE_PUNCH_UT 0x04          // Stanzhub hat UT erreicht
-#define MC_CYCLE_PUNCH_UP 0x05          // Stanzhub hat UT wieder verlassen
-#define MC_CYCLE_PUNCH_READY 0x06       // Stanzhub wird Ready ausgegeben
-#define MC_CYCLE_PUNCH_OT 0x07          // Stanzhub hat OT erreicht
-#define MC_CYCLE_PUNCH_TIMEOUT 0x08     // Timeout
+#define MC_CYCLE_PUNCH_START1      0x02 // Stanzhub ist gestartet, noch in OT
+#define MC_CYCLE_PUNCH_DOWN        0x03 // Stanzhub hat OT verlassen
+#define MC_CYCLE_PUNCH_UT          0x04 // Stanzhub hat UT erreicht
+#define MC_CYCLE_PUNCH_UP          0x05 // Stanzhub hat UT wieder verlassen
+#define MC_CYCLE_PUNCH_READY       0x06 // Stanzhub wird Ready ausgegeben
+#define MC_CYCLE_PUNCH_OT          0x07 // Stanzhub hat OT erreicht
+#define MC_CYCLE_PUNCH_TIMEOUT     0x08 // Timeout
 
-#define MC_CYCLE_FORM_START0 0x00
+#define MC_CYCLE_FORM_START0      0x00
 #define MC_CYCLE_FORM_START1_WAIT 0x01
-#define MC_CYCLE_FORM_START1 0x02
-#define MC_CYCLE_FORM_DOWN 0x03
-#define MC_CYCLE_FORM_UT_WAIT 0x04
-#define MC_CYCLE_FORM_UT 0x05
-#define MC_CYCLE_FORM_UP 0x06
-#define MC_CYCLE_FORM_READY 0x07
-#define MC_CYCLE_FORM_OT 0x08
-#define MC_CYCLE_FORM_TIMEOUT 0x09
+#define MC_CYCLE_FORM_START1      0x02
+#define MC_CYCLE_FORM_DOWN        0x03
+#define MC_CYCLE_FORM_UT_WAIT     0x04
+#define MC_CYCLE_FORM_UT          0x05
+#define MC_CYCLE_FORM_UP          0x06
+#define MC_CYCLE_FORM_READY       0x07
+#define MC_CYCLE_FORM_OT          0x08
+#define MC_CYCLE_FORM_TIMEOUT     0x09
 
 #define MC_CYCLE_JOG_START 0x00
-#define MC_CYCLE_JOG_WAIT 0x01
-#define MC_CYCLE_JOG_S_DN 0x02
-#define MC_CYCLE_JOG_S_UP 0x04
+#define MC_CYCLE_JOG_WAIT  0x01
+#define MC_CYCLE_JOG_S_DN  0x02
+#define MC_CYCLE_JOG_S_UP  0x04
 
-#define MC_CYCLE_HOME_START 0x00
-#define MC_CYCLE_HOME_F_UP 0x01
+#define MC_CYCLE_HOME_START     0x00
+#define MC_CYCLE_HOME_F_UP      0x01
 #define MC_CYCLE_HOME_F_UP_WAIT 0x02
-#define MC_CYCLE_HOME_SEEK_1 0x03
-#define MC_CYCLE_HOME_SEEK_2 0x04
-#define MC_CYCLE_HOME_READY 0x05
-#define MC_CYCLE_HOME_TIMEOUT 0x06
+#define MC_CYCLE_HOME_SEEK_1    0x03
+#define MC_CYCLE_HOME_SEEK_2    0x04
+#define MC_CYCLE_HOME_READY     0x05
+#define MC_CYCLE_HOME_TIMEOUT   0x06
 
-#define MC_CYCLE_SEEK_START 0x00
-#define MC_CYCLE_SEEK_DOWN 0x01
-#define MC_CYCLE_SEEK_UP 0x02
-#define MC_CYCLE_SEEK_END 0x03
+#define MC_CYCLE_SEEK_START   0x00
+#define MC_CYCLE_SEEK_DOWN    0x01
+#define MC_CYCLE_SEEK_UP      0x02
+#define MC_CYCLE_SEEK_END     0x03
 #define MC_CYCLE_SEEK_TIMEOUT 0x04
 
-#define MC_SIGNAL_NOP 1
-#define MC_SIGNAL_RESET 2
-#define MC_SIGNAL_LOCK 3
-#define MC_SIGNAL_UNLOCK 4
-#define MC_SIGNAL_HOME 5
+#define MC_SIGNAL_NOP          1
+#define MC_SIGNAL_RESET        2
+#define MC_SIGNAL_LOCK         3
+#define MC_SIGNAL_UNLOCK       4
+#define MC_SIGNAL_HOME         5
 #define MC_SIGNAL_SEEK_UD_POS1 6
 #define MC_SIGNAL_SEEK_UD_POS2 7
 
-#define MC_SIGNAL_PUNCH 10
-#define MC_SIGNAL_FORM 20
+#define MC_SIGNAL_PUNCH    10
+#define MC_SIGNAL_FORM     20
 #define MC_SIGNAL_FORM_END 21
 
 #define MC_SIGNAL_JOG_START 30
-#define MC_SIGNAL_JOG_STOP 31
-#define MC_SIGNAL_JOG_S_UP 32
-#define MC_SIGNAL_JOG_S_DN 33
+#define MC_SIGNAL_JOG_STOP  31
+#define MC_SIGNAL_JOG_S_UP  32
+#define MC_SIGNAL_JOG_S_DN  33
 
-static void McycleStateMachine(uint8_t ubSignal);      // Nur diese Funktion wird von main aufgerufen
+static void McycleStateMachine(uint8_t ubSignal); // Nur diese Funktion wird von main aufgerufen
 static void McycleBasicStateMachine(uint8_t ubSignal); // Grundzustand
 static void McyclePunchStateMachine(uint8_t ubSignal); // Stanzhub
 static void McycleFormStateMachine(uint8_t ubSignal);  // Umformhub
@@ -615,33 +615,33 @@ static void McycleFormStateMachine(uint8_t ubSignal);  // Umformhub
 //*********************************************************************
 static void HS2InitVariables()
 {
-    uint8_t *ubPtr;
-    uint8_t ubCnt;
+    uint8_t* ubPtr;
+    uint8_t  ubCnt;
 
     ubMcCycle = MC_CYCLE_BASIC; // MCYCLE Variablen Init
     ubMcState = MC_CYCLE_BASIC_LOCKED;
 
-    ubTimer0 = 0; // TIMER Variablen Init
-    ubTimer1 = 0;
-    uwTimer2 = 0;
-    uwTimer3 = 0;
+    ubTimer0           = 0; // TIMER Variablen Init
+    ubTimer1           = 0;
+    uwTimer2           = 0;
+    uwTimer3           = 0;
     ubTimer1msPrescale = 0;
-    ubTimerFlag = 0;
+    ubTimerFlag        = 0;
 
     ubComCtrl = 0; // ASY232 Flags Init
 
-    ubDIN0_OLD = 0;              // HS2 Variablen Init
-    ubPtr = &objDir.ubParm_CMD0; // 32 Bytes HOST parameter löschen
-    ubCnt = 32;
+    ubDIN0_OLD = 0;                   // HS2 Variablen Init
+    ubPtr      = &objDir.ubParm_CMD0; // 32 Bytes HOST parameter löschen
+    ubCnt      = 32;
     while (ubCnt--)
         *ubPtr++ = 0;
 
     mHS2_CLR_ENABLE_BOOSTER;          // Default: aus
     objDir.ubParm_PARM_BOOST = 4 * 5; // Default: 4 ms * 5 kHz
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD          = 0;
     objDir.ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags          = 0;
     return;
 }
 
@@ -713,9 +713,9 @@ static void HS2InitParameters()
         break;
     }
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD          = 0;
     objDir.ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags          = 0;
     return;
 }
 
@@ -731,10 +731,10 @@ static void HS2InitParameters()
 //*********************************************************************
 static void HS2ParmSet1(void)
 {
-    objDir.ubParm_PARM_OT1 = 0;
-    objDir.ubParm_PARM_UT1 = 0;
-    objDir.ubParm_PARM_OT2 = 0;
-    objDir.ubParm_PARM_UT2 = 0;
+    objDir.ubParm_PARM_OT1  = 0;
+    objDir.ubParm_PARM_UT1  = 0;
+    objDir.ubParm_PARM_OT2  = 0;
+    objDir.ubParm_PARM_UT2  = 0;
     objDir.ubParm_UTREACHED = 0;
 
     return;
@@ -752,14 +752,14 @@ static void HS2ParmSet1(void)
 //*********************************************************************
 static void HS2ParmSet2(void)
 {
-    objDir.uwParm_POS1 = 1;
-    objDir.uwParm_POS2 = 1;
-    objDir.uwParm_POS5 = 1;
-    objDir.uwParm_POS6 = 1;
-    objDir.ubParm_PARM_OT1 = 1;
-    objDir.ubParm_PARM_UT1 = 1;
-    objDir.ubParm_PARM_OT2 = 1;
-    objDir.ubParm_PARM_UT2 = 1;
+    objDir.uwParm_POS1      = 1;
+    objDir.uwParm_POS2      = 1;
+    objDir.uwParm_POS5      = 1;
+    objDir.uwParm_POS6      = 1;
+    objDir.ubParm_PARM_OT1  = 1;
+    objDir.ubParm_PARM_UT1  = 1;
+    objDir.ubParm_PARM_OT2  = 1;
+    objDir.ubParm_PARM_UT2  = 1;
     objDir.ubParm_UTREACHED = 1;
     return;
 }
@@ -777,7 +777,7 @@ static void HS2ParmSet2(void)
 static uint8_t Hs2MessageHandler(uint8_t ubNewState)
 {
     static uint8_t ubState = 0;
-    uint8_t ubSignal;
+    uint8_t        ubSignal;
 
     ubSignal = MC_SIGNAL_NOP; // Vorbelegen
 
@@ -825,7 +825,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
     case HS2_MSG_DATA_ERROR: // RX Telegramm mit falscher Checksum erhalten
 
         ubComBuffer[0] = HS2_ACK_ERROR;
-        ubState = HS2_MSG_TX_ACK;
+        ubState        = HS2_MSG_TX_ACK;
         break;
 
     case HS2_MSG_PROCESS_DATA: // Gültiges RX Telegramm verarbeiten
@@ -839,7 +839,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
             if (ubComBuffer[1] > 0x04)
             {
                 ubComBuffer[0] = HS2_ACK_ERROR; // Zugriff auf Variablen Zurückweisen
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
                 break;
             }
 
@@ -848,7 +848,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
             if (mHS2_GET_HS2_FLAG_ACK_BUSY && (ubComBuffer[1] > 0x02))
             {
                 ubComBuffer[0] = HS2_ACK_BUSY; // Zugriff auf Variablen Zurückweisen
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
                 break;
             }
 
@@ -912,7 +912,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
                         default: // Ungültige Anfrage !
 
                             ubComBuffer[0] = HS2_ACK_ERROR;
-                            ubState = HS2_MSG_TX_ACK;
+                            ubState        = HS2_MSG_TX_ACK;
                             break;
                         }
                         break;
@@ -925,13 +925,13 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
                     default: // Unbekanntes Kommando
 
                         ubComBuffer[0] = HS2_ACK_ERROR;
-                        ubState = HS2_MSG_TX_ACK;
-                        ubSignal = MC_SIGNAL_NOP; // Ignorieren, Fehlerbehandlung ???
+                        ubState        = HS2_MSG_TX_ACK;
+                        ubSignal       = MC_SIGNAL_NOP; // Ignorieren, Fehlerbehandlung ???
                         break;
                     }
                 }
                 ubComBuffer[0] = HS2_ACK_WRITE;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
             }
             else
             {
@@ -945,7 +945,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
             if (!Hs2ReadData()) // Leseoperation durchführen
             {
                 ubComBuffer[0] = HS2_ACK_RD1BYTE; // Ergebnis 'raus
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
             }
             else
             {
@@ -1043,7 +1043,7 @@ static void Hs2ReadDINs(void)
 {
     // Dil-Switch einlesen
     objDir.ubParm_MODE = SwitchXBit_getValue(4);
-    ubDilSwitch = objDir.ubParm_MODE;
+    ubDilSwitch        = objDir.ubParm_MODE;
 
     // DINs einlesen
     Hs2DInUpdate();
@@ -1159,7 +1159,8 @@ static void Hs2ReadAIN0(void)
     //        uwBuf[0] = ((uint16_t)ADRESH) << 8;
     //        uwBuf[0] += (uint16_t)ADRESL;
     //        adgo = 1;                                                  // Nächste Wandlung starten
-    //        objDir.uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
+    //        objDir.uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender
+    //        Mittelwert
     //    }
 }
 
@@ -1480,7 +1481,8 @@ static uint8_t Asy232init(uint8_t ubBaudrate)
     //    oerr = 0;
     //    ... rcif = 0;
     //    Richtige Lösung
-    //        : mit Klammerung !!!Das Macro mASY232_AKTIVATE_RX ist nicht nebenwirkungsfrei definiert !!!
+    //        : mit Klammerung !!!Das Macro mASY232_AKTIVATE_RX ist nicht nebenwirkungsfrei
+    //        definiert !!!
     // #endif
     //          if (ubRet == 0)
     //    {
@@ -1544,8 +1546,10 @@ static uint8_t Asy232comHandler(void)
         // }
         if (CanWriteNextByteForTx() && (mASY232_GET_INDEX_COM)) // UART frei ?
         {
-            TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]); // Zeichen aus TX-Buffer auf UART schreiben
-            mASY232_SET_INDEX_COM((mASY232_GET_INDEX_COM - 1));                           // TX-Buf Ptr weiterschalten
+            TxWriteDataRegister(
+                ubComBuffer[ASY232_PROT_LENGTH -
+                            mASY232_GET_INDEX_COM]); // Zeichen aus TX-Buffer auf UART schreiben
+            mASY232_SET_INDEX_COM((mASY232_GET_INDEX_COM - 1)); // TX-Buf Ptr weiterschalten
         }
         if (TxIsCompleted() && !mASY232_GET_INDEX_COM) // Telegramm vollst. 'raus ?
         {
@@ -2269,10 +2273,10 @@ void Init_P0047_89()
     HS2InitVariables();                // Vorbelegen
     Asy232init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
     Hs2ReadDINs();                     // Dip-Switch lesen
-                                       //    if (objDir.ubParm_MODE == 0x0F)           // Selbsttest ?
-                                       //        Selftest();                    // Aufruf Selbsttest Funktion
-    HS2InitParameters();               // Für Parameter muß MODE schon eingelesen sein
-    Hs2MessageHandler(1);              // Messagehandler initialisieren
+                   //    if (objDir.ubParm_MODE == 0x0F)           // Selbsttest ?
+                   //        Selftest();                    // Aufruf Selbsttest Funktion
+    HS2InitParameters();  // Für Parameter muß MODE schon eingelesen sein
+    Hs2MessageHandler(1); // Messagehandler initialisieren
 
     // Lebenszeichen
     if (!ubSignal)
