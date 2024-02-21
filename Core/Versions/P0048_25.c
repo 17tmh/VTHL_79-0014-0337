@@ -13,12 +13,12 @@
 
 uint8_t New_GetMajorVersion_P0048_25()
 {
-	return HS2_FW_VERSION_MAJOR;
+    return HS2_FW_VERSION_MAJOR;
 }
 
 uint8_t New_GetMinorVersion_P0048_25()
 {
-	return HS2_FW_VERSION_MINOR;
+    return HS2_FW_VERSION_MINOR;
 }
 
 /*********************************************************************
@@ -214,7 +214,6 @@ void Hs2ReadAIN0(void); // never called here!
 void Hs2WriteDOUTs(void);
 void Hs2ProcessDinDout(void);
 
-
 //--------------------------------------------------------------------------------
 //
 // Modul	: Timer.H
@@ -281,7 +280,6 @@ int8 SelftestDout014(void);
 int8 SelftestDout235(void);
 
 /*------------------------------ Ende: SELFTEST.H -------------------------------------*/
-
 
 /*********************************************************************
  *
@@ -717,7 +715,6 @@ void Hs2ProcessDinDout(void)
 }
 
 //------------------------------ Ende:HS2.C -------------------------------------
-
 
 //------------------------------------------------------------------
 //
@@ -1171,7 +1168,6 @@ int8 SelftestDout235(void)
 
 /*------------------------------ Ende: SELFTEST.C -------------------------------------*/
 
-
 /*********************************************************************
  *
  * Modul    : Init.C
@@ -1206,8 +1202,7 @@ void HwInitPic16f877(void)
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
-
-void    New_Init_P0048_25()
+void New_Init_P0048_25()
 {
     int8 ubCount;
 
@@ -1232,12 +1227,11 @@ void    New_Init_P0048_25()
     }
 }
 
-void    New_Loop_P0048_25()
+void New_Loop_P0048_25()
 {
-	// empty
+    // empty
 }
 
-void    New_Task_P0048_25()
+void New_Task_P0048_25()
 {
-
 }
