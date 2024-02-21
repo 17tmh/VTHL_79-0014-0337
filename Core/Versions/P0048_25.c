@@ -428,55 +428,59 @@ static void Hs2ReadDINs(void)
 {
     ubDIN0_OLD = ubParm_DIN0; // Vorgeschichte für Flankenerkennung
 
-    // Dil-Switch einlesen
-    if (SWITCH_BIT1)
-        (ubDilSwitch |= 0x01);
-    else
-        (ubDilSwitch &= ~0x01);
+    ubDilSwitch = SwitchXBit_getValue(4);
 
-    if (SWITCH_BIT2)
-        (ubDilSwitch |= 0x02);
-    else
-        (ubDilSwitch &= ~0x02);
+//    // Dil-Switch einlesen
+//    if (SWITCH_BIT1)
+//        (ubDilSwitch |= 0x01);
+//    else
+//        (ubDilSwitch &= ~0x01);
+//
+//    if (SWITCH_BIT2)
+//        (ubDilSwitch |= 0x02);
+//    else
+//        (ubDilSwitch &= ~0x02);
+//
+//    if (SWITCH_BIT3)
+//        (ubDilSwitch |= 0x04);
+//    else
+//        (ubDilSwitch &= ~0x04);
+//
+//    if (SWITCH_BIT4)
+//        (ubDilSwitch |= 0x08);
+//    else
+//        (ubDilSwitch &= ~0x08);
 
-    if (SWITCH_BIT3)
-        (ubDilSwitch |= 0x04);
-    else
-        (ubDilSwitch &= ~0x04);
-
-    if (SWITCH_BIT4)
-        (ubDilSwitch |= 0x08);
-    else
-        (ubDilSwitch &= ~0x08);
+    Hs2DInUpdate();
 
     // DINs einlesen
 
-    if (DIN0)
+    if (Hs2DIn_IsHigh(0))
         (ubParm_DIN0 |= 0x01);
     else
         (ubParm_DIN0 &= ~0x01);
 
-    if (DIN1)
+    if (Hs2DIn_IsHigh(1))
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
 
-    if (DIN2)
+    if (Hs2DIn_IsHigh(2))
         (ubParm_DIN0 |= 0x04);
     else
         (ubParm_DIN0 &= ~0x04);
 
-    if (DIN3)
+    if (Hs2DIn_IsHigh(3))
         (ubParm_DIN0 |= 0x08);
     else
         (ubParm_DIN0 &= ~0x08);
 
-    if (DIN4)
+    if (Hs2DIn_IsHigh(4))
         (ubParm_DIN0 |= 0x10);
     else
         (ubParm_DIN0 &= ~0x10);
 
-    if (DIN5)
+    if (Hs2DIn_IsHigh(5))
         (ubParm_DIN0 |= 0x20);
     else
         (ubParm_DIN0 &= ~0x20);
