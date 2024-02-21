@@ -7,6 +7,8 @@
 #include "P0047_33.h"
 #include "P0047_89.h"
 
+#include "P0048_25.h"
+
 #define HS2_FW_VERSION 6
 
 typedef enum Version_t_tag
@@ -69,6 +71,10 @@ int main(void)
 			loop = Loop_P0047_89;
 			break;
 		default:
+			// todo only temporarily here...
+			init = New_Init_P0048_25;
+			task = New_Task_P0048_25;
+			loop = New_Loop_P0048_25;
 			break;
 	}
 
