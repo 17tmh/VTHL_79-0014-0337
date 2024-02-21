@@ -510,44 +510,46 @@ static void Hs2ReadDINs(void)
 static void Hs2WriteDOUTs(void)
 {
     if (ubParm_DOUT0 & 0x01)
-        DOUT0 = 1;
+        Hs2DOut_SetOutput(0, LEVEL_HIGH);
     else
-        DOUT0 = 0;
+    	Hs2DOut_SetOutput(0, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x02)
-        DOUT1 = 1;
+        Hs2DOut_SetOutput(1, LEVEL_HIGH);
     else
-        DOUT1 = 0;
+    	Hs2DOut_SetOutput(1, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x04)
-        DOUT2 = 1;
+        Hs2DOut_SetOutput(2, LEVEL_HIGH);
     else
-        DOUT2 = 0;
+    	Hs2DOut_SetOutput(2, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x08)
-        DOUT3 = 1;
+        Hs2DOut_SetOutput(3, LEVEL_HIGH);
     else
-        DOUT3 = 0;
+    	Hs2DOut_SetOutput(3, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x10)
-        DOUT4 = 1;
+        Hs2DOut_SetOutput(4, LEVEL_HIGH);
     else
-        DOUT4 = 0;
+    	Hs2DOut_SetOutput(4, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x20)
-        DOUT5 = 1;
+        Hs2DOut_SetOutput(5, LEVEL_HIGH);
     else
-        DOUT5 = 0;
+    	Hs2DOut_SetOutput(5, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x40)
-        DOUT6 = 1;
+        Hs2DOut_SetOutput(6, LEVEL_HIGH);
     else
-        DOUT6 = 0;
+    	Hs2DOut_SetOutput(6, LEVEL_LOW);
 
     if (ubParm_DOUT0 & 0x80)
-        DOUT7 = 1;
+        Hs2DOut_SetOutput(7, LEVEL_HIGH);
     else
-        DOUT7 = 0;
+    	Hs2DOut_SetOutput(7, LEVEL_LOW);
+
+    Hs2DOutUpdate();
 }
 
 //*********************************************************************
