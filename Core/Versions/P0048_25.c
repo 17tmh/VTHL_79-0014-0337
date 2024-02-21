@@ -1,8 +1,8 @@
 #include "P0048_25.h"
-//#include "Hs2DigitalIn.h"
-//#include "Hs2DigitalOut.h"
+#include "Hs2DigitalIn.h"
+#include "Hs2DigitalOut.h"
 //#include "Hs2Booster.h"
-//#include "SwitchXBit.h"
+#include "SwitchXBit.h"
 #include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
@@ -1180,25 +1180,25 @@ static uint8_t SelftestDout235(void)
  *********************************************************************
  */
 
-static void HwInitPic16f877(void)
-{
-    // output_d(0x08);
-    // output_b(0x00);
-    // setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
-    // port_b_pullups(0);
-
-    // set_tris_a(0xFF);
-    // set_tris_b(0xC0);
-    // set_tris_c(0xFF);
-    // set_tris_d(0x00);
-    // set_tris_e(0x07);
-
-    // ADCON1 = 0x06; // Eingänge alle DIN's
-
-    // set_timer0(12);
-    // enable_interrupts(GLOBAL);
-    // enable_interrupts(INT_TIMER0);
-}
+//static void HwInitPic16f877(void)
+//{
+//    // output_d(0x08);
+//    // output_b(0x00);
+//    // setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
+//    // port_b_pullups(0);
+//
+//    // set_tris_a(0xFF);
+//    // set_tris_b(0xC0);
+//    // set_tris_c(0xFF);
+//    // set_tris_d(0x00);
+//    // set_tris_e(0x07);
+//
+//    // ADCON1 = 0x06; // Eingänge alle DIN's
+//
+//    // set_timer0(12);
+//    // enable_interrupts(GLOBAL);
+//    // enable_interrupts(INT_TIMER0);
+//}
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
@@ -1206,7 +1206,11 @@ void New_Init_P0048_25()
 {
     uint8_t ubCount;
 
-    HwInitPic16f877();   // Initialisierung Pic 16F874
+//    HwInitPic16f877();   // Initialisierung Pic 16F874
+    Hs2DInInit();
+    Hs2DOutInit();
+    SwitchXBit_init();
+
     Hs2InitVariables();  // Vorbelegen
     Hs2ReadDINs();       // Dip-Switch lesen
     HS2InitParameters(); // Für Parameter muß MODE schon eingelesen sein
