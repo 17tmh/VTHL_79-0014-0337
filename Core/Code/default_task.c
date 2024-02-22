@@ -17,7 +17,7 @@ void default_task()
 
     test_pin1_toggle();
     test_StartStopwatchFine1();
-    adc_run();
+    Adc_Run();
     test_pin1_toggle();
     test_StopStopwatchFine1();
 }

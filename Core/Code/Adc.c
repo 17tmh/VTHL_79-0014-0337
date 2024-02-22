@@ -9,7 +9,7 @@ static ADC_HandleTypeDef hadc1;
 static void adc_calibrate();
 static uint32_t Adc_RunSingleChannel();
 
-void adc_init()
+void Adc_Init()
 {
     ADC_ChannelConfTypeDef sConfig = {0};
 
@@ -71,7 +71,7 @@ void adc_init()
     adc_calibrate();
 }
 
-void adc_run()
+void Adc_Run()
 {
 	adcData[0] = Adc_RunSingleChannel();
 	isNew[0] = true;
@@ -83,35 +83,35 @@ void adc_run()
 	isNew[2] = true;
 }
 
-uint32_t adc_get_ain0()
+uint32_t Adc_GetAin0()
 {
 	isNew[0] = false;
     return adcData[0];
 }
 
-uint32_t adc_get_ain1()
+uint32_t Adc_GetAin1()
 {
 	isNew[1] = false;
     return adcData[1];
 }
 
-uint32_t adc_get_ain2()
+uint32_t Adc_GetAin2()
 {
 	isNew[2] = false;
     return adcData[2];
 }
 
-bool adc_ain0_isNew()
+bool Adc_Ain0IsNew()
 {
 	return isNew[0];
 }
 
-bool adc_ain1_isNew()
+bool Adc_Ain1IsNew()
 {
 	return isNew[1];
 }
 
-bool adc_ain2_isNew()
+bool Adc_Ain2IsNew()
 {
 	return isNew[2];
 }

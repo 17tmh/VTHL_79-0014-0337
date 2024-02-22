@@ -434,14 +434,14 @@ void Hs2ReadAIN0(void)
 {
     static uint16_t uwBuf[4];
 
-    if (adc_ain0_isNew()) // Wandlung beendet ?
+    if (Adc_Ain0IsNew()) // Wandlung beendet ?
     {
         uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
         uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
         uwBuf[1] = uwBuf[0];
 //        uwBuf[0] = ((int16)ADRESH) << 8;
 //        uwBuf[0] += (int16)ADRESL;
-        uwBuf[0] = (uint16_t)adc_get_ain0();
+        uwBuf[0] = (uint16_t)Adc_GetAin0();
 //        adgo          = 1;                                         // Nächste Wandlung starten
         uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
     }
@@ -1109,7 +1109,7 @@ void Init_P0053_02()
     SwitchXBit_Init();
 
     Rs232_Init();
-    adc_init();
+    Adc_Init();
 }
 
 void Loop_P0053_02()
@@ -1137,5 +1137,5 @@ void Loop_P0053_02()
 void Task_P0053_02()
 {
     timer0_isr();
-    adc_run();
+    Adc_Run();
 }
