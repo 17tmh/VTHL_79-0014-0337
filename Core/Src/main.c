@@ -28,6 +28,7 @@ typedef enum Version_t_tag
 } Version_t;
 
 static void SystemClock_Config(void);
+static void SetVersion();
 
 static void (*init)();
 static void (*task)();
@@ -40,6 +41,19 @@ int main(void)
 
     InitTaskHelper();
 
+    SetVersion();
+
+    init();
+    StartTask1(task);
+
+    while (1)
+    {
+        loop();
+    }
+}
+
+static void SetVersion()
+{
     switch (HS2_FW_VERSION)
     {
     case Empty:
@@ -68,14 +82,6 @@ int main(void)
     default:
     	assert(0);
         break;
-    }
-
-    init();
-    StartTask1(task);
-
-    while (1)
-    {
-        loop();
     }
 }
 
