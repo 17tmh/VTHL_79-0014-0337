@@ -18,7 +18,7 @@
 
 typedef enum Version_t_tag
 {
-    Empty        = 0,  // Usage not yet determined
+    Empty        = 0, // Usage not yet determined
     P0047_10     = 1,
     P0047_33     = 2,
     P0047_44     = 3,
@@ -61,44 +61,44 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case Empty:
-    	init = test2_init;
-    	task = test2_task;
-    	loop = test2_loop;
+        init = test2_init;
+        task = test2_task;
+        loop = test5_loop;
         break;
     case P0047_10:
         break;
     case P0047_33:
         break;
     case P0047_44:
-    	break;
+        break;
     case P0047_55:
         break;
     case P0047_78:
-    	break;
+        break;
     case P0047_89:
         break;
     case P0048_25:
-    	init = Init_P0048_25;
-    	task = Task_P0048_25;
-    	loop = Loop_P0048_25;
+        init = Init_P0048_25;
+        task = Task_P0048_25;
+        loop = Loop_P0048_25;
         break;
     case P0053_02:
-    	init = Init_P0053_02;
-    	task = Task_P0053_02;
-    	loop = Loop_P0053_02;
+        init = Init_P0053_02;
+        task = Task_P0053_02;
+        loop = Loop_P0053_02;
         break;
     case P0048_03_alt:
-    	init = Init_P0048_03_alt;
-    	task = Task_P0048_03_alt;
-    	loop = Loop_P0048_03_alt;
+        init = Init_P0048_03_alt;
+        task = Task_P0048_03_alt;
+        loop = Loop_P0048_03_alt;
         break;
     case P0048_25_alt:
-    	init = Init_P0048_25_alt;
-    	task = Task_P0048_25_alt;
-    	loop = Loop_P0048_25_alt;
+        init = Init_P0048_25_alt;
+        task = Task_P0048_25_alt;
+        loop = Loop_P0048_25_alt;
         break;
     default:
-    	assert(0);
+        assert(0);
         break;
     }
 }
