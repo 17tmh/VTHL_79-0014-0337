@@ -33,8 +33,8 @@ void test2_loop()
 
 static void ChristmasTree(bool on)
 {
-	if(on)
-	{
+    if (on)
+    {
         Hs2_DOUT0_Set();
         Hs2_DOUT1_Set();
         Hs2_DOUT2_Set();
@@ -43,9 +43,9 @@ static void ChristmasTree(bool on)
         Hs2_DOUT5_Set();
         Hs2_DOUT6_Set();
         Hs2_DOUT7_Set();
-	}
-	else
-	{
+    }
+    else
+    {
         Hs2_DOUT0_Reset();
         Hs2_DOUT1_Reset();
         Hs2_DOUT2_Reset();
@@ -54,7 +54,7 @@ static void ChristmasTree(bool on)
         Hs2_DOUT5_Reset();
         Hs2_DOUT6_Reset();
         Hs2_DOUT7_Reset();
-	}
+    }
 }
 
 void test3_loop()
@@ -156,12 +156,41 @@ void test5_loop()
         Hs2_DOUT5_Set();
     else
         Hs2_DOUT5_Reset();
-
 }
 
+// Connect RX with TX via a simple cable for this test!
 void test6_loop()
 {
-	
+    for (uint8_t data = 0;; data++)
+    {
+        if (Rs232_TxHasByteToSend())
+            break;
+
+        Rs232_TxWriteDataRegister(data);
+
+        HAL_Delay(2);
+
+        if (!Rs232_TxIsCompleted())
+            break;
+
+        HAL_Delay(2);
+
+        if (Rs232_RxGotOverrun())
+            break;
+
+        if (!Rs232_RxHasByteToRead())
+            break;
+
+        if (Rs232_RxReadDataRegister() != data)
+            break;
+
+        Hs2_DOUT0_Toggle();
+        HAL_Delay(20);
+    }
+
+    ChristmasTree(true);
+    while (true)
+    {
+        ;
+    }
 }
-
-
