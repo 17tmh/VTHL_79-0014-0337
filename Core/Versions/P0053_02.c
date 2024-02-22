@@ -2,9 +2,11 @@
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
+#include "Rs232.h"
 #include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
+#include <assert.h>
 
 #define HS2_FW_VERSION_MAJOR 53
 #define HS2_FW_VERSION_MINOR 02
@@ -1005,75 +1007,54 @@ static uint8_t SelftestDout67Ana0(void)
 //
 //------------------------------------------------------------------
 
+static uint8_t SendAndReceiveByte(uint8_t data);
+
 static uint8_t SelftestComRS232(void)
 {
-    // todo rewrite this test
-    //
-    //    // Beginn init
-    //    trisc6 = 0;    // PORT C6 = TXD
-    //    trisc7 = 1;    // PORT C7 = RXD
-    //    TXSTA  = 0x22; // 8 Bit, TXen, Async, Low Baud, TXempty
-    //    RCSTA  = 0x90; // Receive 8 Bit
-    //    SPBRG  = 0x0F; // Baudrate = 19200
-    //    RCREG  = 0;    // Empfangsregister l�schen
-    //    spen   = 1;
-    //    oerr   = 0;
-    //    ferr   = 0;
-    //    cren   = 1;
-    //    txen   = 1;
-    //    rcie   = 0;
-    //    rcif   = 0;
-    //    // Ende init
-    //
-    //    // Erster Durchlauf
-    //
-    //    TXREG = 0x55;
-    //
-    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-    //    mTIMER_SET_TMR3RUN;
-    //
-    //    while (!trmt)
-    //    {
-    //        if (!mTIMER_GET_TMR3RUN)
-    //            return 1;
-    //    }
-    //
-    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-    //    mTIMER_SET_TMR3RUN;
-    //
-    //    while (!rcif)
-    //    {
-    //        if (!mTIMER_GET_TMR3RUN)
-    //            return 1;
-    //    }
-    //
-    //    if (RCREG != 0x55)
-    //        return 1;
-    //
-    //    // Zweiter Durchlauf
-    //
-    //    TXREG = 0xAA;
-    //
-    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-    //    mTIMER_SET_TMR3RUN;
-    //
-    //    while (!trmt)
-    //    {
-    //        if (!mTIMER_GET_TMR3RUN)
-    //            return 1;
-    //    }
-    //
-    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-    //    mTIMER_SET_TMR3RUN;
-    //
-    //    while (!rcif)
-    //    {
-    //        if (!mTIMER_GET_TMR3RUN)
-    //            return 1;
-    //    }
-    //
-    //    if (RCREG != 0xAA)
-    //        return 1;
+    if (SendAndReceiveByte(0x55) == 1)
+    {
+        return 1;
+    }
+
+    if (SendAndReceiveByte(0xAA) == 1)
+    {
+        return 1;
+    }
+
+    return 0;
+}
+
+static uint8_t SendAndReceiveByte(uint8_t data)
+{
+    assert(!Rs232_TxHasByteToSend());
+    Rs232_TxWriteDataRegister(data);
+
+    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    mTIMER_SET_TMR3RUN;
+
+    while (!Rs232_TxIsCompleted())
+    {
+        if (!mTIMER_GET_TMR3RUN)
+        {
+            return 1;
+        }
+    }
+
+    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    mTIMER_SET_TMR3RUN;
+
+    while (!Rs232_RxHasByteToRead())
+    {
+        if (!mTIMER_GET_TMR3RUN)
+        {
+            return 1;
+        }
+    }
+
+    if (Rs232_RxReadDataRegister() != data)
+    {
+        return 1;
+    }
 
     return 0;
 }
