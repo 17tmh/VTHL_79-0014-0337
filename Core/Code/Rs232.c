@@ -46,27 +46,6 @@ void Rs232_Transmit(uint8_t buffer[])
     HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 }
 
-void Rs232_MirrorInputLoop()
-{
-    if (Rs232_RxGotOverrun())
-    {
-        // Overrun error: Bit is cleared by software sequence:
-        // read to the USART_SR register followed by a read to the USART_DR register
-        // In case of an overrun error: The RDR register content will not be lost but the shift
-        // register will be overwritten
-        asm("bkpt");
-    }
-
-    if (Rs232_RxHasByteToRead())
-    {
-        uint8_t received = Rs232_RxReadDataRegister();
-        if (!Rs232_TxHasByteToSend())
-        {
-            Rs232_TxWriteDataRegister(received);
-        }
-    }
-}
-
 void HAL_UART_MspInit(UART_HandleTypeDef* huart)
 {
     GPIO_InitTypeDef         GPIO_InitStruct = {0};
