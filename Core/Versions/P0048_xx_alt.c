@@ -163,7 +163,7 @@ static uint32_t GetBoostTicks(uint8_t switchBits)
         Hs2_BOOST_Enable();
         break;
     case HS2_MODE_3_SELFTEST:
-        // TODO selftest
+        // not implemented
         break;
     case HS2_MODE_4:
         BoostTimeInMs = 6;
@@ -186,8 +186,7 @@ static uint32_t GetBoostTicks(uint8_t switchBits)
         Hs2_BOOST_Enable();
         break;
     default:
-        // TODO
-        Hs2_BOOST_Disable();
+        // stay disabled in all other cases
         break;
     }
 
