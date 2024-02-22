@@ -33,10 +33,10 @@ uint8_t GetMinorVersion_P0053_02()
 
 // Es folgen die globalen Variablen
 
-static uint8_t  ubParm_MODE;       // 01: Dil Switch
-static uint8_t  ubParm_DIN0;       // 02: Digitale Eing�nge
-static uint8_t  ubParm_DOUT0;      // 03: Digitale Ausg�nge (nur R�cklesen)
-//static uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
+static uint8_t ubParm_MODE;  // 01: Dil Switch
+static uint8_t ubParm_DIN0;  // 02: Digitale Eing�nge
+static uint8_t ubParm_DOUT0; // 03: Digitale Ausg�nge (nur R�cklesen)
+// static uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
 static uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
 static uint16_t uwParm_RAMPOS;     // 06: Ana0
 static uint8_t  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
@@ -156,12 +156,12 @@ static uint8_t ubDilSwitch;
 
 // Port defines
 
-//static bool DIN0;
-//static bool DIN1;
-//static bool DIN2;
-//static bool DIN3;
-//static bool DIN4;
-//static bool DIN5;
+// static bool DIN0;
+// static bool DIN1;
+// static bool DIN2;
+// static bool DIN3;
+// static bool DIN4;
+// static bool DIN5;
 
 static bool DOUT0;
 static bool DOUT1;
@@ -172,16 +172,16 @@ static bool DOUT5;
 static bool DOUT6;
 static bool DOUT7;
 
-//static bool ENBOOST;
+// static bool ENBOOST;
 static bool BOOST0;
 static bool BOOST1;
 static bool BOOST2;
 static bool BOOST3;
 
-//static bool SWITCH_BIT1;
-//static bool SWITCH_BIT2;
-//static bool SWITCH_BIT3;
-//static bool SWITCH_BIT4;
+// static bool SWITCH_BIT1;
+// static bool SWITCH_BIT2;
+// static bool SWITCH_BIT3;
+// static bool SWITCH_BIT4;
 
 static void Hs2InitVariables(void);
 static void HS2InitParameters(void);
@@ -428,19 +428,19 @@ static void Hs2ReadDINs(void)
 //*********************************************************************
 void Hs2ReadAIN0(void)
 {
-	// todo rewrite
-//    static int16 uwBuf[4];
-//
-//    if (!adgo) // Wandlung beendet ?
-//    {
-//        uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
-//        uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
-//        uwBuf[1] = uwBuf[0];
-//        uwBuf[0] = ((int16)ADRESH) << 8;
-//        uwBuf[0] += (int16)ADRESL;
-//        adgo          = 1;                                         // Nächste Wandlung starten
-//        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
-//    }
+    // todo rewrite
+    //    static int16 uwBuf[4];
+    //
+    //    if (!adgo) // Wandlung beendet ?
+    //    {
+    //        uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
+    //        uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
+    //        uwBuf[1] = uwBuf[0];
+    //        uwBuf[0] = ((int16)ADRESH) << 8;
+    //        uwBuf[0] += (int16)ADRESL;
+    //        adgo          = 1;                                         // Nächste Wandlung starten
+    //        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
+    //    }
 }
 
 //------------------------------ Ende:HS2.C -------------------------------------
@@ -476,8 +476,8 @@ void Hs2ReadAIN0(void)
 // #int_timer0
 static void timer0_isr()
 {
-//    set_timer0(0x12);              // Reload Wert
-//    enable_interrupts(INT_TIMER0); // Und INT wieder freigeben
+    //    set_timer0(0x12);              // Reload Wert
+    //    enable_interrupts(INT_TIMER0); // Und INT wieder freigeben
 
     if (mTIMER_GET_TMR0RUN) // 1. Kurzzeit-Timer
     {
@@ -1007,73 +1007,73 @@ static uint8_t SelftestDout67Ana0(void)
 
 static uint8_t SelftestComRS232(void)
 {
-	// todo rewrite this test
-//
-//    // Beginn init
-//    trisc6 = 0;    // PORT C6 = TXD
-//    trisc7 = 1;    // PORT C7 = RXD
-//    TXSTA  = 0x22; // 8 Bit, TXen, Async, Low Baud, TXempty
-//    RCSTA  = 0x90; // Receive 8 Bit
-//    SPBRG  = 0x0F; // Baudrate = 19200
-//    RCREG  = 0;    // Empfangsregister l�schen
-//    spen   = 1;
-//    oerr   = 0;
-//    ferr   = 0;
-//    cren   = 1;
-//    txen   = 1;
-//    rcie   = 0;
-//    rcif   = 0;
-//    // Ende init
-//
-//    // Erster Durchlauf
-//
-//    TXREG = 0x55;
-//
-//    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-//    mTIMER_SET_TMR3RUN;
-//
-//    while (!trmt)
-//    {
-//        if (!mTIMER_GET_TMR3RUN)
-//            return 1;
-//    }
-//
-//    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-//    mTIMER_SET_TMR3RUN;
-//
-//    while (!rcif)
-//    {
-//        if (!mTIMER_GET_TMR3RUN)
-//            return 1;
-//    }
-//
-//    if (RCREG != 0x55)
-//        return 1;
-//
-//    // Zweiter Durchlauf
-//
-//    TXREG = 0xAA;
-//
-//    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-//    mTIMER_SET_TMR3RUN;
-//
-//    while (!trmt)
-//    {
-//        if (!mTIMER_GET_TMR3RUN)
-//            return 1;
-//    }
-//
-//    uwTimer3 = 25; // 25ms warten bis alles �bernommen
-//    mTIMER_SET_TMR3RUN;
-//
-//    while (!rcif)
-//    {
-//        if (!mTIMER_GET_TMR3RUN)
-//            return 1;
-//    }
-//
-//    if (RCREG != 0xAA)
-//        return 1;
+    // todo rewrite this test
+    //
+    //    // Beginn init
+    //    trisc6 = 0;    // PORT C6 = TXD
+    //    trisc7 = 1;    // PORT C7 = RXD
+    //    TXSTA  = 0x22; // 8 Bit, TXen, Async, Low Baud, TXempty
+    //    RCSTA  = 0x90; // Receive 8 Bit
+    //    SPBRG  = 0x0F; // Baudrate = 19200
+    //    RCREG  = 0;    // Empfangsregister l�schen
+    //    spen   = 1;
+    //    oerr   = 0;
+    //    ferr   = 0;
+    //    cren   = 1;
+    //    txen   = 1;
+    //    rcie   = 0;
+    //    rcif   = 0;
+    //    // Ende init
+    //
+    //    // Erster Durchlauf
+    //
+    //    TXREG = 0x55;
+    //
+    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    //    mTIMER_SET_TMR3RUN;
+    //
+    //    while (!trmt)
+    //    {
+    //        if (!mTIMER_GET_TMR3RUN)
+    //            return 1;
+    //    }
+    //
+    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    //    mTIMER_SET_TMR3RUN;
+    //
+    //    while (!rcif)
+    //    {
+    //        if (!mTIMER_GET_TMR3RUN)
+    //            return 1;
+    //    }
+    //
+    //    if (RCREG != 0x55)
+    //        return 1;
+    //
+    //    // Zweiter Durchlauf
+    //
+    //    TXREG = 0xAA;
+    //
+    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    //    mTIMER_SET_TMR3RUN;
+    //
+    //    while (!trmt)
+    //    {
+    //        if (!mTIMER_GET_TMR3RUN)
+    //            return 1;
+    //    }
+    //
+    //    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    //    mTIMER_SET_TMR3RUN;
+    //
+    //    while (!rcif)
+    //    {
+    //        if (!mTIMER_GET_TMR3RUN)
+    //            return 1;
+    //    }
+    //
+    //    if (RCREG != 0xAA)
+    //        return 1;
 
     return 0;
 }
@@ -1094,32 +1094,32 @@ static uint8_t SelftestComRS232(void)
 
 static void HwInitPic16f874(void)
 {
-//    output_d(0x08);
-//    output_b(0x00);
-//    setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
-//    port_b_pullups(0);
-//
-//    set_tris_a(0xFF);
-//    set_tris_b(0xC0);
-//    set_tris_c(0xFF);
-//    set_tris_d(0x00);
-//    set_tris_e(0x07);
-//
-//    ADCON1 = 0x85; // mit AD/Wandler
-//    ADCON0 = 0x81; // Hier keine Verwendung
-//
-//    set_timer0(8);
-//    enable_interrupts(GLOBAL);
-//    enable_interrupts(INT_TIMER0);
+    //    output_d(0x08);
+    //    output_b(0x00);
+    //    setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
+    //    port_b_pullups(0);
+    //
+    //    set_tris_a(0xFF);
+    //    set_tris_b(0xC0);
+    //    set_tris_c(0xFF);
+    //    set_tris_d(0x00);
+    //    set_tris_e(0x07);
+    //
+    //    ADCON1 = 0x85; // mit AD/Wandler
+    //    ADCON0 = 0x81; // Hier keine Verwendung
+    //
+    //    set_timer0(8);
+    //    enable_interrupts(GLOBAL);
+    //    enable_interrupts(INT_TIMER0);
 }
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
 void Init_P0053_02()
 {
-//    uint8_t ubSignal;
+    //    uint8_t ubSignal;
 
-    HwInitPic16f874();   // Initialisierung Pic 16F874
+    HwInitPic16f874(); // Initialisierung Pic 16F874
 
     Hs2DInInit();
     Hs2DOutInit();
