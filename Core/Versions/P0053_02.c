@@ -19,7 +19,6 @@ uint8_t GetMinorVersion_P0053_02()
     return HS2_FW_VERSION_MINOR;
 }
 
-
 /*********************************************************************
  *
  * Modul	: HS2.H
@@ -174,10 +173,10 @@ static bool DOUT6;
 static bool DOUT7;
 
 static bool ENBOOST;
-static bool BOOST0 ;
-static bool BOOST1 ;
-static bool BOOST2 ;
-static bool BOOST3 ;
+static bool BOOST0;
+static bool BOOST1;
+static bool BOOST2;
+static bool BOOST3;
 
 static bool SWITCH_BIT1;
 static bool SWITCH_BIT2;
@@ -225,13 +224,12 @@ static uint16_t uwTimer2;
 static uint16_t uwTimer3;
 static uint16_t ubTimer1msPrescale;
 static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
-                   // ubTimerFlag.1 = TMR1RUN
-                   // ubTimerFlag.2 = TMR2RUN
-                   // ubTimerFlag.3 = TMR3RUN
-                   // ubTimerFlag.4..7 = frei
+                             // ubTimerFlag.1 = TMR1RUN
+                             // ubTimerFlag.2 = TMR2RUN
+                             // ubTimerFlag.3 = TMR3RUN
+                             // ubTimerFlag.4..7 = frei
 
 //---------------------------- Ende: TIMER.C -----------------------------------------
-
 
 /*********************************************************************
  *
@@ -245,7 +243,7 @@ static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
  *********************************************************************
  */
 
-static void Selftest(void);
+static void    Selftest(void);
 static uint8_t SelftestBoost01(void);
 static uint8_t SelftestBoost23(void);
 static uint8_t SelftestDout014(void);
@@ -431,7 +429,6 @@ static void Hs2ReadDINs(void)
 #include "../Hs2ReadAIN0.c" // never called here!
 
 //------------------------------ Ende:HS2.C -------------------------------------
-
 
 //------------------------------------------------------------------
 //
@@ -1101,7 +1098,6 @@ static void HwInitPic16f874(void)
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
-
 void Init_P0053_02()
 {
     uint8_t ubSignal;
@@ -1123,7 +1119,7 @@ void Init_P0053_02()
 }
 void Loop_P0053_02()
 {
-	//nothing
+    // nothing
 }
 void Task_P0053_02()
 {
