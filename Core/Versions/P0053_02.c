@@ -37,10 +37,10 @@ static uint8_t ubParm_MODE;  // 01: Dil Switch
 static uint8_t ubParm_DIN0;  // 02: Digitale Eing�nge
 static uint8_t ubParm_DOUT0; // 03: Digitale Ausg�nge (nur R�cklesen)
 // static uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
-static uint8_t ubParm_PARM_BOOST; // 05: Boost Time in ms
-static uint16_t uwParm_RAMPOS;    // 06: Ana0
-static uint8_t ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
-static uint8_t ubHS2Flags;
+static uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
+static uint16_t uwParm_RAMPOS;     // 06: Ana0
+static uint8_t  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
+static uint8_t  ubHS2Flags;
 
 static uint8_t ubDilSwitch;
 
@@ -58,10 +58,10 @@ static uint8_t ubDilSwitch;
 #define HS2_CMD_GETDA_FWREV_MIN 0
 #define HS2_CMD_GETDA_FWREV_MAJ 1
 
-#define HS2_MODE_0 0x00
-#define HS2_MODE_1 0x01
-#define HS2_MODE_2 0x02
-#define HS2_MODE_3 0x03
+#define HS2_MODE_0  0x00
+#define HS2_MODE_1  0x01
+#define HS2_MODE_2  0x02
+#define HS2_MODE_3  0x03
 #define HS2_MODE_14 0x0E
 #define HS2_MODE_15 0x0F
 
@@ -103,36 +103,36 @@ static uint8_t ubDilSwitch;
 #define mHS2_SET_DIN5_OLD (ubDIN0_OLD |= 0x20)
 #define mHS2_CLR_DIN5_OLD (ubDIN0_OLD &= ~0x20)
 
-#define mHS2_GET_DOUT0 (ubParm_DOUT0 & 0x01)
-#define mHS2_SET_DOUT0 (ubParm_DOUT0 |= 0x01)
-#define mHS2_CLR_DOUT0 (ubParm_DOUT0 &= ~0x01)
-#define mHS2_GET_DOUT1 (ubParm_DOUT0 & 0x02)
-#define mHS2_SET_DOUT1 (ubParm_DOUT0 |= 0x02)
-#define mHS2_CLR_DOUT1 (ubParm_DOUT0 &= ~0x02)
-#define mHS2_GET_DOUT2 (ubParm_DOUT0 & 0x04)
-#define mHS2_SET_DOUT2 (ubParm_DOUT0 |= 0x04)
-#define mHS2_CLR_DOUT2 (ubParm_DOUT0 &= ~0x04)
-#define mHS2_GET_DOUT3 (ubParm_DOUT0 & 0x08)
-#define mHS2_SET_DOUT3 (ubParm_DOUT0 |= 0x08)
-#define mHS2_CLR_DOUT3 (ubParm_DOUT0 &= ~0x08)
-#define mHS2_GET_DOUT4 (ubParm_DOUT0 & 0x10)
-#define mHS2_SET_DOUT4 (ubParm_DOUT0 |= 0x10)
-#define mHS2_CLR_DOUT4 (ubParm_DOUT0 &= ~0x10)
-#define mHS2_GET_DOUT5 (ubParm_DOUT0 & 0x20)
-#define mHS2_SET_DOUT5 (ubParm_DOUT0 |= 0x20)
-#define mHS2_CLR_DOUT5 (ubParm_DOUT0 &= ~0x20)
-#define mHS2_GET_DOUT6 (ubParm_DOUT0 & 0x40)
-#define mHS2_SET_DOUT6 (ubParm_DOUT0 |= 0x40)
-#define mHS2_CLR_DOUT6 (ubParm_DOUT0 &= ~0x40)
-#define mHS2_GET_DOUT7 (ubParm_DOUT0 & 0x80)
-#define mHS2_SET_DOUT7 (ubParm_DOUT0 |= 0x80)
-#define mHS2_CLR_DOUT7 (ubParm_DOUT0 &= ~0x80)
+#define mHS2_GET_DOUT0     (ubParm_DOUT0 & 0x01)
+#define mHS2_SET_DOUT0     (ubParm_DOUT0 |= 0x01)
+#define mHS2_CLR_DOUT0     (ubParm_DOUT0 &= ~0x01)
+#define mHS2_GET_DOUT1     (ubParm_DOUT0 & 0x02)
+#define mHS2_SET_DOUT1     (ubParm_DOUT0 |= 0x02)
+#define mHS2_CLR_DOUT1     (ubParm_DOUT0 &= ~0x02)
+#define mHS2_GET_DOUT2     (ubParm_DOUT0 & 0x04)
+#define mHS2_SET_DOUT2     (ubParm_DOUT0 |= 0x04)
+#define mHS2_CLR_DOUT2     (ubParm_DOUT0 &= ~0x04)
+#define mHS2_GET_DOUT3     (ubParm_DOUT0 & 0x08)
+#define mHS2_SET_DOUT3     (ubParm_DOUT0 |= 0x08)
+#define mHS2_CLR_DOUT3     (ubParm_DOUT0 &= ~0x08)
+#define mHS2_GET_DOUT4     (ubParm_DOUT0 & 0x10)
+#define mHS2_SET_DOUT4     (ubParm_DOUT0 |= 0x10)
+#define mHS2_CLR_DOUT4     (ubParm_DOUT0 &= ~0x10)
+#define mHS2_GET_DOUT5     (ubParm_DOUT0 & 0x20)
+#define mHS2_SET_DOUT5     (ubParm_DOUT0 |= 0x20)
+#define mHS2_CLR_DOUT5     (ubParm_DOUT0 &= ~0x20)
+#define mHS2_GET_DOUT6     (ubParm_DOUT0 & 0x40)
+#define mHS2_SET_DOUT6     (ubParm_DOUT0 |= 0x40)
+#define mHS2_CLR_DOUT6     (ubParm_DOUT0 &= ~0x40)
+#define mHS2_GET_DOUT7     (ubParm_DOUT0 & 0x80)
+#define mHS2_SET_DOUT7     (ubParm_DOUT0 |= 0x80)
+#define mHS2_CLR_DOUT7     (ubParm_DOUT0 &= ~0x80)
 #define mHS2_CLR_DOUT0_ALL (ubParm_DOUT0 = 0x00)
-#define mHS2_CLR_DOUT0_VALVES \
-    mHS2_CLR_DOUT0;           \
-    mHS2_CLR_DOUT1;           \
-    mHS2_CLR_DOUT2;           \
-    mHS2_CLR_DOUT3;           \
+#define mHS2_CLR_DOUT0_VALVES                                                                      \
+    mHS2_CLR_DOUT0;                                                                                \
+    mHS2_CLR_DOUT1;                                                                                \
+    mHS2_CLR_DOUT2;                                                                                \
+    mHS2_CLR_DOUT3;                                                                                \
     mHS2_CLR_DOUT4;
 
 #define mHS2_SET_ENABLE_BOOSTER (Hs2_BOOST_Enable())
@@ -173,10 +173,10 @@ static uint8_t ubDilSwitch;
 // static bool DOUT7;
 
 // static bool ENBOOST;
-//static bool BOOST0;
-//static bool BOOST1;
-//static bool BOOST2;
-//static bool BOOST3;
+// static bool BOOST0;
+// static bool BOOST1;
+// static bool BOOST2;
+// static bool BOOST3;
 
 // static bool SWITCH_BIT1;
 // static bool SWITCH_BIT2;
@@ -218,16 +218,16 @@ static void Hs2ReadAIN0(void);
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
 
-static uint8_t ubTimer0 = 0;
-static uint8_t ubTimer1;
+static uint8_t  ubTimer0 = 0;
+static uint8_t  ubTimer1;
 static uint16_t uwTimer2;
 static uint16_t uwTimer3;
 static uint16_t ubTimer1msPrescale;
-static uint8_t ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
-                            // ubTimerFlag.1 = TMR1RUN
-                            // ubTimerFlag.2 = TMR2RUN
-                            // ubTimerFlag.3 = TMR3RUN
-                            // ubTimerFlag.4..7 = frei
+static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
+                             // ubTimerFlag.1 = TMR1RUN
+                             // ubTimerFlag.2 = TMR2RUN
+                             // ubTimerFlag.3 = TMR3RUN
+                             // ubTimerFlag.4..7 = frei
 
 //---------------------------- Ende: TIMER.C -----------------------------------------
 
@@ -243,7 +243,7 @@ static uint8_t ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
  *********************************************************************
  */
 
-static void Selftest(void);
+static void    Selftest(void);
 static uint8_t SelftestBoost01(void);
 static uint8_t SelftestBoost23(void);
 static uint8_t SelftestDout014(void);
@@ -276,28 +276,28 @@ static uint8_t SelftestComRS232(void);
 //*********************************************************************
 static void Hs2InitVariables()
 {
-    uint8_t *ubPtr;
-    uint8_t ubCnt;
+    uint8_t* ubPtr;
+    uint8_t  ubCnt;
 
-    ubTimer0 = 0; // TIMER Variablen Init
-    ubTimer1 = 0;
-    uwTimer2 = 0;
-    uwTimer3 = 0;
+    ubTimer0           = 0; // TIMER Variablen Init
+    ubTimer1           = 0;
+    uwTimer2           = 0;
+    uwTimer3           = 0;
     ubTimer1msPrescale = 0;
-    ubTimerFlag = 0;
+    ubTimerFlag        = 0;
 
-    ubDIN0_OLD = 0;       // HS2 Variablen Init
-    ubPtr = &ubParm_MODE; // X Bytes HOST parameter l�schen
-    ubCnt = HS2_MAX_OBJECTS;
+    ubDIN0_OLD = 0;            // HS2 Variablen Init
+    ubPtr      = &ubParm_MODE; // X Bytes HOST parameter l�schen
+    ubCnt      = HS2_MAX_OBJECTS;
     while (ubCnt--)
         *ubPtr++ = 0;
 
     mHS2_CLR_ENABLE_BOOSTER;   // Default: aus
     ubParm_PARM_BOOST = 4 * 5; // Default: 4 ms * 5 kHz
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD   = 0;
     ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags   = 0;
     return;
 }
 
@@ -494,7 +494,7 @@ static void timer0_isr()
         if (ubTimer1 == 0) // Abgelaufen ?
         {
             mTIMER_CLR_TMR1RUN; // Ja: Flag l�schen
-            Hs2_BOOST0_Reset();         // Und Booster ausmachen
+            Hs2_BOOST0_Reset(); // Und Booster ausmachen
             Hs2_BOOST1_Reset();
             Hs2_BOOST2_Reset();
             Hs2_BOOST3_Reset();
@@ -930,7 +930,7 @@ static uint8_t SelftestDout67Ana0(void)
     Hs2_DOUT6_Reset();
     Hs2_DOUT7_Reset();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50; // 50ms wandeln
+    uwTimer3      = 50; // 50ms wandeln
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
     {
@@ -942,7 +942,7 @@ static uint8_t SelftestDout67Ana0(void)
     }
     Hs2_DOUT6_Set();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50; // 50ms wandeln
+    uwTimer3      = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -955,7 +955,7 @@ static uint8_t SelftestDout67Ana0(void)
     }
     Hs2_DOUT6_Reset();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50; // 50ms wandeln
+    uwTimer3      = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -967,7 +967,7 @@ static uint8_t SelftestDout67Ana0(void)
     }
     Hs2_DOUT7_Set();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50; // 50ms wandeln
+    uwTimer3      = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -980,7 +980,7 @@ static uint8_t SelftestDout67Ana0(void)
     }
     Hs2_DOUT7_Reset();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50; // 50ms wandeln
+    uwTimer3      = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
