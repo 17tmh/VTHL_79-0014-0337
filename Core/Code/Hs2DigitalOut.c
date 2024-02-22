@@ -6,7 +6,6 @@
 
 static uint8_t dOut;
 static uint8_t boost;
-// static bool    BoostIsEnabled;
 
 static void init();
 static void init_dout();
@@ -15,7 +14,6 @@ static void init_boostenable();
 
 static void write_dOut();
 static void write_boost();
-// static void write_boostenable();
 
 void Hs2DOutInit()
 {
@@ -31,7 +29,6 @@ void Hs2DOutUpdate()
 {
     write_dOut();
     write_boost();
-    //    write_boostenable();
 }
 
 static void write_dOut()
@@ -100,19 +97,6 @@ static void write_boost()
         Hs2_BOOST3_Reset();
 }
 
-// static void write_boostenable()
-//{
-//     if (BoostIsEnabled)
-//     {
-//         HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
-//     }
-//     else
-//
-//     {
-//         HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
-//     }
-// }
-
 void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level)
 {
     assert(outputNumber <= OUTPUTNUMBER_MAX);
@@ -142,15 +126,6 @@ void Hs2DOut_SetBoost(uint8_t boostNumber, Level_t level)
         boost &= ~mask;
     }
 }
-
-// void Hs2_BOOST_Enable()
-//{
-//     BoostIsEnabled = true;
-// }
-// void Hs2_BOOST_Disable()
-//{
-//     BoostIsEnabled = false;
-// }
 
 static void init()
 {
