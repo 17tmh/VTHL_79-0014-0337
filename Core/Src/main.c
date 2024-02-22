@@ -15,7 +15,7 @@
 
 typedef enum Version_t_tag
 {
-    Empty        = 0,
+    Empty        = 0,  // Usage not yet determined
     P0047_10     = 1,
     P0047_33     = 2,
     P0047_44     = 3,
@@ -23,9 +23,9 @@ typedef enum Version_t_tag
     P0047_78     = 5,
     P0047_89     = 6,
     P0048_25     = 7,
-    P0053_02     = 8,  // Test-FW
-    P0048_03_alt = 9,  // 2 channel booster
-    P0048_25_alt = 10, // 4 channel booster
+    P0053_02     = 8,  // Firmware for testing
+    P0048_03_alt = 9,  // 2 channel booster with alternative code-design
+    P0048_25_alt = 10, // 4 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
