@@ -149,8 +149,8 @@ static uint16_t uwBoostAccu;
     mHS2_CLR_DOUT3;                                                                                \
     mHS2_CLR_DOUT4;
 
-#define mHS2_SET_ENABLE_BOOSTER (ENBOOST = 0)
-#define mHS2_CLR_ENABLE_BOOSTER (ENBOOST = 1)
+#define mHS2_SET_ENABLE_BOOSTER (Hs2_BOOST_Disable())
+#define mHS2_CLR_ENABLE_BOOSTER (Hs2_BOOST_Enable())
 
 #define mHS2_GET_BOOSTREQ_0 (ubParm_BOOSTREQ & 0x01)
 #define mHS2_SET_BOOSTREQ_0 (ubParm_BOOSTREQ |= 0x01)
@@ -195,7 +195,7 @@ static uint16_t uwBoostAccu;
 // static bool DOUT6;
 // static bool DOUT7;
 
-static bool ENBOOST;
+//static bool ENBOOST;
 static bool BOOST0;
 static bool BOOST1;
 static bool BOOST2;
