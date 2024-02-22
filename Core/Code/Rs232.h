@@ -13,12 +13,12 @@ void Rs232_MirrorInputLoop();
 
 __attribute__((always_inline)) __STATIC_INLINE bool Rs232_CanWriteNextByteForTx()
 {
-    return (huart1.Instance->ISR & USART_ISR_TXE_TXFNF) != 0;
+    return (huart1.Instance->ISR & USART_ISR_TXE_TXFNF);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE bool Rs232_TxIsCompleted()
 {
-    return (huart1.Instance->ISR & USART_ISR_TC) != 0;
+    return (huart1.Instance->ISR & USART_ISR_TC);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Rs232_TxWriteDataRegister(uint8_t data)
@@ -28,7 +28,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Rs232_TxWriteDataRegister(ui
 
 __attribute__((always_inline)) __STATIC_INLINE bool Rs232_RxHasByteToRead()
 {
-    return (huart1.Instance->ISR & USART_ISR_RXNE_RXFNE) != 0;
+    return (huart1.Instance->ISR & USART_ISR_RXNE_RXFNE);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE uint8_t Rs232_RxReadDataRegister()
@@ -38,7 +38,7 @@ __attribute__((always_inline)) __STATIC_INLINE uint8_t Rs232_RxReadDataRegister(
 
 __attribute__((always_inline)) __STATIC_INLINE bool Rs232_RxGotOverrun()
 {
-    return (huart1.Instance->ISR & USART_ISR_ORE) != 0;
+    return (huart1.Instance->ISR & USART_ISR_ORE);
 }
 
 #endif /* RS232_H_h */
