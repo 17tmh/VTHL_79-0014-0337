@@ -50,46 +50,78 @@ void test2_loop()
 
 void test3_loop()
 {
-	uint32_t time = 200;
+    uint32_t time = 200;
 
-	HAL_Delay(time);
-	Hs2_DOUT0_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT0_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT0_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT0_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT1_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT1_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT1_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT1_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT2_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT2_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT2_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT2_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT3_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT3_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT3_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT3_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT4_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT4_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT4_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT4_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT5_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT5_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT5_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT5_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT6_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT6_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT6_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT6_Toggle();
 
-	HAL_Delay(time);
-	Hs2_DOUT7_Toggle();
-	HAL_Delay(time);
-	Hs2_DOUT7_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT7_Toggle();
+    HAL_Delay(time);
+    Hs2_DOUT7_Toggle();
 }
 
+void test4_loop()
+{
+    if (Hs2_DIN0_Get())
+        Hs2_DOUT0_Set();
+    else
+        Hs2_DOUT0_Reset();
+
+    if (Hs2_DIN1_Get())
+        Hs2_DOUT1_Set();
+    else
+        Hs2_DOUT1_Reset();
+
+    if (Hs2_DIN2_Get())
+        Hs2_DOUT2_Set();
+    else
+        Hs2_DOUT2_Reset();
+
+    if (Hs2_DIN3_Get())
+        Hs2_DOUT3_Set();
+    else
+        Hs2_DOUT3_Reset();
+
+    if (Hs2_DIN4_Get())
+        Hs2_DOUT4_Set();
+    else
+        Hs2_DOUT4_Reset();
+
+    if (Hs2_DIN5_Get())
+        Hs2_DOUT5_Set();
+    else
+        Hs2_DOUT5_Reset();
+}
