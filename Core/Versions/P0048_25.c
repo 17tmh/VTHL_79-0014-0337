@@ -1,12 +1,12 @@
 #include "P0048_25.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
-//#include "Hs2Booster.h"
+// #include "Hs2Booster.h"
 #include "SwitchXBit.h"
 #include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
-//#include <assert.h>
+// #include <assert.h>
 
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 25
@@ -34,14 +34,14 @@ uint8_t New_GetMinorVersion_P0048_25()
  */
 // Es folgen die globalen Variablen
 
-static uint8_t  ubParm_MODE;       // 01: Dil Switch
-static uint8_t  ubParm_DIN0;       // 02: Digitale Eingänge
-static uint8_t  ubParm_DOUT0;      // 03: Digitale Ausgänge (nur Rücklesen)
-static uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
-static uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
-//static uint16_t uwParm_RAMPOS;     // 06: Ana0
-static uint8_t  ubDIN0_OLD;        // 08: Vorgänger für Flankenerkennung
-static uint8_t  ubHS2Flags;
+static uint8_t ubParm_MODE;       // 01: Dil Switch
+static uint8_t ubParm_DIN0;       // 02: Digitale Eingänge
+static uint8_t ubParm_DOUT0;      // 03: Digitale Ausgänge (nur Rücklesen)
+static uint8_t ubParm_BOOSTREQ;   // 04: BOOST Output
+static uint8_t ubParm_PARM_BOOST; // 05: Boost Time in ms
+// static uint16_t uwParm_RAMPOS;     // 06: Ana0
+static uint8_t ubDIN0_OLD; // 08: Vorgänger für Flankenerkennung
+static uint8_t ubHS2Flags;
 
 static uint8_t ubDilSwitch;
 
@@ -179,27 +179,27 @@ static uint16_t uwBoostAccu;
 
 // Port defines
 
-//static bool DIN0;
-//static bool DIN1;
-//static bool DIN2;
-//static bool DIN3;
-//static bool DIN4;
-//static bool DIN5;
+// static bool DIN0;
+// static bool DIN1;
+// static bool DIN2;
+// static bool DIN3;
+// static bool DIN4;
+// static bool DIN5;
 
-static bool DOUT0;
-static bool DOUT1;
-static bool DOUT2;
-static bool DOUT3;
-static bool DOUT4;
-static bool DOUT5;
-static bool DOUT6;
-static bool DOUT7;
+// static bool DOUT0;
+// static bool DOUT1;
+// static bool DOUT2;
+// static bool DOUT3;
+// static bool DOUT4;
+// static bool DOUT5;
+// static bool DOUT6;
+// static bool DOUT7;
 
 static bool ENBOOST;
-static bool BOOST0 ;
-static bool BOOST1 ;
-static bool BOOST2 ;
-static bool BOOST3 ;
+static bool BOOST0;
+static bool BOOST1;
+static bool BOOST2;
+static bool BOOST3;
 
 // static bool SWITCH_BIT1;
 // static bool SWITCH_BIT2;
@@ -254,10 +254,10 @@ static uint16_t uwTimer2;
 static uint16_t uwTimer3;
 static uint16_t ubTimer1msPrescale;
 static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
-                   // ubTimerFlag.1 = TMR1RUN
-                   // ubTimerFlag.2 = TMR2RUN
-                   // ubTimerFlag.3 = TMR3RUN
-                   // ubTimerFlag.4..7 = frei
+                             // ubTimerFlag.1 = TMR1RUN
+                             // ubTimerFlag.2 = TMR2RUN
+                             // ubTimerFlag.3 = TMR3RUN
+                             // ubTimerFlag.4..7 = frei
 
 //---------------------------- Ende: TIMER.C -----------------------------------------
 
@@ -273,7 +273,7 @@ static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
  *********************************************************************
  */
 
-static void Selftest(void);
+static void    Selftest(void);
 static uint8_t SelftestBoost01(void);
 static uint8_t SelftestBoost23(void);
 static uint8_t SelftestDout014(void);
@@ -506,44 +506,44 @@ static void Hs2ReadDINs(void)
 static void Hs2WriteDOUTs(void)
 {
     if (ubParm_DOUT0 & 0x01)
-        DOUT0 = 1;
+        Hs2_DOUT0_Set();
     else
-        DOUT0 = 0;
+        Hs2_DOUT0_Reset();
 
     if (ubParm_DOUT0 & 0x02)
-        DOUT1 = 1;
+        Hs2_DOUT1_Set();
     else
-        DOUT1 = 0;
+        Hs2_DOUT1_Reset();
 
     if (ubParm_DOUT0 & 0x04)
-        DOUT2 = 1;
+        Hs2_DOUT2_Set();
     else
-        DOUT2 = 0;
+        Hs2_DOUT2_Reset();
 
     if (ubParm_DOUT0 & 0x08)
-        DOUT3 = 1;
+        Hs2_DOUT3_Set();
     else
-        DOUT3 = 0;
+        Hs2_DOUT3_Reset();
 
     if (ubParm_DOUT0 & 0x10)
-        DOUT4 = 1;
+        Hs2_DOUT4_Set();
     else
-        DOUT4 = 0;
+        Hs2_DOUT4_Reset();
 
     if (ubParm_DOUT0 & 0x20)
-        DOUT5 = 1;
+        Hs2_DOUT5_Set();
     else
-        DOUT5 = 0;
+        Hs2_DOUT5_Reset();
 
     if (ubParm_DOUT0 & 0x40)
-        DOUT6 = 1;
+        Hs2_DOUT6_Set();
     else
-        DOUT6 = 0;
+        Hs2_DOUT6_Reset();
 
     if (ubParm_DOUT0 & 0x80)
-        DOUT7 = 1;
+        Hs2_DOUT7_Set();
     else
-        DOUT7 = 0;
+        Hs2_DOUT7_Reset();
 }
 
 //*********************************************************************
@@ -1071,7 +1071,7 @@ static uint8_t SelftestDout014(void)
         return 1;
     }
 
-    DOUT0    = 1;
+    Hs2_DOUT0_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -1079,12 +1079,12 @@ static uint8_t SelftestDout014(void)
 
     if (!Hs2_DIN0_Get() || Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
-        DOUT0 = 0;
+        Hs2_DOUT0_Reset();
         return 1;
     }
 
-    DOUT0    = 0;
-    DOUT1    = 1;
+    Hs2_DOUT0_Reset();
+    Hs2_DOUT1_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -1092,13 +1092,13 @@ static uint8_t SelftestDout014(void)
 
     if (Hs2_DIN0_Get() || !Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
-        DOUT1 = 0;
+        Hs2_DOUT1_Reset();
         return 1;
     }
 
-    DOUT1 = 0;
+    Hs2_DOUT1_Reset();
 
-    DOUT4    = 1;
+    Hs2_DOUT4_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -1106,11 +1106,11 @@ static uint8_t SelftestDout014(void)
 
     if (Hs2_DIN0_Get() || Hs2_DIN1_Get() || !Hs2_DIN4_Get())
     {
-        DOUT4 = 0;
+        Hs2_DOUT4_Reset();
         return 1;
     }
 
-    DOUT4 = 0;
+    Hs2_DOUT4_Reset();
 
     ubTimer0 = 20; // 20ms warten
     mTIMER_SET_TMR0RUN;
@@ -1136,28 +1136,28 @@ static uint8_t SelftestDout235(void)
     {
         return 1;
     }
-    DOUT2    = 1;
+    Hs2_DOUT2_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
     if (!Hs2_DIN2_Get() || Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
-        DOUT2 = 0;
+        Hs2_DOUT2_Reset();
         return 1;
     }
-    DOUT2    = 0;
-    DOUT3    = 1;
+    Hs2_DOUT2_Reset();
+    Hs2_DOUT3_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
     if (Hs2_DIN2_Get() || !Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
-        DOUT3 = 0;
+        Hs2_DOUT3_Reset();
         return 1;
     }
-    DOUT3    = 0;
+    Hs2_DOUT3_Reset();
     ubTimer0 = 20; // 4ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -1180,25 +1180,25 @@ static uint8_t SelftestDout235(void)
  *********************************************************************
  */
 
-//static void HwInitPic16f877(void)
+// static void HwInitPic16f877(void)
 //{
-//    // output_d(0x08);
-//    // output_b(0x00);
-//    // setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
-//    // port_b_pullups(0);
+//     // output_d(0x08);
+//     // output_b(0x00);
+//     // setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
+//     // port_b_pullups(0);
 //
-//    // set_tris_a(0xFF);
-//    // set_tris_b(0xC0);
-//    // set_tris_c(0xFF);
-//    // set_tris_d(0x00);
-//    // set_tris_e(0x07);
+//     // set_tris_a(0xFF);
+//     // set_tris_b(0xC0);
+//     // set_tris_c(0xFF);
+//     // set_tris_d(0x00);
+//     // set_tris_e(0x07);
 //
-//    // ADCON1 = 0x06; // Eingänge alle DIN's
+//     // ADCON1 = 0x06; // Eingänge alle DIN's
 //
-//    // set_timer0(12);
-//    // enable_interrupts(GLOBAL);
-//    // enable_interrupts(INT_TIMER0);
-//}
+//     // set_timer0(12);
+//     // enable_interrupts(GLOBAL);
+//     // enable_interrupts(INT_TIMER0);
+// }
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
@@ -1206,7 +1206,7 @@ void New_Init_P0048_25()
 {
     uint8_t ubCount;
 
-//    HwInitPic16f877();   // Initialisierung Pic 16F874
+    //    HwInitPic16f877();   // Initialisierung Pic 16F874
     Hs2DInInit();
     Hs2DOutInit();
     SwitchXBit_init();
@@ -1224,11 +1224,11 @@ void New_Init_P0048_25()
 
         mHS2_SET_DOUT5;
         Hs2WriteDOUTs(); // Digitale Ausgänge schreiben
-//        DELAY_MS(250);
+                         //        DELAY_MS(250);
         HAL_Delay(250);
         mHS2_CLR_DOUT5;
         Hs2WriteDOUTs(); // Digitale Ausgänge schreiben
-//        DELAY_MS(250);
+                         //        DELAY_MS(250);
         HAL_Delay(250);
     }
 }
