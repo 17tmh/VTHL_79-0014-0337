@@ -45,17 +45,25 @@ int main(void)
     case Empty:
     	assert(0);
         break;
-    case P0048_25:
-        break;
     case P0047_10:
-        break;
-    case P0047_55:
         break;
     case P0047_33:
         break;
+    case P0047_44:
+    	break;
+    case P0047_55:
+        break;
+    case P0047_78:
+    	break;
     case P0047_89:
         break;
+    case P0048_25:
+        break;
     case P0053_02:
+        break;
+    case P0048_03_alt:
+        break;
+    case P0048_25_alt:
         break;
     default:
     	assert(0);
