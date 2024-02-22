@@ -9,12 +9,12 @@
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 25
 
-uint8_t New_GetMajorVersion_P0048_25()
+uint8_t GetMajorVersion_P0048_25()
 {
     return HS2_FW_VERSION_MAJOR;
 }
 
-uint8_t New_GetMinorVersion_P0048_25()
+uint8_t GetMinorVersion_P0048_25()
 {
     return HS2_FW_VERSION_MINOR;
 }
@@ -1199,7 +1199,7 @@ static uint8_t SelftestDout235(void)
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
-void New_Init_P0048_25()
+void Init_P0048_25()
 {
     uint8_t ubCount;
 
@@ -1235,7 +1235,7 @@ void New_Loop_P0048_25()
     // empty
 }
 
-void New_Task_P0048_25()
+void Task_P0048_25()
 {
     timer0_isr();
 }
