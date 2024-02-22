@@ -1232,7 +1232,7 @@ void Init_P0048_25()
     }
 }
 
-void New_Loop_P0048_25()
+void Loop_P0048_25()
 {
     // empty
 }
