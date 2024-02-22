@@ -1,24 +1,10 @@
 #include "Hs2DigitalIn.h"
 #include <assert.h>
 #include <stdbool.h>
-#include "stm32g0xx_hal.h"
 #include "main.h"
 #include "bitmask.h"
 
 #define INPUTNUMBER_MAX 5
-
-#define DIN0_Pin       GPIO_PIN_0
-#define DIN0_GPIO_Port GPIOA
-#define DIN1_Pin       GPIO_PIN_1
-#define DIN1_GPIO_Port GPIOA
-#define DIN2_Pin       GPIO_PIN_2
-#define DIN2_GPIO_Port GPIOA
-#define DIN3_Pin       GPIO_PIN_3
-#define DIN3_GPIO_Port GPIOA
-#define DIN4_Pin       GPIO_PIN_4
-#define DIN4_GPIO_Port GPIOA
-#define DIN5_Pin       GPIO_PIN_5
-#define DIN5_GPIO_Port GPIOA
 
 static uint8_t dIn;
 static uint8_t dInOld;
@@ -86,59 +72,35 @@ static uint8_t ReadInput()
 {
     uint8_t result = 0;
 
-    if (HAL_GPIO_ReadPin(DIN0_GPIO_Port, DIN0_Pin))
-    {
+    if (Hs2_DIN0_Get())
         result |= BITMASK_00;
-    }
     else
-    {
         result &= ~BITMASK_00;
-    }
 
-    if (HAL_GPIO_ReadPin(DIN1_GPIO_Port, DIN1_Pin))
-    {
+    if (Hs2_DIN1_Get())
         result |= BITMASK_01;
-    }
     else
-    {
         result &= ~BITMASK_01;
-    }
 
-    if (HAL_GPIO_ReadPin(DIN2_GPIO_Port, DIN2_Pin))
-    {
+    if (Hs2_DIN2_Get())
         result |= BITMASK_02;
-    }
     else
-    {
         result &= ~BITMASK_02;
-    }
 
-    if (HAL_GPIO_ReadPin(DIN3_GPIO_Port, DIN3_Pin))
-    {
+    if (Hs2_DIN3_Get())
         result |= BITMASK_03;
-    }
     else
-    {
         result &= ~BITMASK_03;
-    }
 
-    if (HAL_GPIO_ReadPin(DIN4_GPIO_Port, DIN4_Pin))
-    {
+    if (Hs2_DIN4_Get())
         result |= BITMASK_04;
-    }
     else
-    {
         result &= ~BITMASK_04;
-    }
 
-    if (HAL_GPIO_ReadPin(DIN5_GPIO_Port, DIN5_Pin))
-    {
+    if (Hs2_DIN5_Get())
         result |= BITMASK_05;
-    }
     else
-    {
         result &= ~BITMASK_05;
-    }
 
     return result;
 }
