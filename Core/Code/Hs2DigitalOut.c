@@ -4,32 +4,6 @@
 #include "main.h"
 #include "bitmask.h"
 
-#define DOUT0_Pin       GPIO_PIN_1
-#define DOUT0_GPIO_Port GPIOB
-#define DOUT1_Pin       GPIO_PIN_2
-#define DOUT1_GPIO_Port GPIOB
-#define DOUT2_Pin       GPIO_PIN_3
-#define DOUT2_GPIO_Port GPIOB
-#define DOUT3_Pin       GPIO_PIN_4
-#define DOUT3_GPIO_Port GPIOB
-#define DOUT4_Pin       GPIO_PIN_5
-#define DOUT4_GPIO_Port GPIOB
-#define DOUT5_Pin       GPIO_PIN_6
-#define DOUT5_GPIO_Port GPIOB
-#define DOUT6_Pin       GPIO_PIN_7
-#define DOUT6_GPIO_Port GPIOB
-#define DOUT7_Pin       GPIO_PIN_8
-#define DOUT7_GPIO_Port GPIOB
-
-#define BOOST0_Pin       GPIO_PIN_9
-#define BOOST0_GPIO_Port GPIOB
-#define BOOST1_Pin       GPIO_PIN_10
-#define BOOST1_GPIO_Port GPIOB
-#define BOOST2_Pin       GPIO_PIN_11
-#define BOOST2_GPIO_Port GPIOB
-#define BOOST3_Pin       GPIO_PIN_12
-#define BOOST3_GPIO_Port GPIOB
-
 #define N_ENABLEBOOST_Pin       GPIO_PIN_13
 #define N_ENABLEBOOST_GPIO_Port GPIOB
 
@@ -66,76 +40,44 @@ void Hs2DOutUpdate()
 static void write_dOut()
 {
     if (dOut & BITMASK_00)
-    {
-        HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, SET);
-    }
+    	Hs2_DOUT0_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, RESET);
-    }
+    	Hs2_DOUT0_Reset();
 
     if (dOut & BITMASK_01)
-    {
-        HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, SET);
-    }
+    	Hs2_DOUT1_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, RESET);
-    }
+    	Hs2_DOUT1_Reset();
 
     if (dOut & BITMASK_02)
-    {
-        HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, SET);
-    }
+    	Hs2_DOUT2_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, RESET);
-    }
+    	Hs2_DOUT2_Reset();
 
     if (dOut & BITMASK_03)
-    {
-        HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, SET);
-    }
+    	Hs2_DOUT3_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, RESET);
-    }
+    	Hs2_DOUT3_Reset();
 
     if (dOut & BITMASK_04)
-    {
-        HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, SET);
-    }
+    	Hs2_DOUT4_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, RESET);
-    }
+    	Hs2_DOUT4_Reset();
 
     if (dOut & BITMASK_05)
-    {
-        HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, SET);
-    }
+    	Hs2_DOUT5_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, RESET);
-    }
+    	Hs2_DOUT5_Reset();
 
     if (dOut & BITMASK_06)
-    {
-        HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, SET);
-    }
+    	Hs2_DOUT6_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, RESET);
-    }
+    	Hs2_DOUT6_Reset();
 
     if (dOut & BITMASK_07)
-    {
-        HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, SET);
-    }
+    	Hs2_DOUT7_Set();
     else
-    {
-        HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, RESET);
-    }
+    	Hs2_DOUT7_Reset();
 }
 
 static void write_boost()
