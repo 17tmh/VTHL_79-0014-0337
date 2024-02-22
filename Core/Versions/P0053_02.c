@@ -3,6 +3,7 @@
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
 #include "Rs232.h"
+#include "Adc.h"
 #include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
@@ -1099,13 +1100,18 @@ static void HwInitPic16f874(void)
 void Init_P0053_02()
 {
     //    uint8_t ubSignal;
-
-    HwInitPic16f874(); // Initialisierung Pic 16F874
+    //    HwInitPic16f874(); // Initialisierung Pic 16F874
 
     Hs2DInInit();
     Hs2DOutInit();
     SwitchXBit_init();
 
+    Rs232_Init();
+    adc_init();
+}
+
+void Loop_P0053_02()
+{
     Hs2InitVariables();  // Vorbelegen
     Hs2ReadDINs();       // Dip-Switch lesen
     HS2InitParameters(); // Für Parameter muss MODE schon eingelesen sein
@@ -1119,12 +1125,15 @@ void Init_P0053_02()
     {
         Selftest(); // selbsttest
     }
+
+    while (true)
+    {
+        ;
+    }
 }
-void Loop_P0053_02()
-{
-    // nothing
-}
+
 void Task_P0053_02()
 {
     timer0_isr();
+    adc_run();
 }
