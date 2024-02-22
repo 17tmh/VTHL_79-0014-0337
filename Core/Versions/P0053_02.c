@@ -34,16 +34,16 @@ uint8_t GetMinorVersion_P0053_02()
 
 // Es folgen die globalen Variablen
 
-int8  ubParm_MODE;       // 01: Dil Switch
-int8  ubParm_DIN0;       // 02: Digitale Eing�nge
-int8  ubParm_DOUT0;      // 03: Digitale Ausg�nge (nur R�cklesen)
-int8  ubParm_BOOSTREQ;   // 04: BOOST Output
-int8  ubParm_PARM_BOOST; // 05: Boost Time in ms
-int16 uwParm_RAMPOS;     // 06: Ana0
-int8  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
-int8  ubHS2Flags;
+uint8_t  ubParm_MODE;       // 01: Dil Switch
+uint8_t  ubParm_DIN0;       // 02: Digitale Eing�nge
+uint8_t  ubParm_DOUT0;      // 03: Digitale Ausg�nge (nur R�cklesen)
+uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
+uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
+uint16_t uwParm_RAMPOS;     // 06: Ana0
+uint8_t  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
+uint8_t  ubHS2Flags;
 
-int8 ubDilSwitch;
+uint8_t ubDilSwitch;
 
 #define mHS2_GET_HS2_FULL (ubHS2Flags & 0x01)
 #define mHS2_SET_HS2_FULL (ubHS2Flags |= 0x01)
@@ -219,12 +219,12 @@ void Hs2ReadAIN0(void);
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
 
-int8  ubTimer0 = 0;
-int8  ubTimer1;
-int16 uwTimer2;
-int16 uwTimer3;
-int16 ubTimer1msPrescale;
-int8  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
+uint8_t  ubTimer0 = 0;
+uint8_t  ubTimer1;
+uint16_t uwTimer2;
+uint16_t uwTimer3;
+uint16_t ubTimer1msPrescale;
+uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
                    // ubTimerFlag.1 = TMR1RUN
                    // ubTimerFlag.2 = TMR2RUN
                    // ubTimerFlag.3 = TMR3RUN
@@ -246,12 +246,12 @@ int8  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
  */
 
 void Selftest(void);
-int8 SelftestBoost01(void);
-int8 SelftestBoost23(void);
-int8 SelftestDout014(void);
-int8 SelftestDout235(void);
-int8 SelftestDout67Ana0(void);
-int8 SelftestComRS232(void);
+uint8_t SelftestBoost01(void);
+uint8_t SelftestBoost23(void);
+uint8_t SelftestDout014(void);
+uint8_t SelftestDout235(void);
+uint8_t SelftestDout67Ana0(void);
+uint8_t SelftestComRS232(void);
 
 /*------------------------------ Ende: SELFTEST.H -------------------------------------*/
 
@@ -278,8 +278,8 @@ int8 SelftestComRS232(void);
 //*********************************************************************
 void Hs2InitVariables()
 {
-    int8* ubPtr;
-    int8  ubCnt;
+    uint8_t* ubPtr;
+    uint8_t  ubCnt;
 
     ubTimer0           = 0; // TIMER Variablen Init
     ubTimer1           = 0;
@@ -628,7 +628,7 @@ void Selftest(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestBoost01( void )
+//  Funktion    : uint8_t SelftestBoost01( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -636,7 +636,7 @@ void Selftest(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestBoost01(void)
+uint8_t SelftestBoost01(void)
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -705,7 +705,7 @@ int8 SelftestBoost01(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestBoost23( void )
+//  Funktion    : uint8_t SelftestBoost23( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -713,7 +713,7 @@ int8 SelftestBoost01(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestBoost23(void)
+uint8_t SelftestBoost23(void)
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -782,7 +782,7 @@ int8 SelftestBoost23(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout014( void )
+//  Funktion    : uint8_t SelftestDout014( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -790,7 +790,7 @@ int8 SelftestBoost23(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestDout014(void)
+uint8_t SelftestDout014(void)
 {
     if (DIN0 || DIN1 || DIN4)
     {
@@ -846,7 +846,7 @@ int8 SelftestDout014(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout235( void )
+//  Funktion    : uint8_t SelftestDout235( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -854,7 +854,7 @@ int8 SelftestDout014(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestDout235(void)
+uint8_t SelftestDout235(void)
 {
     if (DIN2 || DIN3 || DIN5)
     {
@@ -905,7 +905,7 @@ int8 SelftestDout235(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout67( void )
+//  Funktion    : uint8_t SelftestDout67( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -913,7 +913,7 @@ int8 SelftestDout235(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestDout67Ana0(void)
+uint8_t SelftestDout67Ana0(void)
 {
     DOUT6         = 0;
     DOUT7         = 0;
@@ -984,7 +984,7 @@ int8 SelftestDout67Ana0(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestComRS232( void )
+//  Funktion    : uint8_t SelftestComRS232( void )
 //  Parameter   : -
 //  Return      :   0 O.K.
 //                  1 Fehler
@@ -993,7 +993,7 @@ int8 SelftestDout67Ana0(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestComRS232(void)
+uint8_t SelftestComRS232(void)
 {
     // Beginn init
     trisc6 = 0;    // PORT C6 = TXD
@@ -1104,7 +1104,7 @@ void HwInitPic16f874(void)
 
 void Init_P0053_02()
 {
-    int8 ubSignal;
+    uint8_t ubSignal;
 
     HwInitPic16f874();   // Initialisierung Pic 16F874
     Hs2InitVariables();  // Vorbelegen
