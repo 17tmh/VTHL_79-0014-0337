@@ -809,7 +809,7 @@ static uint8_t SelftestDout014(void)
         return 1;
     }
 
-    DOUT0 = 1;
+    Hs2_DOUT0_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -817,12 +817,12 @@ static uint8_t SelftestDout014(void)
 
     if (!Hs2_DIN0_Get() || Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
-        DOUT0 = 0;
+        Hs2_DOUT0_Reset();
         return 1;
     }
 
-    DOUT0 = 0;
-    DOUT1 = 1;
+    Hs2_DOUT0_Reset();
+    Hs2_DOUT1_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -830,12 +830,12 @@ static uint8_t SelftestDout014(void)
 
     if (Hs2_DIN0_Get() || !Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
-        DOUT1 = 0;
+        Hs2_DOUT1_Reset();
         return 1;
     }
 
-    DOUT1 = 0;
-    DOUT4 = 1;
+    Hs2_DOUT1_Reset();
+    Hs2_DOUT4_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -843,11 +843,11 @@ static uint8_t SelftestDout014(void)
 
     if (Hs2_DIN0_Get() || Hs2_DIN1_Get() || !Hs2_DIN4_Get())
     {
-        DOUT4 = 0;
+        Hs2_DOUT4_Reset();
         return 1;
     }
 
-    DOUT4 = 0;
+    Hs2_DOUT4_Reset();
     ubTimer0 = 20; // 20ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -872,40 +872,40 @@ static uint8_t SelftestDout235(void)
     {
         return 1;
     }
-    DOUT2 = 1;
+    Hs2_DOUT2_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
     if (!Hs2_DIN2_Get() || Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
-        DOUT2 = 0;
+        Hs2_DOUT2_Reset();
         return 1;
     }
-    DOUT2 = 0;
-    DOUT3 = 1;
+    Hs2_DOUT2_Reset();
+    Hs2_DOUT3_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
     if (Hs2_DIN2_Get() || !Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
-        DOUT3 = 0;
+        Hs2_DOUT3_Reset();
         return 1;
     }
-    DOUT3 = 0;
+    Hs2_DOUT3_Reset();
 
-    DOUT5 = 1;
+    Hs2_DOUT5_Set();
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
     if (Hs2_DIN2_Get() || Hs2_DIN3_Get() || !Hs2_DIN5_Get())
     {
-        DOUT5 = 0;
+        Hs2_DOUT5_Reset();
         return 1;
     }
-    DOUT5 = 0;
+    Hs2_DOUT5_Reset();
 
     ubTimer0 = 20; // 4ms warten
     mTIMER_SET_TMR0RUN;
@@ -927,8 +927,8 @@ static uint8_t SelftestDout235(void)
 
 static uint8_t SelftestDout67Ana0(void)
 {
-    DOUT6 = 0;
-    DOUT7 = 0;
+    Hs2_DOUT6_Reset();
+    Hs2_DOUT7_Reset();
     uwParm_RAMPOS = 0;
     uwTimer3 = 50; // 50ms wandeln
     mTIMER_SET_TMR0RUN;
@@ -940,7 +940,7 @@ static uint8_t SelftestDout67Ana0(void)
     {
         return 1;
     }
-    DOUT6 = 1;
+    Hs2_DOUT6_Set();
     uwParm_RAMPOS = 0;
     uwTimer3 = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
@@ -950,10 +950,10 @@ static uint8_t SelftestDout67Ana0(void)
     }
     if (uwParm_RAMPOS < 3750)
     {
-        DOUT6 = 0;
+        Hs2_DOUT6_Reset();
         return 1;
     }
-    DOUT6 = 0;
+    Hs2_DOUT6_Reset();
     uwParm_RAMPOS = 0;
     uwTimer3 = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
@@ -965,7 +965,7 @@ static uint8_t SelftestDout67Ana0(void)
     {
         return 1;
     }
-    DOUT7 = 1;
+    Hs2_DOUT7_Set();
     uwParm_RAMPOS = 0;
     uwTimer3 = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
@@ -975,10 +975,10 @@ static uint8_t SelftestDout67Ana0(void)
     }
     if (uwParm_RAMPOS < 3750)
     {
-        DOUT7 = 0;
+        Hs2_DOUT7_Reset();
         return 1;
     }
-    DOUT7 = 0;
+    Hs2_DOUT7_Reset();
     uwParm_RAMPOS = 0;
     uwTimer3 = 50; // 50ms wandeln
     mTIMER_SET_TMR3RUN;
