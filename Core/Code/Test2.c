@@ -125,3 +125,27 @@ void test4_loop()
     else
         Hs2_DOUT5_Reset();
 }
+
+void test5_loop()
+{
+    if (Hs2_DIP_VAL1_Get())
+        Hs2_DOUT2_Set();
+    else
+        Hs2_DOUT2_Reset();
+
+    if (Hs2_DIP_VAL2_Get())
+        Hs2_DOUT3_Set();
+    else
+        Hs2_DOUT3_Reset();
+
+    if (Hs2_DIP_VAL4_Get())
+        Hs2_DOUT4_Set();
+    else
+        Hs2_DOUT4_Reset();
+
+    if (Hs2_DIP_VAL8_Get())
+        Hs2_DOUT5_Set();
+    else
+        Hs2_DOUT5_Reset();
+
+}
