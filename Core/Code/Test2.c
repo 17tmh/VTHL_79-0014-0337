@@ -10,9 +10,9 @@ static void ChristmasTree(bool on);
 
 void test2_init()
 {
-    Hs2DOutInit();
-    Hs2DInInit();
-    SwitchXBit_init();
+    Hs2DOut_Init();
+    Hs2DIn_Init();
+    SwitchXBit_Init();
     Hs2Boost100V_Init();
     Rs232_Init();
 }

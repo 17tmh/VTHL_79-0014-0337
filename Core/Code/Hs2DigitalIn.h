@@ -20,8 +20,8 @@
 #define DIN5_Pin       GPIO_PIN_5
 #define DIN5_GPIO_Port GPIOA
 
-void Hs2DInInit();
-void Hs2DInUpdate();
+void Hs2DIn_Init();
+void Hs2DIn_Update();
 bool Hs2DIn_IsHigh(uint8_t inputNumber);
 bool Hs2DIn_RisingEdgeDetected(uint8_t inputNumber);
 bool Hs2DIn_FallingEdgeDetected(uint8_t inputNumber);

@@ -10,7 +10,7 @@ static uint16_t GetMaskWithXOnes(uint8_t x);
 static void     init();
 static uint16_t read();
 
-void SwitchXBit_init()
+void SwitchXBit_Init()
 {
     static bool IsInitialized;
     if (!IsInitialized)
@@ -20,7 +20,7 @@ void SwitchXBit_init()
     }
 }
 
-uint16_t SwitchXBit_getValue(uint8_t x)
+uint16_t SwitchXBit_GetValue(uint8_t x)
 {
     assert(x <= X_MAX);
     return read() & GetMaskWithXOnes(x);

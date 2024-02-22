@@ -14,8 +14,8 @@
 #define DIP_VAL8_Pin       GPIO_PIN_3
 #define DIP_VAL8_GPIO_Port GPIOD
 
-void     SwitchXBit_init();
-uint16_t SwitchXBit_getValue(uint8_t x);
+void     SwitchXBit_Init();
+uint16_t SwitchXBit_GetValue(uint8_t x);
 
 __attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL1_Get()
 {

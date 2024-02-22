@@ -31,7 +31,7 @@ bool Hs2Boost100V_IsReady()
     return (bool)HAL_GPIO_ReadPin(PGOOD_GPIO_Port, PGOOD_Pin);
 }
 
-void Hs2DOut_SetBoost(uint8_t boostNumber, Level_t level)
+void Hs2Boost100V_Set(uint8_t boostNumber, Level_t level)
 {
     assert(boostNumber <= BOOSTNUMBER_MAX);
     uint8_t mask = 1 << boostNumber;
@@ -46,7 +46,7 @@ void Hs2DOut_SetBoost(uint8_t boostNumber, Level_t level)
     }
 }
 
-void write_boost()
+void Hs2Boost100V_Update()
 {
     if (boost & BITMASK_00)
         Hs2_BOOST0_Set();

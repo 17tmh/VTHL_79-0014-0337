@@ -14,7 +14,7 @@ static bool DInOld_IsHigh(uint8_t inputNumber);
 static void    init();
 static uint8_t ReadInput();
 
-void Hs2DInInit()
+void Hs2DIn_Init()
 {
     static bool IsInitialized;
     if (!IsInitialized)
@@ -24,7 +24,7 @@ void Hs2DInInit()
     }
 }
 
-void Hs2DInUpdate()
+void Hs2DIn_Update()
 {
     dInOld = dIn;
     dIn    = ReadInput() & 0x3F;

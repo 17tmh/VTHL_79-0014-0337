@@ -25,10 +25,9 @@
 #define DOUT7_Pin       GPIO_PIN_8
 #define DOUT7_GPIO_Port GPIOB
 
-void Hs2DOutInit();
-void Hs2DOutUpdate();
-
-void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level);
+void Hs2DOut_Init();
+void Hs2DOut_Update();
+void Hs2DOut_Set(uint8_t outputNumber, Level_t level);
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT0_Set()
 {

@@ -1103,10 +1103,10 @@ void Init_P0053_02()
     //    uint8_t ubSignal;
     //    HwInitPic16f874(); // Initialisierung Pic 16F874
 
-    Hs2DInInit();
-    Hs2DOutInit();
+    Hs2DIn_Init();
+    Hs2DOut_Init();
     Hs2Boost100V_Init();
-    SwitchXBit_init();
+    SwitchXBit_Init();
 
     Rs232_Init();
     adc_init();

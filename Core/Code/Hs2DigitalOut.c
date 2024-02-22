@@ -10,7 +10,7 @@ static void init();
 static void init_dout();
 static void write_dOut();
 
-void Hs2DOutInit()
+void Hs2DOut_Init()
 {
     static bool IsInitialized;
     if (!IsInitialized)
@@ -20,7 +20,7 @@ void Hs2DOutInit()
     }
 }
 
-void Hs2DOutUpdate()
+void Hs2DOut_Update()
 {
     write_dOut();
 }
@@ -68,7 +68,7 @@ static void write_dOut()
         Hs2_DOUT7_Reset();
 }
 
-void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level)
+void Hs2DOut_Set(uint8_t outputNumber, Level_t level)
 {
     assert(outputNumber <= OUTPUTNUMBER_MAX);
     uint8_t mask = 1 << outputNumber;

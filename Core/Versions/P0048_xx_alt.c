@@ -103,7 +103,7 @@ void Task_P0048_03_alt()
 
 static void Task(v_t version)
 {
-    Hs2DInUpdate();
+    Hs2DIn_Update();
     switch (version)
     {
     case V25:
@@ -115,8 +115,8 @@ static void Task(v_t version)
     default:
         assert(0);
     }
-    Hs2DOutUpdate();
-    write_boost();
+    Hs2DOut_Update();
+    Hs2Boost100V_Update();
 }
 
 static void InitFirmware(v_t version)
@@ -141,9 +141,9 @@ static void InitFirmware(v_t version)
 
 static void InitHardware()
 {
-    SwitchXBit_init();
-    Hs2DInInit();
-    Hs2DOutInit();
+    SwitchXBit_Init();
+    Hs2DIn_Init();
+    Hs2DOut_Init();
     Hs2Boost100V_Init();
 }
 
@@ -151,7 +151,7 @@ static uint32_t GetBoostTicks(uint8_t switchBits)
 {
     uint8_t BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
 
-    switch (SwitchXBit_getValue(switchBits))
+    switch (SwitchXBit_GetValue(switchBits))
     {
     case HS2_MODE_0:
         BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
@@ -200,11 +200,11 @@ static void StartupBlinky()
 {
     for (uint8_t i = 0; i < NUMBER_OF_BLINKS; i++)
     {
-        Hs2DOut_SetOutput(5, LEVEL_HIGH);
-        Hs2DOutUpdate();
+        Hs2DOut_Set(5, LEVEL_HIGH);
+        Hs2DOut_Update();
         HAL_Delay(250);
-        Hs2DOut_SetOutput(5, LEVEL_LOW);
-        Hs2DOutUpdate();
+        Hs2DOut_Set(5, LEVEL_LOW);
+        Hs2DOut_Update();
         HAL_Delay(250);
     }
 }

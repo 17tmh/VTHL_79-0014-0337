@@ -20,9 +20,8 @@
 #define BOOST3_GPIO_Port GPIOB
 
 void Hs2Boost100V_Init();
-
-void Hs2DOut_SetBoost(uint8_t boostNumber, Level_t level);
-void write_boost();
+void Hs2Boost100V_Set(uint8_t boostNumber, Level_t level);
+void Hs2Boost100V_Update();
 
 bool Hs2Boost100V_IsReady();
 

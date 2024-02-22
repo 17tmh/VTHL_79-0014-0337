@@ -1205,10 +1205,10 @@ void Init_P0048_25()
     uint8_t ubCount;
 
     //    HwInitPic16f877();   // Initialisierung Pic 16F874
-    Hs2DInInit();
-    Hs2DOutInit();
+    Hs2DIn_Init();
+    Hs2DOut_Init();
     Hs2Boost100V_Init();
-    SwitchXBit_init();
+    SwitchXBit_Init();
 
     Hs2InitVariables();  // Vorbelegen
     Hs2ReadDINs();       // Dip-Switch lesen
