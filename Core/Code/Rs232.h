@@ -11,9 +11,9 @@ void Rs232_Init(void);
 void Rs232_Transmit(uint8_t buffer[]);
 void Rs232_MirrorInputLoop();
 
-__attribute__((always_inline)) __STATIC_INLINE bool Rs232_CanWriteNextByteForTx()
+__attribute__((always_inline)) __STATIC_INLINE bool Rs232_TxHasByteToSend()
 {
-    return (huart1.Instance->ISR & USART_ISR_TXE_TXFNF);
+    return !(huart1.Instance->ISR & USART_ISR_TXE_TXFNF);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE bool Rs232_TxIsCompleted()
