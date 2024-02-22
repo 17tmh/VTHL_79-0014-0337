@@ -201,10 +201,10 @@ static bool BOOST1 ;
 static bool BOOST2 ;
 static bool BOOST3 ;
 
-static bool SWITCH_BIT1;
-static bool SWITCH_BIT2;
-static bool SWITCH_BIT3;
-static bool SWITCH_BIT4;
+// static bool SWITCH_BIT1;
+// static bool SWITCH_BIT2;
+// static bool SWITCH_BIT3;
+// static bool SWITCH_BIT4;
 
 static void Hs2InitVariables(void);
 static void HS2InitParameters(void);
@@ -429,22 +429,22 @@ static void Hs2ReadDINs(void)
     ubDIN0_OLD = ubParm_DIN0; // Vorgeschichte für Flankenerkennung
 
     // Dil-Switch einlesen
-    if (SWITCH_BIT1)
+    if (Hs2_DIP_VAL1_Get())
         (ubDilSwitch |= 0x01);
     else
         (ubDilSwitch &= ~0x01);
 
-    if (SWITCH_BIT2)
+    if (Hs2_DIP_VAL2_Get())
         (ubDilSwitch |= 0x02);
     else
         (ubDilSwitch &= ~0x02);
 
-    if (SWITCH_BIT3)
+    if (Hs2_DIP_VAL4_Get())
         (ubDilSwitch |= 0x04);
     else
         (ubDilSwitch &= ~0x04);
 
-    if (SWITCH_BIT4)
+    if (Hs2_DIP_VAL8_Get())
         (ubDilSwitch |= 0x08);
     else
         (ubDilSwitch &= ~0x08);
