@@ -4,12 +4,9 @@
 #include "main.h"
 #include "bitmask.h"
 
-#define N_ENABLEBOOST_Pin       GPIO_PIN_13
-#define N_ENABLEBOOST_GPIO_Port GPIOB
-
 static uint8_t dOut;
 static uint8_t boost;
-static bool    BoostIsEnabled;
+// static bool    BoostIsEnabled;
 
 static void init();
 static void init_dout();
@@ -18,7 +15,7 @@ static void init_boostenable();
 
 static void write_dOut();
 static void write_boost();
-static void write_boostenable();
+// static void write_boostenable();
 
 void Hs2DOutInit()
 {
@@ -34,87 +31,87 @@ void Hs2DOutUpdate()
 {
     write_dOut();
     write_boost();
-    write_boostenable();
+    //    write_boostenable();
 }
 
 static void write_dOut()
 {
     if (dOut & BITMASK_00)
-    	Hs2_DOUT0_Set();
+        Hs2_DOUT0_Set();
     else
-    	Hs2_DOUT0_Reset();
+        Hs2_DOUT0_Reset();
 
     if (dOut & BITMASK_01)
-    	Hs2_DOUT1_Set();
+        Hs2_DOUT1_Set();
     else
-    	Hs2_DOUT1_Reset();
+        Hs2_DOUT1_Reset();
 
     if (dOut & BITMASK_02)
-    	Hs2_DOUT2_Set();
+        Hs2_DOUT2_Set();
     else
-    	Hs2_DOUT2_Reset();
+        Hs2_DOUT2_Reset();
 
     if (dOut & BITMASK_03)
-    	Hs2_DOUT3_Set();
+        Hs2_DOUT3_Set();
     else
-    	Hs2_DOUT3_Reset();
+        Hs2_DOUT3_Reset();
 
     if (dOut & BITMASK_04)
-    	Hs2_DOUT4_Set();
+        Hs2_DOUT4_Set();
     else
-    	Hs2_DOUT4_Reset();
+        Hs2_DOUT4_Reset();
 
     if (dOut & BITMASK_05)
-    	Hs2_DOUT5_Set();
+        Hs2_DOUT5_Set();
     else
-    	Hs2_DOUT5_Reset();
+        Hs2_DOUT5_Reset();
 
     if (dOut & BITMASK_06)
-    	Hs2_DOUT6_Set();
+        Hs2_DOUT6_Set();
     else
-    	Hs2_DOUT6_Reset();
+        Hs2_DOUT6_Reset();
 
     if (dOut & BITMASK_07)
-    	Hs2_DOUT7_Set();
+        Hs2_DOUT7_Set();
     else
-    	Hs2_DOUT7_Reset();
+        Hs2_DOUT7_Reset();
 }
 
 static void write_boost()
 {
     if (boost & BITMASK_00)
-    	Hs2_BOOST0_Set();
+        Hs2_BOOST0_Set();
     else
-    	Hs2_BOOST0_Reset();
+        Hs2_BOOST0_Reset();
 
     if (boost & BITMASK_01)
-    	Hs2_BOOST1_Set();
+        Hs2_BOOST1_Set();
     else
-    	Hs2_BOOST1_Reset();
+        Hs2_BOOST1_Reset();
 
     if (boost & BITMASK_02)
-    	Hs2_BOOST2_Set();
+        Hs2_BOOST2_Set();
     else
-    	Hs2_BOOST2_Reset();
+        Hs2_BOOST2_Reset();
 
     if (boost & BITMASK_03)
-    	Hs2_BOOST3_Set();
+        Hs2_BOOST3_Set();
     else
-    	Hs2_BOOST3_Reset();
+        Hs2_BOOST3_Reset();
 }
 
-static void write_boostenable()
-{
-    if (BoostIsEnabled)
-    {
-        HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
-    }
-    else
-
-    {
-        HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
-    }
-}
+// static void write_boostenable()
+//{
+//     if (BoostIsEnabled)
+//     {
+//         HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
+//     }
+//     else
+//
+//     {
+//         HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
+//     }
+// }
 
 void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level)
 {
@@ -146,14 +143,14 @@ void Hs2DOut_SetBoost(uint8_t boostNumber, Level_t level)
     }
 }
 
-void Hs2DOut_BoostEnable()
-{
-    BoostIsEnabled = true;
-}
-void Hs2DOut_BoostDisable()
-{
-    BoostIsEnabled = false;
-}
+// void Hs2_BOOST_Enable()
+//{
+//     BoostIsEnabled = true;
+// }
+// void Hs2_BOOST_Disable()
+//{
+//     BoostIsEnabled = false;
+// }
 
 static void init()
 {
