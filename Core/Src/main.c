@@ -2,6 +2,8 @@
 #include "task_helper.h"
 #include <assert.h>
 
+#include "Test2.h"
+
 #include "P0047_10.h"
 #include "P0047_33.h"
 #include "P0047_44.h"
@@ -59,7 +61,9 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case Empty:
-    	assert(0);
+    	init = test2_init;
+    	task = test2_task;
+    	loop = test2_loop;
         break;
     case P0047_10:
         break;
