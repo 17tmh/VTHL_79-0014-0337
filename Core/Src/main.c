@@ -4,7 +4,9 @@
 
 #include "P0047_10.h"
 #include "P0047_33.h"
+#include "P0047_44.h"
 #include "P0047_55.h"
+#include "P0047_78.h"
 #include "P0047_89.h"
 #include "P0048_25.h"
 #include "P0053_02.h"

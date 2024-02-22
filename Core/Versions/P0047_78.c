@@ -1,0 +1,25 @@
+#include "P0047_78.h"
+
+#define HS2_FW_VERSION_MAJOR 47
+#define HS2_FW_VERSION_MINOR 78
+
+uint8_t GetMajorVersion_P0047_78()
+{
+    return HS2_FW_VERSION_MAJOR;
+}
+uint8_t GetMinorVersion_P0047_78()
+{
+    return HS2_FW_VERSION_MINOR;
+}
+
+void Init_P0047_78()
+{
+}
+
+void Loop_P0047_78()
+{
+}
+
+void Task_P0047_78()
+{
+}
