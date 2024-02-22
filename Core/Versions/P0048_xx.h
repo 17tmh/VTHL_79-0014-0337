@@ -3,16 +3,16 @@
 
 #include <stdint.h>
 
-uint8_t GetMajorVersion_P0048_25();
-uint8_t GetMinorVersion_P0048_25();
-void    Init_P0048_25();
-void    Loop_P0048_25();
-void    Task_P0048_25();
+uint8_t GetMajorVersion_P0048_25_alt();
+uint8_t GetMinorVersion_P0048_25_alt();
+void    Init_P0048_25_alt();
+void    Loop_P0048_25_alt();
+void    Task_P0048_25_alt();
 
-uint8_t GetMajorVersion_P0048_03();
-uint8_t GetMinorVersion_P0048_03();
-void    Init_P0048_03();
-void    Loop_P0048_03();
-void    Task_P0048_03();
+uint8_t GetMajorVersion_P0048_03_alt();
+uint8_t GetMinorVersion_P0048_03_alt();
+void    Init_P0048_03_alt();
+void    Loop_P0048_03_alt();
+void    Task_P0048_03_alt();
 
 #endif /* P0048_XX_H_ */

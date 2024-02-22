@@ -44,9 +44,9 @@ int main(void)
     case Empty:
         break;
     case P0048_03:
-        init = Init_P0048_03;
-        task = Task_P0048_03;
-        loop = Loop_P0048_03;
+        init = Init_P0048_03_alt;
+        task = Task_P0048_03_alt;
+        loop = Loop_P0048_03_alt;
         break;
     case P0048_25:
         init = New_Init_P0048_25;
@@ -80,9 +80,9 @@ int main(void)
         break;
     default:
         // todo only temporarily here...
-        init = Init_P0048_25;
-        task = Task_P0048_25;
-        loop = Loop_P0048_25;
+        init = Init_P0048_25_alt;
+        task = Task_P0048_25_alt;
+        loop = Loop_P0048_25_alt;
         break;
     }
 

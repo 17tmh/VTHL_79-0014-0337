@@ -41,22 +41,22 @@ static void     InitHardware();
 static uint32_t GetBoostTicks(uint8_t switchBits);
 static void     StartupBlinky();
 
-uint8_t GetMajorVersion_P0048_25()
+uint8_t GetMajorVersion_P0048_25_alt()
 {
     return GetMajorVersion_P0048_xx();
 }
 
-uint8_t GetMinorVersion_P0048_25()
+uint8_t GetMinorVersion_P0048_25_alt()
 {
     return P0048_24_VERSION_MINOR;
 }
 
-uint8_t GetMajorVersion_P0048_03()
+uint8_t GetMajorVersion_P0048_03_alt()
 {
     return GetMajorVersion_P0048_xx();
 }
 
-uint8_t GetMinorVersion_P0048_03()
+uint8_t GetMinorVersion_P0048_03_alt()
 {
     return P0048_03_VERSION_MINOR;
 }
@@ -66,36 +66,36 @@ static uint8_t GetMajorVersion_P0048_xx()
     return P0048_xx_VERSION_MAJOR;
 }
 
-void Init_P0048_25()
+void Init_P0048_25_alt()
 {
     InitHardware();
     InitFirmware(V25);
 }
 
-void Init_P0048_03()
+void Init_P0048_03_alt()
 {
     InitHardware();
     InitFirmware(V03);
 }
 
-void Loop_P0048_25()
+void Loop_P0048_25_alt()
 {
     // Nothing...
 }
 
-void Loop_P0048_03()
+void Loop_P0048_03_alt()
 {
     // Nothing...
 }
 
 /* Call every 200us */
-void Task_P0048_25()
+void Task_P0048_25_alt()
 {
     Task(V25);
 }
 
 /* Call every 200us */
-void Task_P0048_03()
+void Task_P0048_03_alt()
 {
     Task(V03);
 }
