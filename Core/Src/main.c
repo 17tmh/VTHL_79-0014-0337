@@ -9,7 +9,7 @@
 
 #include "P0048_25.h"
 
-#define HS2_FW_VERSION 22
+#define HS2_FW_VERSION 2
 
 typedef enum Version_t_tag
 {
@@ -46,9 +46,9 @@ int main(void)
 			loop = Loop_P0048_03;
 			break;
 		case P0048_25:
-			init = Init_P0048_25;
-			task = Task_P0048_25;
-			loop = Loop_P0048_25;
+			init = New_Init_P0048_25;
+			task = New_Task_P0048_25;
+			loop = New_Loop_P0048_25;
 			break;
 		case P0047_10:
 			init = Init_P0047_10;
@@ -72,9 +72,9 @@ int main(void)
 			break;
 		default:
 			// todo only temporarily here...
-			init = New_Init_P0048_25;
-			task = New_Task_P0048_25;
-			loop = New_Loop_P0048_25;
+			init = Init_P0048_25;
+			task = Task_P0048_25;
+			loop = Loop_P0048_25;
 			break;
 	}
 
