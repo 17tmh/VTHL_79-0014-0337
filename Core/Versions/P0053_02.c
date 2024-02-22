@@ -1029,7 +1029,7 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     assert(!Rs232_TxHasByteToSend());
     Rs232_TxWriteDataRegister(data);
 
-    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    uwTimer3 = 25; // 25ms warten
     mTIMER_SET_TMR3RUN;
 
     while (!Rs232_TxIsCompleted())
@@ -1040,7 +1040,7 @@ static uint8_t SendAndReceiveByte(uint8_t data)
         }
     }
 
-    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    uwTimer3 = 25; // 25ms warten
     mTIMER_SET_TMR3RUN;
 
     while (!Rs232_RxHasByteToRead())
