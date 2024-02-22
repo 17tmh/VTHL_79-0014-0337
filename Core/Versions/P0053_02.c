@@ -431,19 +431,19 @@ static void Hs2ReadDINs(void)
 //*********************************************************************
 void Hs2ReadAIN0(void)
 {
-    // todo rewrite
-    //    static int16 uwBuf[4];
-    //
-    //    if (!adgo) // Wandlung beendet ?
-    //    {
-    //        uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
-    //        uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
-    //        uwBuf[1] = uwBuf[0];
-    //        uwBuf[0] = ((int16)ADRESH) << 8;
-    //        uwBuf[0] += (int16)ADRESL;
-    //        adgo          = 1;                                         // Nächste Wandlung starten
-    //        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
-    //    }
+    static uint16_t uwBuf[4];
+
+    if (adc_ain0_isNew()) // Wandlung beendet ?
+    {
+        uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
+        uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
+        uwBuf[1] = uwBuf[0];
+//        uwBuf[0] = ((int16)ADRESH) << 8;
+//        uwBuf[0] += (int16)ADRESL;
+        uwBuf[0] = (uint16_t)adc_get_ain0();
+//        adgo          = 1;                                         // Nächste Wandlung starten
+        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
+    }
 }
 
 //------------------------------ Ende:HS2.C -------------------------------------
@@ -1074,8 +1074,8 @@ static uint8_t SendAndReceiveByte(uint8_t data)
  *********************************************************************
  */
 
-static void HwInitPic16f874(void)
-{
+//static void HwInitPic16f874(void)
+//{
     //    output_d(0x08);
     //    output_b(0x00);
     //    setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
@@ -1093,7 +1093,7 @@ static void HwInitPic16f874(void)
     //    set_timer0(8);
     //    enable_interrupts(GLOBAL);
     //    enable_interrupts(INT_TIMER0);
-}
+//}
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
