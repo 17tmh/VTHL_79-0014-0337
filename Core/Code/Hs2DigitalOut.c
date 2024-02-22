@@ -83,40 +83,24 @@ static void write_dOut()
 static void write_boost()
 {
     if (boost & BITMASK_00)
-    {
-        HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, SET);
-    }
+    	Hs2_BOOST0_Set();
     else
-    {
-        HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
-    }
+    	Hs2_BOOST0_Reset();
 
     if (boost & BITMASK_01)
-    {
-        HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, SET);
-    }
+    	Hs2_BOOST1_Set();
     else
-    {
-        HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
-    }
+    	Hs2_BOOST1_Reset();
 
     if (boost & BITMASK_02)
-    {
-        HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, SET);
-    }
+    	Hs2_BOOST2_Set();
     else
-    {
-        HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
-    }
+    	Hs2_BOOST2_Reset();
 
     if (boost & BITMASK_03)
-    {
-        HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, SET);
-    }
+    	Hs2_BOOST3_Set();
     else
-    {
-        HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
-    }
+    	Hs2_BOOST3_Reset();
 }
 
 static void write_boostenable()

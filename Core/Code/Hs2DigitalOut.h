@@ -129,4 +129,47 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT7_Reset()
 	HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, RESET);
 }
 
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST0_Set()
+{
+	HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, SET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST1_Set()
+{
+	HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, SET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST2_Set()
+{
+	HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, SET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST3_Set()
+{
+	HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, SET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST0_Reset()
+{
+	HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST1_Reset()
+{
+	HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST2_Reset()
+{
+	HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST3_Reset()
+{
+	HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
+}
+
+
+
+
 #endif /* HS2DIGITALOUT_H_ */
