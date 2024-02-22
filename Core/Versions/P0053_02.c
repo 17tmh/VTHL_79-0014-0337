@@ -19,11 +19,1111 @@ uint8_t GetMinorVersion_P0053_02()
     return HS2_FW_VERSION_MINOR;
 }
 
+
+/*********************************************************************
+ *
+ * Modul	: HS2.H
+ * Autor	: Bert Brahmer, H+L hydraulic, D71277 Rutesheim
+ * Inhalt	: Hauptmodul f�r HS2
+ *
+ * Datum    : 26.02.02/Bra (in Arbeit)
+ *            Programmger�st.
+ *
+ *********************************************************************
+ */
+
+// Es folgen die globalen Variablen
+
+int8  ubParm_MODE;       // 01: Dil Switch
+int8  ubParm_DIN0;       // 02: Digitale Eing�nge
+int8  ubParm_DOUT0;      // 03: Digitale Ausg�nge (nur R�cklesen)
+int8  ubParm_BOOSTREQ;   // 04: BOOST Output
+int8  ubParm_PARM_BOOST; // 05: Boost Time in ms
+int16 uwParm_RAMPOS;     // 06: Ana0
+int8  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
+int8  ubHS2Flags;
+
+int8 ubDilSwitch;
+
+#define mHS2_GET_HS2_FULL (ubHS2Flags & 0x01)
+#define mHS2_SET_HS2_FULL (ubHS2Flags |= 0x01)
+#define mHS2_CLR_HS2_FULL (ubHS2Flags &= ~0x01)
+
+#define HS2_BOOST_REQ0 0x01 // 22.07.02/Bra
+#define HS2_BOOST_REQ1 0x02 // 22.07.02/Bra
+#define HS2_BOOST_REQ2 0x04 // 22.07.02/Bra
+#define HS2_BOOST_REQ3 0x08 // 22.07.02/Bra
+
+#define HS2_MAX_OBJECTS 0x08
+
+#define HS2_CMD_GETDA_FWREV_MIN 0
+#define HS2_CMD_GETDA_FWREV_MAJ 1
+
+#define HS2_MODE_0  0x00
+#define HS2_MODE_1  0x01
+#define HS2_MODE_2  0x02
+#define HS2_MODE_3  0x03
+#define HS2_MODE_14 0x0E
+#define HS2_MODE_15 0x0F
+
+#define mHS2_GET_DIN0 (ubParm_DIN0 & 0x01)
+#define mHS2_SET_DIN0 (ubParm_DIN0 |= 0x01)
+#define mHS2_CLR_DIN0 (ubParm_DIN0 &= ~0x01)
+#define mHS2_GET_DIN1 (ubParm_DIN0 & 0x02)
+#define mHS2_SET_DIN1 (ubParm_DIN0 |= 0x02)
+#define mHS2_CLR_DIN1 (ubParm_DIN0 &= ~0x02)
+#define mHS2_GET_DIN2 (ubParm_DIN0 & 0x04)
+#define mHS2_SET_DIN2 (ubParm_DIN0 |= 0x04)
+#define mHS2_CLR_DIN2 (ubParm_DIN0 &= ~0x04)
+#define mHS2_GET_DIN3 (ubParm_DIN0 & 0x08)
+#define mHS2_SET_DIN3 (ubParm_DIN0 |= 0x08)
+#define mHS2_CLR_DIN3 (ubParm_DIN0 &= ~0x08)
+#define mHS2_GET_DIN4 (ubParm_DIN0 & 0x10)
+#define mHS2_SET_DIN4 (ubParm_DIN0 |= 0x10)
+#define mHS2_CLR_DIN4 (ubParm_DIN0 &= ~0x10)
+#define mHS2_GET_DIN5 (ubParm_DIN0 & 0x20)
+#define mHS2_SET_DIN5 (ubParm_DIN0 |= 0x20)
+#define mHS2_CLR_DIN5 (ubParm_DIN0 &= ~0x20)
+
+#define mHS2_GET_DIN0_OLD (ubDIN0_OLD & 0x01)
+#define mHS2_SET_DIN0_OLD (ubDIN0_OLD |= 0x01)
+#define mHS2_CLR_DIN0_OLD (ubDIN0_OLD &= ~0x01)
+#define mHS2_GET_DIN1_OLD (ubDIN0_OLD & 0x02)
+#define mHS2_SET_DIN1_OLD (ubDIN0_OLD |= 0x02)
+#define mHS2_CLR_DIN1_OLD (ubDIN0_OLD &= ~0x02)
+#define mHS2_GET_DIN2_OLD (ubDIN0_OLD & 0x04)
+#define mHS2_SET_DIN2_OLD (ubDIN0_OLD |= 0x04)
+#define mHS2_CLR_DIN2_OLD (ubDIN0_OLD &= ~0x04)
+#define mHS2_GET_DIN3_OLD (ubDIN0_OLD & 0x08)
+#define mHS2_SET_DIN3_OLD (ubDIN0_OLD |= 0x08)
+#define mHS2_CLR_DIN3_OLD (ubDIN0_OLD &= ~0x08)
+#define mHS2_GET_DIN4_OLD (ubDIN0_OLD & 0x10)
+#define mHS2_SET_DIN4_OLD (ubDIN0_OLD |= 0x10)
+#define mHS2_CLR_DIN4_OLD (ubDIN0_OLD &= ~0x10)
+#define mHS2_GET_DIN5_OLD (ubDIN0_OLD & 0x20)
+#define mHS2_SET_DIN5_OLD (ubDIN0_OLD |= 0x20)
+#define mHS2_CLR_DIN5_OLD (ubDIN0_OLD &= ~0x20)
+
+#define mHS2_GET_DOUT0     (ubParm_DOUT0 & 0x01)
+#define mHS2_SET_DOUT0     (ubParm_DOUT0 |= 0x01)
+#define mHS2_CLR_DOUT0     (ubParm_DOUT0 &= ~0x01)
+#define mHS2_GET_DOUT1     (ubParm_DOUT0 & 0x02)
+#define mHS2_SET_DOUT1     (ubParm_DOUT0 |= 0x02)
+#define mHS2_CLR_DOUT1     (ubParm_DOUT0 &= ~0x02)
+#define mHS2_GET_DOUT2     (ubParm_DOUT0 & 0x04)
+#define mHS2_SET_DOUT2     (ubParm_DOUT0 |= 0x04)
+#define mHS2_CLR_DOUT2     (ubParm_DOUT0 &= ~0x04)
+#define mHS2_GET_DOUT3     (ubParm_DOUT0 & 0x08)
+#define mHS2_SET_DOUT3     (ubParm_DOUT0 |= 0x08)
+#define mHS2_CLR_DOUT3     (ubParm_DOUT0 &= ~0x08)
+#define mHS2_GET_DOUT4     (ubParm_DOUT0 & 0x10)
+#define mHS2_SET_DOUT4     (ubParm_DOUT0 |= 0x10)
+#define mHS2_CLR_DOUT4     (ubParm_DOUT0 &= ~0x10)
+#define mHS2_GET_DOUT5     (ubParm_DOUT0 & 0x20)
+#define mHS2_SET_DOUT5     (ubParm_DOUT0 |= 0x20)
+#define mHS2_CLR_DOUT5     (ubParm_DOUT0 &= ~0x20)
+#define mHS2_GET_DOUT6     (ubParm_DOUT0 & 0x40)
+#define mHS2_SET_DOUT6     (ubParm_DOUT0 |= 0x40)
+#define mHS2_CLR_DOUT6     (ubParm_DOUT0 &= ~0x40)
+#define mHS2_GET_DOUT7     (ubParm_DOUT0 & 0x80)
+#define mHS2_SET_DOUT7     (ubParm_DOUT0 |= 0x80)
+#define mHS2_CLR_DOUT7     (ubParm_DOUT0 &= ~0x80)
+#define mHS2_CLR_DOUT0_ALL (ubParm_DOUT0 = 0x00)
+#define mHS2_CLR_DOUT0_VALVES                                                                      \
+    mHS2_CLR_DOUT0;                                                                                \
+    mHS2_CLR_DOUT1;                                                                                \
+    mHS2_CLR_DOUT2;                                                                                \
+    mHS2_CLR_DOUT3;                                                                                \
+    mHS2_CLR_DOUT4;
+
+#define mHS2_SET_ENABLE_BOOSTER (ENBOOST = 0)
+#define mHS2_CLR_ENABLE_BOOSTER (ENBOOST = 1)
+
+#define mHS2_GET_BOOSTREQ_0 (ubParm_BOOSTREQ & 0x01)
+#define mHS2_SET_BOOSTREQ_0 (ubParm_BOOSTREQ |= 0x01)
+#define mHS2_CLR_BOOSTREQ_0 (ubParm_BOOSTREQ &= ~0x01)
+
+#define mHS2_GET_BOOSTREQ_1 (ubParm_BOOSTREQ & 0x02)
+#define mHS2_SET_BOOSTREQ_1 (ubParm_BOOSTREQ |= 0x02)
+#define mHS2_CLR_BOOSTREQ_1 (ubParm_BOOSTREQ &= ~0x02)
+
+#define mHS2_GET_BOOSTREQ_2 (ubParm_BOOSTREQ & 0x04)
+#define mHS2_SET_BOOSTREQ_2 (ubParm_BOOSTREQ |= 0x04)
+#define mHS2_CLR_BOOSTREQ_2 (ubParm_BOOSTREQ &= ~0x04)
+
+#define mHS2_GET_BOOSTREQ_3 (ubParm_BOOSTREQ & 0x08)
+#define mHS2_SET_BOOSTREQ_3 (ubParm_BOOSTREQ |= 0x08)
+#define mHS2_CLR_BOOSTREQ_3 (ubParm_BOOSTREQ &= ~0x08)
+
+// Port defines
+
+#define DIN0 porte0
+#define DIN1 porte1
+#define DIN2 porte2
+#define DIN3 porta4
+#define DIN4 porta5
+#define DIN5 portc0
+
+#define DOUT0 portd5
+#define DOUT1 portd4
+#define DOUT2 portd7
+#define DOUT3 portd6
+#define DOUT4 portb4
+#define DOUT5 portb5
+#define DOUT6 portd0
+#define DOUT7 portd1
+
+#define ENBOOST portd3
+#define BOOST0  portb2
+#define BOOST1  portb3
+#define BOOST2  portb1
+#define BOOST3  portb0
+
+#define SWITCH_BIT1 portc5
+#define SWITCH_BIT2 portc4
+#define SWITCH_BIT3 portc3
+#define SWITCH_BIT4 portc2
+
+void Hs2InitVariables(void);
+void HS2InitParameters(void);
+void Hs2ReadDINs(void);
+void Hs2ReadAIN0(void);
+
+//--------------------------------------------------------------------------------
+//
+// Modul	: Timer.H
+// Autor	: Bert Brahmer, H+L hydraulic, D71277 Rutesheim
+// Inhalt	: Header f�r Timer Modul
+//
+// Datum    : 02.07.02/Hai (in Arbeit)
+//
+// Datum    : 31.07.02/Bra P0047-02
+//
+// Keine statischen Initialisierungen mehr.
+// Variablen m�ssen explizit in "InitVariables" initialisiert werden !!!
+//
+//--------------------------------------------------------------------------------
+
+#define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
+#define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
+#define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)
+#define mTIMER_GET_TMR3RUN (ubTimerFlag & 0x08)
+
+#define mTIMER_SET_TMR0RUN (ubTimerFlag |= 0x01)
+#define mTIMER_SET_TMR1RUN (ubTimerFlag |= 0x02)
+#define mTIMER_SET_TMR2RUN (ubTimerFlag |= 0x04)
+#define mTIMER_SET_TMR3RUN (ubTimerFlag |= 0x08)
+
+#define mTIMER_CLR_TMR0RUN (ubTimerFlag &= ~0x01)
+#define mTIMER_CLR_TMR1RUN (ubTimerFlag &= ~0x02)
+#define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
+#define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
+
+int8  ubTimer0 = 0;
+int8  ubTimer1;
+int16 uwTimer2;
+int16 uwTimer3;
+int16 ubTimer1msPrescale;
+int8  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
+                   // ubTimerFlag.1 = TMR1RUN
+                   // ubTimerFlag.2 = TMR2RUN
+                   // ubTimerFlag.3 = TMR3RUN
+                   // ubTimerFlag.4..7 = frei
+
+//---------------------------- Ende: TIMER.C -----------------------------------------
+
+
+/*********************************************************************
+ *
+ * Modul	: SELFTEST.H
+ * Autor	: Daniel Haiber, H+L hydraulic, D71277 Rutesheim
+ * Inhalt	: Deklarationen und Definitionen f�r Selftest.C
+ *
+ * Datum    : 13.08.02/Hai
+ *
+ *
+ *********************************************************************
+ */
+
+void Selftest(void);
+int8 SelftestBoost01(void);
+int8 SelftestBoost23(void);
+int8 SelftestDout014(void);
+int8 SelftestDout235(void);
+int8 SelftestDout67Ana0(void);
+int8 SelftestComRS232(void);
+
+/*------------------------------ Ende: SELFTEST.H -------------------------------------*/
+
+/*********************************************************************
+ *
+ * Modul    : HS2.C
+ * Autor    : Daniel Haiber, H+L hydraulic, D71277 Rutesheim
+ * Inhalt   : Hauptmodul f�r HS2
+ *
+ * Datum    : 22.10.02/Hai
+ *
+ *
+ *********************************************************************
+ */
+
+//*********************************************************************
+//
+//  Funktion    : void InitVariables( void)
+//  Parameter   : -
+//  Return      : -
+//
+//  Initialisierung der Variablen.
+//
+//*********************************************************************
+void Hs2InitVariables()
+{
+    int8* ubPtr;
+    int8  ubCnt;
+
+    ubTimer0           = 0; // TIMER Variablen Init
+    ubTimer1           = 0;
+    uwTimer2           = 0;
+    uwTimer3           = 0;
+    ubTimer1msPrescale = 0;
+    ubTimerFlag        = 0;
+
+    ubDIN0_OLD = 0;            // HS2 Variablen Init
+    ubPtr      = &ubParm_MODE; // X Bytes HOST parameter l�schen
+    ubCnt      = HS2_MAX_OBJECTS;
+    while (ubCnt--)
+        *ubPtr++ = 0;
+
+    mHS2_CLR_ENABLE_BOOSTER;   // Default: aus
+    ubParm_PARM_BOOST = 4 * 5; // Default: 4 ms * 5 kHz
+
+    ubDIN0_OLD   = 0;
+    ubParm_DOUT0 = 0;
+    ubHS2Flags   = 0;
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void InitParameters( void)
+//  Parameter   : -
+//  Return      : -
+//
+//  Initialisierung der Maschinenparameter
+//
+//*********************************************************************
+void HS2InitParameters()
+{
+    switch (ubParm_MODE)
+    {
+    case HS2_MODE_0:
+
+        mHS2_SET_ENABLE_BOOSTER; // Hier EIN-geschaltet - default mode
+        break;
+
+    case HS2_MODE_1:
+
+        ubParm_PARM_BOOST = 3 * 5; // Boosttime: 3 ms * 5 kHz
+        mHS2_SET_ENABLE_BOOSTER;   // Hier EIN-geschaltet - default mode
+        break;
+
+    case HS2_MODE_2:
+
+        ubParm_PARM_BOOST = 5 * 5; // Boosttime: 5 ms * 5 kHz
+        mHS2_SET_ENABLE_BOOSTER;   // Hier EIN-geschaltet - default mode
+        break;
+
+    case HS2_MODE_3:
+
+        ubParm_PARM_BOOST = 5 * 5; // Boosttime: 5 ms * 5 kHz
+        mHS2_SET_ENABLE_BOOSTER;   // Hier EIN-geschaltet - default mode
+        break;
+
+    case HS2_MODE_15:
+
+        Selftest();
+        break;
+
+    default:
+
+        mHS2_CLR_ENABLE_BOOSTER; // Hier AUS-geschaltet - default mode
+        break;
+    }
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void Hs2ReadDINs( void )
+//  Parameter   : -
+//  Return      : -
+//
+//  Digitale Eing�nge lesen und im Processabbild abspeichern
+//
+//*********************************************************************
+void Hs2ReadDINs(void)
+{
+    // Dil-Switch einlesen
+    if (SWITCH_BIT1)
+        (ubDilSwitch |= 0x01);
+    else
+        (ubDilSwitch &= ~0x01);
+
+    if (SWITCH_BIT2)
+        (ubDilSwitch |= 0x02);
+    else
+        (ubDilSwitch &= ~0x02);
+
+    if (SWITCH_BIT3)
+        (ubDilSwitch |= 0x04);
+    else
+        (ubDilSwitch &= ~0x04);
+
+    if (SWITCH_BIT4)
+        (ubDilSwitch |= 0x08);
+    else
+        (ubDilSwitch &= ~0x08);
+
+    // DINs einlesen
+
+    if (DIN0)
+        (ubParm_DIN0 |= 0x01);
+    else
+        (ubParm_DIN0 &= ~0x01);
+
+    if (DIN1)
+        (ubParm_DIN0 |= 0x02);
+    else
+        (ubParm_DIN0 &= ~0x02);
+
+    if (DIN2)
+        (ubParm_DIN0 |= 0x04);
+    else
+        (ubParm_DIN0 &= ~0x04);
+
+    if (DIN3)
+        (ubParm_DIN0 |= 0x08);
+    else
+        (ubParm_DIN0 &= ~0x08);
+
+    if (DIN4)
+        (ubParm_DIN0 |= 0x10);
+    else
+        (ubParm_DIN0 &= ~0x10);
+
+    if (DIN5)
+        (ubParm_DIN0 |= 0x20);
+    else
+        (ubParm_DIN0 &= ~0x20);
+}
+
+//*********************************************************************
+//
+//  Funktion    : void Hs2ReadAIN0( void )
+//  Parameter   : -
+//  Return      : -
+//
+//  Analogeingang AIN0 lesen ( neuer Wert steht nach 4 Aufrufen
+//  zur Verf�gung )
+//
+//*********************************************************************
+#include "../Hs2ReadAIN0.c" // never called here!
+
+//------------------------------ Ende:HS2.C -------------------------------------
+
+
+//------------------------------------------------------------------
+//
+// Modul    : TIMER.C
+// Autor    : Daniel Haiber, H+L hydraulic, D71277 Rutesheim
+// Inhalt   : Routienen f�r Zeitgennerierung
+//
+// Datum    : 02.07.02/Hai (in Arbeit)
+//            Version f�r PIC16F874
+//
+// Datum    : 31.07.02/Bra P0047-02
+//            Vern�nftige Kommentare
+//
+//------------------------------------------------------------------
+
+//------------------------------------------------------------------
+//
+//  Funktion    : void timer0_isr( void)
+//  Parameter   : -
+//  Return      : -
+//
+// Wird mit 5 kHz durch TIMER0 des PIC aufgerufen.
+// 2 Kurzzeittimer 0,2 ms * 8 Bit
+// 2 Langzeittimer 1,0 ms * 16 Bit
+//
+// Aufruf des RS-232 Handlers
+//
+//------------------------------------------------------------------
+
+#int_timer0
+void timer0_isr()
+{
+    set_timer0(0x12);              // Reload Wert
+    enable_interrupts(INT_TIMER0); // Und INT wieder freigeben
+
+    if (mTIMER_GET_TMR0RUN) // 1. Kurzzeit-Timer
+    {
+        if (ubTimer0)           // L�uft ?
+            --ubTimer0;         // Ja: z�hlen
+        if (ubTimer0 == 0)      // Abgelaufen ?
+            mTIMER_CLR_TMR0RUN; // Ja: Flag l�schen
+    }
+
+    if (mTIMER_GET_TMR1RUN) // 2. Kurzzeit-Timer, l�scht alle BOOSTER
+    {
+        if (ubTimer1)      // L�uft ?
+            --ubTimer1;    // Ja: z�hlen
+        if (ubTimer1 == 0) // Abgelaufen ?
+        {
+            mTIMER_CLR_TMR1RUN; // Ja: Flag l�schen
+            BOOST0 = 0;         // Und Booster ausmachen
+            BOOST1 = 0;
+            BOOST2 = 0;
+            BOOST3 = 0;
+        }
+    }
+
+    ++ubTimer1msPrescale;        // Vorteiler f�r Langzeit-Timer: 1 ms
+    if (ubTimer1msPrescale >= 5) // Vorteiler = 5
+    {
+        ubTimer1msPrescale = 0; // Neu aufziehen
+
+        if (mTIMER_GET_TMR2RUN) // 1. Langzeit-Timer
+        {
+            if (uwTimer2)           // L�uft ?
+                --uwTimer2;         // Ja: z�hlen
+            if (uwTimer2 == 0)      // Abgelaufen ?
+                mTIMER_CLR_TMR2RUN; // Ja: Flag l�schen
+        }
+
+        if (mTIMER_GET_TMR3RUN) // 2. Langzeit-Timer
+        {
+            if (uwTimer3)           // L�uft ?
+                --uwTimer3;         // Ja: z�hlen
+            if (uwTimer3 == 0)      // Abgelaufen ?
+                mTIMER_CLR_TMR3RUN; // Ja: Flag l�schen
+        }
+    }
+}
+
+//---------------- Ende: TIMER.C ----------------------------------------
+
+/*********************************************************************
+ *
+ * Modul    : selftest.C
+ * Autor    : Daniel Haiber, H+L hydraulic, D71277 Rutesheim
+ * Inhalt   : Routienen f�r Selbsttest HS2
+ *
+ * Datum    : 24.10.02/Hai
+ *
+ *
+ *********************************************************************
+ */
+
+void Selftest(void)
+{
+    while (1)
+    {
+        if (mHS2_GET_HS2_FULL)
+        {
+            if (SelftestDout67Ana0())
+                break;
+            if (SelftestComRS232())
+                break;
+        }
+
+        if (SelftestBoost01())
+            break;
+        if (SelftestDout014())
+            break;
+
+        if (SelftestBoost23())
+            break;
+
+        if (SelftestDout235())
+            break;
+    }
+    while (1)
+    {
+        Hs2ReadDINs();
+        switch (ubDilSwitch)
+        {
+        case 0:
+            break;
+        case 1:
+            if (SelftestBoost01())
+            {
+                uwTimer3 = 1000;
+                mTIMER_SET_TMR3RUN;
+                while (mTIMER_GET_TMR3RUN)
+                    ;
+            }
+            break;
+        case 2:
+            if (SelftestDout014())
+            {
+                uwTimer3 = 1000;
+                mTIMER_SET_TMR3RUN;
+                while (mTIMER_GET_TMR3RUN)
+                    ;
+            }
+            break;
+
+        case 3:
+            if (SelftestBoost23())
+            {
+                uwTimer3 = 1000;
+                mTIMER_SET_TMR3RUN;
+                while (mTIMER_GET_TMR3RUN)
+                    ;
+            }
+
+            break;
+        case 4:
+            if (SelftestDout235())
+            {
+                uwTimer3 = 1000;
+                mTIMER_SET_TMR3RUN;
+                while (mTIMER_GET_TMR3RUN)
+                    ;
+            }
+            break;
+
+        case 5:
+            if (mHS2_GET_HS2_FULL)
+            {
+                if (SelftestDout67Ana0())
+                {
+                    uwTimer3 = 1000;
+                    mTIMER_SET_TMR3RUN;
+                    while (mTIMER_GET_TMR3RUN)
+                        ;
+                }
+            }
+            break;
+        case 6:
+            if (mHS2_GET_HS2_FULL)
+            {
+                if (SelftestComRS232())
+                {
+                    uwTimer3 = 1000;
+                    mTIMER_SET_TMR3RUN;
+                    while (mTIMER_GET_TMR3RUN)
+                        ;
+                }
+            }
+            break;
+
+        default:
+            break;
+        }
+    }
+}
+
+//------------------------------------------------------------------
+//
+//  Funktion    : int8 SelftestBoost01( void )
+//  Parameter   : -
+//  Return      : 0 O.K , 1 ERR
+//
+//
+//
+//------------------------------------------------------------------
+
+int8 SelftestBoost01(void)
+{
+    mHS2_SET_ENABLE_BOOSTER;
+    uwTimer3 = 100;
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
+        ;
+
+    if (DIN5)
+    {
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+    BOOST0   = 1;
+    ubTimer1 = ubParm_PARM_BOOST;
+    mTIMER_SET_TMR1RUN;
+    ubTimer0 = 10;
+    mTIMER_SET_TMR0RUN;
+
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (!DIN5)
+    {
+        BOOST0 = 0;
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+
+    ubTimer0 = 50;
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (DIN5)
+    {
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+
+    BOOST1   = 1;
+    ubTimer1 = ubParm_PARM_BOOST;
+    mTIMER_SET_TMR1RUN;
+    ubTimer0 = 10;
+    mTIMER_SET_TMR0RUN;
+
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (!DIN5)
+    {
+        BOOST1 = 0;
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+
+    while (mTIMER_GET_TMR1RUN)
+        ;
+    mHS2_CLR_ENABLE_BOOSTER;
+    ubTimer0 = 10;
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    return 0;
+}
+
+//------------------------------------------------------------------
+//
+//  Funktion    : int8 SelftestBoost23( void )
+//  Parameter   : -
+//  Return      : 0 O.K , 1 ERR
+//
+//
+//
+//------------------------------------------------------------------
+
+int8 SelftestBoost23(void)
+{
+    mHS2_SET_ENABLE_BOOSTER;
+    uwTimer3 = 100;
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
+        ;
+
+    if (DIN5)
+    {
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+    BOOST2   = 1;
+    ubTimer1 = ubParm_PARM_BOOST;
+    mTIMER_SET_TMR1RUN;
+    ubTimer0 = 10;
+    mTIMER_SET_TMR0RUN;
+
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (!DIN5)
+    {
+        BOOST2 = 0;
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+
+    ubTimer0 = 50;
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (DIN5)
+    {
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+
+    BOOST3   = 1;
+    ubTimer1 = ubParm_PARM_BOOST;
+    mTIMER_SET_TMR1RUN;
+    ubTimer0 = 10;
+    mTIMER_SET_TMR0RUN;
+
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (!DIN5)
+    {
+        BOOST3 = 0;
+        mHS2_CLR_ENABLE_BOOSTER;
+        return 1;
+    }
+
+    while (mTIMER_GET_TMR1RUN)
+        ;
+    mHS2_CLR_ENABLE_BOOSTER;
+    ubTimer0 = 10;
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    return 0;
+}
+
+//------------------------------------------------------------------
+//
+//  Funktion    : int8 SelftestDout014( void )
+//  Parameter   : -
+//  Return      : 0 O.K , 1 ERR
+//
+//
+//
+//------------------------------------------------------------------
+
+int8 SelftestDout014(void)
+{
+    if (DIN0 || DIN1 || DIN4)
+    {
+        return 1;
+    }
+
+    DOUT0    = 1;
+    ubTimer0 = 250; // 50ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (!DIN0 || DIN1 || DIN4)
+    {
+        DOUT0 = 0;
+        return 1;
+    }
+
+    DOUT0    = 0;
+    DOUT1    = 1;
+    ubTimer0 = 250; // 50ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (DIN0 || !DIN1 || DIN4)
+    {
+        DOUT1 = 0;
+        return 1;
+    }
+
+    DOUT1    = 0;
+    DOUT4    = 1;
+    ubTimer0 = 250; // 50ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    if (DIN0 || DIN1 || !DIN4)
+    {
+        DOUT4 = 0;
+        return 1;
+    }
+
+    DOUT4    = 0;
+    ubTimer0 = 20; // 20ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    return 0;
+}
+
+//------------------------------------------------------------------
+//
+//  Funktion    : int8 SelftestDout235( void )
+//  Parameter   : -
+//  Return      : 0 O.K , 1 ERR
+//
+//
+//
+//------------------------------------------------------------------
+
+int8 SelftestDout235(void)
+{
+    if (DIN2 || DIN3 || DIN5)
+    {
+        return 1;
+    }
+    DOUT2    = 1;
+    ubTimer0 = 250; // 50ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+    if (!DIN2 || DIN3 || DIN5)
+    {
+        DOUT2 = 0;
+        return 1;
+    }
+    DOUT2    = 0;
+    DOUT3    = 1;
+    ubTimer0 = 250; // 50ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+    if (DIN2 || !DIN3 || DIN5)
+    {
+        DOUT3 = 0;
+        return 1;
+    }
+    DOUT3 = 0;
+
+    DOUT5    = 1;
+    ubTimer0 = 250; // 50ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+    if (DIN2 || DIN3 || !DIN5)
+    {
+        DOUT5 = 0;
+        return 1;
+    }
+    DOUT5 = 0;
+
+    ubTimer0 = 20; // 4ms warten
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+        ;
+
+    return 0;
+}
+
+//------------------------------------------------------------------
+//
+//  Funktion    : int8 SelftestDout67( void )
+//  Parameter   : -
+//  Return      : 0 O.K , 1 ERR
+//
+//
+//
+//------------------------------------------------------------------
+
+int8 SelftestDout67Ana0(void)
+{
+    DOUT6         = 0;
+    DOUT7         = 0;
+    uwParm_RAMPOS = 0;
+    uwTimer3      = 50; // 50ms wandeln
+    mTIMER_SET_TMR0RUN;
+    while (mTIMER_GET_TMR0RUN)
+    {
+        Hs2ReadAIN0();
+    }
+    if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
+    {
+        return 1;
+    }
+    DOUT6         = 1;
+    uwParm_RAMPOS = 0;
+    uwTimer3      = 50; // 50ms wandeln
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
+    {
+        Hs2ReadAIN0();
+    }
+    if (uwParm_RAMPOS < 3750)
+    {
+        DOUT6 = 0;
+        return 1;
+    }
+    DOUT6         = 0;
+    uwParm_RAMPOS = 0;
+    uwTimer3      = 50; // 50ms wandeln
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
+    {
+        Hs2ReadAIN0();
+    }
+    if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
+    {
+        return 1;
+    }
+    DOUT7         = 1;
+    uwParm_RAMPOS = 0;
+    uwTimer3      = 50; // 50ms wandeln
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
+    {
+        Hs2ReadAIN0();
+    }
+    if (uwParm_RAMPOS < 3750)
+    {
+        DOUT7 = 0;
+        return 1;
+    }
+    DOUT7         = 0;
+    uwParm_RAMPOS = 0;
+    uwTimer3      = 50; // 50ms wandeln
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
+    {
+        Hs2ReadAIN0();
+    }
+    if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
+    {
+        return 1;
+    }
+
+    return 0;
+}
+
+//------------------------------------------------------------------
+//
+//  Funktion    : int8 SelftestComRS232( void )
+//  Parameter   : -
+//  Return      :   0 O.K.
+//                  1 Fehler
+//
+//  �berpr�fung serielle Schnittstelle
+//
+//------------------------------------------------------------------
+
+int8 SelftestComRS232(void)
+{
+    // Beginn init
+    trisc6 = 0;    // PORT C6 = TXD
+    trisc7 = 1;    // PORT C7 = RXD
+    TXSTA  = 0x22; // 8 Bit, TXen, Async, Low Baud, TXempty
+    RCSTA  = 0x90; // Receive 8 Bit
+    SPBRG  = 0x0F; // Baudrate = 19200
+    RCREG  = 0;    // Empfangsregister l�schen
+    spen   = 1;
+    oerr   = 0;
+    ferr   = 0;
+    cren   = 1;
+    txen   = 1;
+    rcie   = 0;
+    rcif   = 0;
+    // Ende init
+
+    // Erster Durchlauf
+
+    TXREG = 0x55;
+
+    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    mTIMER_SET_TMR3RUN;
+
+    while (!trmt)
+    {
+        if (!mTIMER_GET_TMR3RUN)
+            return 1;
+    }
+
+    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    mTIMER_SET_TMR3RUN;
+
+    while (!rcif)
+    {
+        if (!mTIMER_GET_TMR3RUN)
+            return 1;
+    }
+
+    if (RCREG != 0x55)
+        return 1;
+
+    // Zweiter Durchlauf
+
+    TXREG = 0xAA;
+
+    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    mTIMER_SET_TMR3RUN;
+
+    while (!trmt)
+    {
+        if (!mTIMER_GET_TMR3RUN)
+            return 1;
+    }
+
+    uwTimer3 = 25; // 25ms warten bis alles �bernommen
+    mTIMER_SET_TMR3RUN;
+
+    while (!rcif)
+    {
+        if (!mTIMER_GET_TMR3RUN)
+            return 1;
+    }
+
+    if (RCREG != 0xAA)
+        return 1;
+
+    return 0;
+}
+
+/*------------------------------ Ende: SELFTEST.C -------------------------------------*/
+
+/*********************************************************************
+ *
+ * Modul    : Init.C
+ * Autor    : Daniel Haiber, H+L hydraulic, D71277 Rutesheim
+ * Inhalt   : Routiene zur Prozessor Initialisierung
+ *
+ * Datum    : 22.10.02/Hai
+ *            Version f�r PIC16F874
+ *
+ *********************************************************************
+ */
+
+void HwInitPic16f874(void)
+{
+    output_d(0x08);
+    output_b(0x00);
+    setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
+    port_b_pullups(0);
+
+    set_tris_a(0xFF);
+    set_tris_b(0xC0);
+    set_tris_c(0xFF);
+    set_tris_d(0x00);
+    set_tris_e(0x07);
+
+    ADCON1 = 0x85; // mit AD/Wandler
+    ADCON0 = 0x81; // Hier keine Verwendung
+
+    set_timer0(8);
+    enable_interrupts(GLOBAL);
+    enable_interrupts(INT_TIMER0);
+}
+
+//----------------------- Ende: INIT.C ----------------------------------------
+
+
 void Init_P0053_02()
 {
+    int8 ubSignal;
+
+    HwInitPic16f874();   // Initialisierung Pic 16F874
+    Hs2InitVariables();  // Vorbelegen
+    Hs2ReadDINs();       // Dip-Switch lesen
+    HS2InitParameters(); // Für Parameter muss MODE schon eingelesen sein
+
+    if (ubDilSwitch == 0x0F)
+    {
+        mHS2_SET_HS2_FULL;
+        Selftest(); // selbsttest
+    }
+    if (ubDilSwitch == 0x0E)
+    {
+        Selftest(); // selbsttest
+    }
 }
 void Loop_P0053_02()
 {
+	//nothing
 }
 void Task_P0053_02()
 {
