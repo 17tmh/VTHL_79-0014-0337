@@ -34,16 +34,16 @@ uint8_t GetMinorVersion_P0053_02()
 
 // Es folgen die globalen Variablen
 
-uint8_t  ubParm_MODE;       // 01: Dil Switch
-uint8_t  ubParm_DIN0;       // 02: Digitale Eing�nge
-uint8_t  ubParm_DOUT0;      // 03: Digitale Ausg�nge (nur R�cklesen)
-uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
-uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
-uint16_t uwParm_RAMPOS;     // 06: Ana0
-uint8_t  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
-uint8_t  ubHS2Flags;
+static uint8_t  ubParm_MODE;       // 01: Dil Switch
+static uint8_t  ubParm_DIN0;       // 02: Digitale Eing�nge
+static uint8_t  ubParm_DOUT0;      // 03: Digitale Ausg�nge (nur R�cklesen)
+static uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
+static uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
+static uint16_t uwParm_RAMPOS;     // 06: Ana0
+static uint8_t  ubDIN0_OLD;        // 08: Vorg�nger f�r Flankenerkennung
+static uint8_t  ubHS2Flags;
 
-uint8_t ubDilSwitch;
+static uint8_t ubDilSwitch;
 
 #define mHS2_GET_HS2_FULL (ubHS2Flags & 0x01)
 #define mHS2_SET_HS2_FULL (ubHS2Flags |= 0x01)
@@ -157,37 +157,37 @@ uint8_t ubDilSwitch;
 
 // Port defines
 
-#define DIN0 porte0
-#define DIN1 porte1
-#define DIN2 porte2
-#define DIN3 porta4
-#define DIN4 porta5
-#define DIN5 portc0
+static bool DIN0;
+static bool DIN1;
+static bool DIN2;
+static bool DIN3;
+static bool DIN4;
+static bool DIN5;
 
-#define DOUT0 portd5
-#define DOUT1 portd4
-#define DOUT2 portd7
-#define DOUT3 portd6
-#define DOUT4 portb4
-#define DOUT5 portb5
-#define DOUT6 portd0
-#define DOUT7 portd1
+static bool DOUT0;
+static bool DOUT1;
+static bool DOUT2;
+static bool DOUT3;
+static bool DOUT4;
+static bool DOUT5;
+static bool DOUT6;
+static bool DOUT7;
 
-#define ENBOOST portd3
-#define BOOST0  portb2
-#define BOOST1  portb3
-#define BOOST2  portb1
-#define BOOST3  portb0
+static bool ENBOOST;
+static bool BOOST0 ;
+static bool BOOST1 ;
+static bool BOOST2 ;
+static bool BOOST3 ;
 
-#define SWITCH_BIT1 portc5
-#define SWITCH_BIT2 portc4
-#define SWITCH_BIT3 portc3
-#define SWITCH_BIT4 portc2
+static bool SWITCH_BIT1;
+static bool SWITCH_BIT2;
+static bool SWITCH_BIT3;
+static bool SWITCH_BIT4;
 
-void Hs2InitVariables(void);
-void HS2InitParameters(void);
-void Hs2ReadDINs(void);
-void Hs2ReadAIN0(void);
+static void Hs2InitVariables(void);
+static void HS2InitParameters(void);
+static void Hs2ReadDINs(void);
+static void Hs2ReadAIN0(void);
 
 //--------------------------------------------------------------------------------
 //
@@ -219,12 +219,12 @@ void Hs2ReadAIN0(void);
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
 
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
+static uint8_t  ubTimer0 = 0;
+static uint8_t  ubTimer1;
+static uint16_t uwTimer2;
+static uint16_t uwTimer3;
+static uint16_t ubTimer1msPrescale;
+static uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
                    // ubTimerFlag.1 = TMR1RUN
                    // ubTimerFlag.2 = TMR2RUN
                    // ubTimerFlag.3 = TMR3RUN
@@ -245,13 +245,13 @@ uint8_t  ubTimerFlag; // ubTimerFlag.0 = TMR0RUN
  *********************************************************************
  */
 
-void Selftest(void);
-uint8_t SelftestBoost01(void);
-uint8_t SelftestBoost23(void);
-uint8_t SelftestDout014(void);
-uint8_t SelftestDout235(void);
-uint8_t SelftestDout67Ana0(void);
-uint8_t SelftestComRS232(void);
+static void Selftest(void);
+static uint8_t SelftestBoost01(void);
+static uint8_t SelftestBoost23(void);
+static uint8_t SelftestDout014(void);
+static uint8_t SelftestDout235(void);
+static uint8_t SelftestDout67Ana0(void);
+static uint8_t SelftestComRS232(void);
 
 /*------------------------------ Ende: SELFTEST.H -------------------------------------*/
 
@@ -276,7 +276,7 @@ uint8_t SelftestComRS232(void);
 //  Initialisierung der Variablen.
 //
 //*********************************************************************
-void Hs2InitVariables()
+static void Hs2InitVariables()
 {
     uint8_t* ubPtr;
     uint8_t  ubCnt;
@@ -312,7 +312,7 @@ void Hs2InitVariables()
 //  Initialisierung der Maschinenparameter
 //
 //*********************************************************************
-void HS2InitParameters()
+static void HS2InitParameters()
 {
     switch (ubParm_MODE)
     {
@@ -362,7 +362,7 @@ void HS2InitParameters()
 //  Digitale Eing�nge lesen und im Processabbild abspeichern
 //
 //*********************************************************************
-void Hs2ReadDINs(void)
+static void Hs2ReadDINs(void)
 {
     // Dil-Switch einlesen
     if (SWITCH_BIT1)
@@ -461,8 +461,8 @@ void Hs2ReadDINs(void)
 //
 //------------------------------------------------------------------
 
-#int_timer0
-void timer0_isr()
+// #int_timer0
+static void timer0_isr()
 {
     set_timer0(0x12);              // Reload Wert
     enable_interrupts(INT_TIMER0); // Und INT wieder freigeben
@@ -526,7 +526,7 @@ void timer0_isr()
  *********************************************************************
  */
 
-void Selftest(void)
+static void Selftest(void)
 {
     while (1)
     {
@@ -636,7 +636,7 @@ void Selftest(void)
 //
 //------------------------------------------------------------------
 
-uint8_t SelftestBoost01(void)
+static uint8_t SelftestBoost01(void)
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -713,7 +713,7 @@ uint8_t SelftestBoost01(void)
 //
 //------------------------------------------------------------------
 
-uint8_t SelftestBoost23(void)
+static uint8_t SelftestBoost23(void)
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -790,7 +790,7 @@ uint8_t SelftestBoost23(void)
 //
 //------------------------------------------------------------------
 
-uint8_t SelftestDout014(void)
+static uint8_t SelftestDout014(void)
 {
     if (DIN0 || DIN1 || DIN4)
     {
@@ -854,7 +854,7 @@ uint8_t SelftestDout014(void)
 //
 //------------------------------------------------------------------
 
-uint8_t SelftestDout235(void)
+static uint8_t SelftestDout235(void)
 {
     if (DIN2 || DIN3 || DIN5)
     {
@@ -913,7 +913,7 @@ uint8_t SelftestDout235(void)
 //
 //------------------------------------------------------------------
 
-uint8_t SelftestDout67Ana0(void)
+static uint8_t SelftestDout67Ana0(void)
 {
     DOUT6         = 0;
     DOUT7         = 0;
@@ -993,7 +993,7 @@ uint8_t SelftestDout67Ana0(void)
 //
 //------------------------------------------------------------------
 
-uint8_t SelftestComRS232(void)
+static uint8_t SelftestComRS232(void)
 {
     // Beginn init
     trisc6 = 0;    // PORT C6 = TXD
@@ -1078,7 +1078,7 @@ uint8_t SelftestComRS232(void)
  *********************************************************************
  */
 
-void HwInitPic16f874(void)
+static void HwInitPic16f874(void)
 {
     output_d(0x08);
     output_b(0x00);
@@ -1127,4 +1127,5 @@ void Loop_P0053_02()
 }
 void Task_P0053_02()
 {
+    timer0_isr();
 }
