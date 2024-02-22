@@ -428,59 +428,55 @@ static void Hs2ReadDINs(void)
 {
     ubDIN0_OLD = ubParm_DIN0; // Vorgeschichte für Flankenerkennung
 
-    ubDilSwitch = SwitchXBit_getValue(4);
+    // Dil-Switch einlesen
+    if (SWITCH_BIT1)
+        (ubDilSwitch |= 0x01);
+    else
+        (ubDilSwitch &= ~0x01);
 
-//    // Dil-Switch einlesen
-//    if (SWITCH_BIT1)
-//        (ubDilSwitch |= 0x01);
-//    else
-//        (ubDilSwitch &= ~0x01);
-//
-//    if (SWITCH_BIT2)
-//        (ubDilSwitch |= 0x02);
-//    else
-//        (ubDilSwitch &= ~0x02);
-//
-//    if (SWITCH_BIT3)
-//        (ubDilSwitch |= 0x04);
-//    else
-//        (ubDilSwitch &= ~0x04);
-//
-//    if (SWITCH_BIT4)
-//        (ubDilSwitch |= 0x08);
-//    else
-//        (ubDilSwitch &= ~0x08);
+    if (SWITCH_BIT2)
+        (ubDilSwitch |= 0x02);
+    else
+        (ubDilSwitch &= ~0x02);
 
-    Hs2DInUpdate();
+    if (SWITCH_BIT3)
+        (ubDilSwitch |= 0x04);
+    else
+        (ubDilSwitch &= ~0x04);
+
+    if (SWITCH_BIT4)
+        (ubDilSwitch |= 0x08);
+    else
+        (ubDilSwitch &= ~0x08);
 
     // DINs einlesen
 
-    if (Hs2DIn_IsHigh(0))
+    if (DIN0)
         (ubParm_DIN0 |= 0x01);
     else
         (ubParm_DIN0 &= ~0x01);
 
-    if (Hs2DIn_IsHigh(1))
+    if (DIN1)
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
 
-    if (Hs2DIn_IsHigh(2))
+    if (DIN2)
         (ubParm_DIN0 |= 0x04);
     else
         (ubParm_DIN0 &= ~0x04);
 
-    if (Hs2DIn_IsHigh(3))
+    if (DIN3)
         (ubParm_DIN0 |= 0x08);
     else
         (ubParm_DIN0 &= ~0x08);
 
-    if (Hs2DIn_IsHigh(4))
+    if (DIN4)
         (ubParm_DIN0 |= 0x10);
     else
         (ubParm_DIN0 &= ~0x10);
 
-    if (Hs2DIn_IsHigh(5))
+    if (DIN5)
         (ubParm_DIN0 |= 0x20);
     else
         (ubParm_DIN0 &= ~0x20);
@@ -510,46 +506,44 @@ static void Hs2ReadDINs(void)
 static void Hs2WriteDOUTs(void)
 {
     if (ubParm_DOUT0 & 0x01)
-        Hs2DOut_SetOutput(0, LEVEL_HIGH);
+        DOUT0 = 1;
     else
-    	Hs2DOut_SetOutput(0, LEVEL_LOW);
+        DOUT0 = 0;
 
     if (ubParm_DOUT0 & 0x02)
-        Hs2DOut_SetOutput(1, LEVEL_HIGH);
+        DOUT1 = 1;
     else
-    	Hs2DOut_SetOutput(1, LEVEL_LOW);
+        DOUT1 = 0;
 
     if (ubParm_DOUT0 & 0x04)
-        Hs2DOut_SetOutput(2, LEVEL_HIGH);
+        DOUT2 = 1;
     else
-    	Hs2DOut_SetOutput(2, LEVEL_LOW);
+        DOUT2 = 0;
 
     if (ubParm_DOUT0 & 0x08)
-        Hs2DOut_SetOutput(3, LEVEL_HIGH);
+        DOUT3 = 1;
     else
-    	Hs2DOut_SetOutput(3, LEVEL_LOW);
+        DOUT3 = 0;
 
     if (ubParm_DOUT0 & 0x10)
-        Hs2DOut_SetOutput(4, LEVEL_HIGH);
+        DOUT4 = 1;
     else
-    	Hs2DOut_SetOutput(4, LEVEL_LOW);
+        DOUT4 = 0;
 
     if (ubParm_DOUT0 & 0x20)
-        Hs2DOut_SetOutput(5, LEVEL_HIGH);
+        DOUT5 = 1;
     else
-    	Hs2DOut_SetOutput(5, LEVEL_LOW);
+        DOUT5 = 0;
 
     if (ubParm_DOUT0 & 0x40)
-        Hs2DOut_SetOutput(6, LEVEL_HIGH);
+        DOUT6 = 1;
     else
-    	Hs2DOut_SetOutput(6, LEVEL_LOW);
+        DOUT6 = 0;
 
     if (ubParm_DOUT0 & 0x80)
-        Hs2DOut_SetOutput(7, LEVEL_HIGH);
+        DOUT7 = 1;
     else
-    	Hs2DOut_SetOutput(7, LEVEL_LOW);
-
-    Hs2DOutUpdate();
+        DOUT7 = 0;
 }
 
 //*********************************************************************
