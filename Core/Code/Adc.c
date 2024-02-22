@@ -3,6 +3,7 @@
 #include "main.h"
 
 static uint32_t          adcData[3];
+static bool isNew[3];
 static ADC_HandleTypeDef hadc1;
 
 static void adc_calibrate();
@@ -73,23 +74,46 @@ void adc_init()
 void adc_run()
 {
 	adcData[0] = Adc_RunSingleChannel();
+	isNew[0] = true;
+
 	adcData[1] = Adc_RunSingleChannel();
+	isNew[1] = true;
+
 	adcData[2] = Adc_RunSingleChannel();
+	isNew[2] = true;
 }
 
 uint32_t adc_get_ain0()
 {
+	isNew[0] = false;
     return adcData[0];
 }
 
 uint32_t adc_get_ain1()
 {
+	isNew[1] = false;
     return adcData[1];
 }
 
 uint32_t adc_get_ain2()
 {
+	isNew[2] = false;
     return adcData[2];
+}
+
+bool adc_ain0_isNew()
+{
+	return isNew[0];
+}
+
+bool adc_ain1_isNew()
+{
+	return isNew[1];
+}
+
+bool adc_ain2_isNew()
+{
+	return isNew[2];
 }
 
 static void adc_calibrate()
