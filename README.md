@@ -1,5 +1,10 @@
 # HS2-A3
 
+## Todo
+
+- makefile
+- insert all code, replace in one swoosh
+
 ## Debug configuration
 
 - STM32CubeIDE / Eclipse
