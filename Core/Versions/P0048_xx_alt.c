@@ -143,6 +143,7 @@ static void InitHardware()
     SwitchXBit_init();
     Hs2DInInit();
     Hs2DOutInit();
+    Hs2Boost100V_Init();
 }
 
 static uint32_t GetBoostTicks(uint8_t switchBits)

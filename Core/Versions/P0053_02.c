@@ -1105,6 +1105,7 @@ void Init_P0053_02()
 
     Hs2DInInit();
     Hs2DOutInit();
+    Hs2Boost100V_Init();
     SwitchXBit_init();
 
     Rs232_Init();

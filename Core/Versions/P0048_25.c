@@ -1207,6 +1207,7 @@ void Init_P0048_25()
     //    HwInitPic16f877();   // Initialisierung Pic 16F874
     Hs2DInInit();
     Hs2DOutInit();
+    Hs2Boost100V_Init();
     SwitchXBit_init();
 
     Hs2InitVariables();  // Vorbelegen
