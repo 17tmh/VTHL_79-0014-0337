@@ -1,5 +1,6 @@
 #include "main.h"
 #include "task_helper.h"
+#include <assert.h>
 
 #include "P0048_xx.h"
 #include "P0047_10.h"
@@ -14,16 +15,17 @@
 
 typedef enum Version_t_tag
 {
-    Empty    = 0, // S1[5..8] = 0000
-    P0048_03 = 1, // S1[5..8] = 1000
-    P0048_25 = 2, // S1[5..8] = 0100
-    P0047_10 = 3, // S1[5..8] = 1100
-    P0047_55 = 4, // S1[5..8] = 0010
-    P0047_33 = 5, // S1[5..8] = 1010
-    P0047_89 = 6, // S1[5..8] = 0110
-    P0047_78 = 7, // S1[5..8] = 1110
-    P0047_44 = 8, // S1[5..8] = 0001
-    P0053_02 = 9, // Test-FW
+    Empty        = 0,
+    P0047_10     = 1,
+    P0047_33     = 2,
+    P0047_44     = 3,
+    P0047_55     = 4,
+    P0047_78     = 5,
+    P0047_89     = 6,
+    P0048_25     = 7,
+    P0053_02     = 8,  // Test-FW
+    P0048_03_alt = 9,  // 2 channel booster
+    P0048_25_alt = 10, // 4 channel booster
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -42,47 +44,22 @@ int main(void)
     switch (HS2_FW_VERSION)
     {
     case Empty:
-        break;
-    case P0048_03:
-        init = Init_P0048_03_alt;
-        task = Task_P0048_03_alt;
-        loop = Loop_P0048_03_alt;
+    	assert(0);
         break;
     case P0048_25:
-        init = Init_P0048_25;
-        task = Task_P0048_25;
-        loop = Loop_P0048_25;
         break;
     case P0047_10:
-        init = Init_P0047_10;
-        task = Task_P0047_10;
-        loop = Loop_P0047_10;
         break;
     case P0047_55:
-        init = Init_P0047_55;
-        task = Task_P0047_55;
-        loop = Loop_P0047_55;
         break;
     case P0047_33:
-        init = Init_P0047_33;
-        task = Task_P0047_33;
-        loop = Loop_P0047_33;
         break;
     case P0047_89:
-        init = Init_P0047_89;
-        task = Task_P0047_89;
-        loop = Loop_P0047_89;
         break;
     case P0053_02:
-        init = Init_P0053_02;
-        task = Task_P0053_02;
-        loop = Loop_P0053_02;
         break;
     default:
-        // todo only temporarily here...
-        init = Init_P0048_25_alt;
-        task = Task_P0048_25_alt;
-        loop = Loop_P0048_25_alt;
+    	assert(0);
         break;
     }
 
