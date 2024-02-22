@@ -7,5 +7,6 @@ void test2_loop();
 void test3_loop();
 void test4_loop();
 void test5_loop();
+void test6_loop();
 
 #endif /* CODE_TEST2_H_ */

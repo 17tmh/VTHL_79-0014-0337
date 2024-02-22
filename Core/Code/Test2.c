@@ -4,6 +4,9 @@
 #include "SwitchXBit.h"
 #include "Hs2Boost100V.h"
 #include "stm32g0xx_hal.h"
+#include "Rs232.h"
+
+static void ChristmasTree(bool on);
 
 void test2_init()
 {
@@ -11,6 +14,7 @@ void test2_init()
     Hs2DInInit();
     SwitchXBit_init();
     Hs2Boost100V_Init();
+    Rs232_Init();
 }
 
 void test2_task()
@@ -21,8 +25,16 @@ void test2_loop()
 {
     static bool on = true;
 
-    if (on)
-    {
+    ChristmasTree(on);
+
+    on = !on;
+    HAL_Delay(200);
+}
+
+static void ChristmasTree(bool on)
+{
+	if(on)
+	{
         Hs2_DOUT0_Set();
         Hs2_DOUT1_Set();
         Hs2_DOUT2_Set();
@@ -31,9 +43,9 @@ void test2_loop()
         Hs2_DOUT5_Set();
         Hs2_DOUT6_Set();
         Hs2_DOUT7_Set();
-    }
-    else
-    {
+	}
+	else
+	{
         Hs2_DOUT0_Reset();
         Hs2_DOUT1_Reset();
         Hs2_DOUT2_Reset();
@@ -42,10 +54,7 @@ void test2_loop()
         Hs2_DOUT5_Reset();
         Hs2_DOUT6_Reset();
         Hs2_DOUT7_Reset();
-    }
-
-    on = !on;
-    HAL_Delay(200);
+	}
 }
 
 void test3_loop()
@@ -149,3 +158,10 @@ void test5_loop()
         Hs2_DOUT5_Reset();
 
 }
+
+void test6_loop()
+{
+	
+}
+
+
