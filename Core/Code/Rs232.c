@@ -60,7 +60,7 @@ void Rs232_MirrorInputLoop()
     if (Rs232_RxHasByteToRead())
     {
         uint8_t received = Rs232_RxReadDataRegister();
-        if (Rs232_CanWriteNextByteForTx())
+        if (!Rs232_TxHasByteToSend())
         {
             Rs232_TxWriteDataRegister(received);
         }
