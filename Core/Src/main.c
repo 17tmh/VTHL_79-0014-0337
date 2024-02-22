@@ -8,6 +8,7 @@
 #include "P0047_89.h"
 
 #include "P0048_25.h"
+#include "P0053_02.h"
 
 #define HS2_FW_VERSION 2
 
@@ -22,6 +23,7 @@ typedef enum Version_t_tag
     P0047_89 = 6, // S1[5..8] = 0110
     P0047_78 = 7, // S1[5..8] = 1110
     P0047_44 = 8, // S1[5..8] = 0001
+    P0053_02 = 9, // Test-FW
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -37,46 +39,52 @@ int main(void)
 
     InitTaskHelper();
 
-    switch (HS2_FW_VERSION) {
-		case Empty:
-			break;
-		case P0048_03:
-			init = Init_P0048_03;
-			task = Task_P0048_03;
-			loop = Loop_P0048_03;
-			break;
-		case P0048_25:
-			init = New_Init_P0048_25;
-			task = New_Task_P0048_25;
-			loop = New_Loop_P0048_25;
-			break;
-		case P0047_10:
-			init = Init_P0047_10;
-			task = Task_P0047_10;
-			loop = Loop_P0047_10;
-			break;
-		case P0047_55:
-			init = Init_P0047_55;
-			task = Task_P0047_55;
-			loop = Loop_P0047_55;
-			break;
-		case P0047_33:
-			init = Init_P0047_33;
-			task = Task_P0047_33;
-			loop = Loop_P0047_33;
-			break;
-		case P0047_89:
-			init = Init_P0047_89;
-			task = Task_P0047_89;
-			loop = Loop_P0047_89;
-			break;
-		default:
-			// todo only temporarily here...
-			init = Init_P0048_25;
-			task = Task_P0048_25;
-			loop = Loop_P0048_25;
-			break;
-	}
+    switch (HS2_FW_VERSION)
+    {
+    case Empty:
+        break;
+    case P0048_03:
+        init = Init_P0048_03;
+        task = Task_P0048_03;
+        loop = Loop_P0048_03;
+        break;
+    case P0048_25:
+        init = New_Init_P0048_25;
+        task = New_Task_P0048_25;
+        loop = New_Loop_P0048_25;
+        break;
+    case P0047_10:
+        init = Init_P0047_10;
+        task = Task_P0047_10;
+        loop = Loop_P0047_10;
+        break;
+    case P0047_55:
+        init = Init_P0047_55;
+        task = Task_P0047_55;
+        loop = Loop_P0047_55;
+        break;
+    case P0047_33:
+        init = Init_P0047_33;
+        task = Task_P0047_33;
+        loop = Loop_P0047_33;
+        break;
+    case P0047_89:
+        init = Init_P0047_89;
+        task = Task_P0047_89;
+        loop = Loop_P0047_89;
+        break;
+    case P0053_02:
+        init = Init_P0053_02;
+        task = Task_P0053_02;
+        loop = Loop_P0053_02;
+        break;
+    default:
+        // todo only temporarily here...
+        init = Init_P0048_25;
+        task = Task_P0048_25;
+        loop = Loop_P0048_25;
+        break;
+    }
 
     init();
     StartTask1(task);
