@@ -2,8 +2,39 @@
 #define SWITCHXBIT_H
 
 #include <stdint.h>
+#include <stdbool.h>
+#include "stm32g0xx_hal.h"
+
+#define DIP_VAL1_Pin       GPIO_PIN_0
+#define DIP_VAL1_GPIO_Port GPIOD
+#define DIP_VAL2_Pin       GPIO_PIN_1
+#define DIP_VAL2_GPIO_Port GPIOD
+#define DIP_VAL4_Pin       GPIO_PIN_2
+#define DIP_VAL4_GPIO_Port GPIOD
+#define DIP_VAL8_Pin       GPIO_PIN_3
+#define DIP_VAL8_GPIO_Port GPIOD
 
 void     SwitchXBit_init();
 uint16_t SwitchXBit_getValue(uint8_t x);
+
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL1_Get()
+{
+    return (bool)HAL_GPIO_ReadPin(DIP_VAL1_GPIO_Port, DIP_VAL1_Pin);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL2_Get()
+{
+    return (bool)HAL_GPIO_ReadPin(DIP_VAL2_GPIO_Port, DIP_VAL2_Pin);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL4_Get()
+{
+    return (bool)HAL_GPIO_ReadPin(DIP_VAL4_GPIO_Port, DIP_VAL4_Pin);
+}
+
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL8_Get()
+{
+    return (bool)HAL_GPIO_ReadPin(DIP_VAL8_GPIO_Port, DIP_VAL8_Pin);
+}
 
 #endif /* SWITCHXBIT_H */

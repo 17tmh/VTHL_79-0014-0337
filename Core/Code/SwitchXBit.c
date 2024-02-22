@@ -1,19 +1,9 @@
 #include "SwitchXBit.h"
 #include <assert.h>
-#include <stdbool.h>
 #include "main.h"
 #include "bitmask.h"
 
 #define X_MAX 4
-
-#define DIP_VAL1_Pin       GPIO_PIN_0
-#define DIP_VAL1_GPIO_Port GPIOD
-#define DIP_VAL2_Pin       GPIO_PIN_1
-#define DIP_VAL2_GPIO_Port GPIOD
-#define DIP_VAL4_Pin       GPIO_PIN_2
-#define DIP_VAL4_GPIO_Port GPIOD
-#define DIP_VAL8_Pin       GPIO_PIN_3
-#define DIP_VAL8_GPIO_Port GPIOD
 
 static uint16_t GetMaskWithXOnes(uint8_t x);
 
@@ -65,41 +55,25 @@ static uint16_t read()
 {
     uint16_t result = 0;
 
-    if (HAL_GPIO_ReadPin(DIP_VAL1_GPIO_Port, DIP_VAL1_Pin))
-    {
+    if (Hs2_DIP_VAL1_Get())
         result |= BITMASK_00;
-    }
     else
-    {
         result &= ~BITMASK_00;
-    }
 
-    if (HAL_GPIO_ReadPin(DIP_VAL2_GPIO_Port, DIP_VAL2_Pin))
-    {
+    if (Hs2_DIP_VAL2_Get())
         result |= BITMASK_01;
-    }
     else
-    {
         result &= ~BITMASK_01;
-    }
 
-    if (HAL_GPIO_ReadPin(DIP_VAL4_GPIO_Port, DIP_VAL4_Pin))
-    {
+    if (Hs2_DIP_VAL4_Get())
         result |= BITMASK_02;
-    }
     else
-    {
         result &= ~BITMASK_02;
-    }
 
-    if (HAL_GPIO_ReadPin(DIP_VAL8_GPIO_Port, DIP_VAL8_Pin))
-    {
+    if (Hs2_DIP_VAL8_Get())
         result |= BITMASK_03;
-    }
     else
-    {
         result &= ~BITMASK_03;
-    }
 
     return result;
 }
