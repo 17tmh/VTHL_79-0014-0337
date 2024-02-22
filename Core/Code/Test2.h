@@ -3,10 +3,9 @@
 
 void test2_init();
 void test2_task();
-void test2_loop();
-void test3_loop();
-void test4_loop();
-void test5_loop();
-void test6_loop();
+void test_DOUT_loop();
+void test_DIN_loop();
+void test_DIP_loop();
+void test_RS232_loop();
 
 #endif /* CODE_TEST2_H_ */

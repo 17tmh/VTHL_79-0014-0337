@@ -21,16 +21,6 @@ void test2_task()
 {
 }
 
-void test2_loop()
-{
-    static bool on = true;
-
-    ChristmasTree(on);
-
-    on = !on;
-    HAL_Delay(200);
-}
-
 static void ChristmasTree(bool on)
 {
     if (on)
@@ -57,7 +47,7 @@ static void ChristmasTree(bool on)
     }
 }
 
-void test3_loop()
+void test_DOUT_loop()
 {
     uint32_t time = 200;
 
@@ -102,7 +92,7 @@ void test3_loop()
     Hs2_DOUT7_Toggle();
 }
 
-void test4_loop()
+void test_DIN_loop()
 {
     if (Hs2_DIN0_Get())
         Hs2_DOUT0_Set();
@@ -135,7 +125,7 @@ void test4_loop()
         Hs2_DOUT5_Reset();
 }
 
-void test5_loop()
+void test_DIP_loop()
 {
     if (Hs2_DIP_VAL1_Get())
         Hs2_DOUT2_Set();
@@ -159,7 +149,7 @@ void test5_loop()
 }
 
 // Connect RX with TX via a simple cable for this test!
-void test6_loop()
+void test_RS232_loop()
 {
     for (uint8_t data = 0;; data++)
     {

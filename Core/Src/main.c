@@ -63,7 +63,7 @@ static void SetVersion()
     case Empty:
         init = test2_init;
         task = test2_task;
-        loop = test5_loop;
+        loop = test_DIP_loop;
         break;
     case P0047_10:
         break;
