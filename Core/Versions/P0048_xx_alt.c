@@ -116,6 +116,7 @@ static void Task(v_t version)
         assert(0);
     }
     Hs2DOutUpdate();
+    write_boost();
 }
 
 static void InitFirmware(v_t version)

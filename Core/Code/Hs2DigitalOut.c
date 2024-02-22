@@ -5,15 +5,10 @@
 #include "bitmask.h"
 
 static uint8_t dOut;
-static uint8_t boost;
 
 static void init();
 static void init_dout();
-static void init_boost();
-
-
 static void write_dOut();
-static void write_boost();
 
 void Hs2DOutInit()
 {
@@ -28,7 +23,6 @@ void Hs2DOutInit()
 void Hs2DOutUpdate()
 {
     write_dOut();
-    write_boost();
 }
 
 static void write_dOut()
@@ -74,29 +68,6 @@ static void write_dOut()
         Hs2_DOUT7_Reset();
 }
 
-static void write_boost()
-{
-    if (boost & BITMASK_00)
-        Hs2_BOOST0_Set();
-    else
-        Hs2_BOOST0_Reset();
-
-    if (boost & BITMASK_01)
-        Hs2_BOOST1_Set();
-    else
-        Hs2_BOOST1_Reset();
-
-    if (boost & BITMASK_02)
-        Hs2_BOOST2_Set();
-    else
-        Hs2_BOOST2_Reset();
-
-    if (boost & BITMASK_03)
-        Hs2_BOOST3_Set();
-    else
-        Hs2_BOOST3_Reset();
-}
-
 void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level)
 {
     assert(outputNumber <= OUTPUTNUMBER_MAX);
@@ -112,25 +83,9 @@ void Hs2DOut_SetOutput(uint8_t outputNumber, Level_t level)
     }
 }
 
-void Hs2DOut_SetBoost(uint8_t boostNumber, Level_t level)
-{
-    assert(boostNumber <= BOOSTNUMBER_MAX);
-    uint8_t mask = 1 << boostNumber;
-    if (level == LEVEL_HIGH)
-    {
-        boost |= mask;
-    }
-    else
-    {
-        assert(level == LEVEL_LOW);
-        boost &= ~mask;
-    }
-}
-
 static void init()
 {
     init_dout();
-    init_boost();
 }
 
 static void init_dout()
@@ -151,20 +106,3 @@ static void init_dout()
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
-
-static void init_boost()
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-
-    HAL_GPIO_WritePin(GPIOB, BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin, GPIO_PIN_RESET);
-
-    GPIO_InitStruct.Pin   = BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin;
-    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull  = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-}
-
-
