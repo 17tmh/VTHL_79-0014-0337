@@ -1,5 +1,5 @@
-#ifndef P0048_XX_H_
-#define P0048_XX_H_
+#ifndef P0048_XX_ALT_H_
+#define P0048_XX_ALT_H_
 
 #include <stdint.h>
 
@@ -15,4 +15,4 @@ void    Init_P0048_03_alt();
 void    Loop_P0048_03_alt();
 void    Task_P0048_03_alt();
 
-#endif /* P0048_XX_H_ */
+#endif /* P0048_XX_ALT_H_ */

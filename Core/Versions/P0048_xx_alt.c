@@ -1,4 +1,4 @@
-#include "P0048_xx.h"
+#include "P0048_xx_alt.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "Hs2Booster.h"
