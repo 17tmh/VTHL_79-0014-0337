@@ -6,9 +6,7 @@ static uint32_t          adcData[3];
 static ADC_HandleTypeDef hadc1;
 
 static void adc_calibrate();
-static void adc0();
-static void adc1();
-static void adc2();
+static uint32_t Adc_RunSingleChannel();
 
 void adc_init()
 {
@@ -72,21 +70,11 @@ void adc_init()
     adc_calibrate();
 }
 
-static void adc_calibrate()
-{
-    uint32_t CalibrationValue = 0;
-    if (HAL_OK == HAL_ADCEx_Calibration_Start(&hadc1))
-    {
-        CalibrationValue = HAL_ADCEx_Calibration_GetValue(&hadc1);
-    }
-    UNUSED(CalibrationValue);
-}
-
 void adc_run()
 {
-    adc0();
-    adc1();
-    adc2();
+	adcData[0] = Adc_RunSingleChannel();
+	adcData[1] = Adc_RunSingleChannel();
+	adcData[2] = Adc_RunSingleChannel();
 }
 
 uint32_t adc_get_ain0()
@@ -104,31 +92,25 @@ uint32_t adc_get_ain2()
     return adcData[2];
 }
 
-static void adc0()
+static void adc_calibrate()
 {
-    HAL_ADC_Start(&hadc1);
-    if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
+    uint32_t CalibrationValue = 0;
+    if (HAL_OK == HAL_ADCEx_Calibration_Start(&hadc1))
     {
-        adcData[0] = HAL_ADC_GetValue(&hadc1);
+        CalibrationValue = HAL_ADCEx_Calibration_GetValue(&hadc1);
     }
+    UNUSED(CalibrationValue);
 }
 
-static void adc1()
+static uint32_t Adc_RunSingleChannel()
 {
-    HAL_ADC_Start(&hadc1);
+	HAL_ADC_Start(&hadc1);
     if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
     {
-        adcData[1] = HAL_ADC_GetValue(&hadc1);
+        return HAL_ADC_GetValue(&hadc1);
     }
-}
 
-static void adc2()
-{
-    HAL_ADC_Start(&hadc1);
-    if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
-    {
-        adcData[2] = HAL_ADC_GetValue(&hadc1);
-    }
+    return 0xFFFFFFFF;
 }
 
 /**
