@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <assert.h>
+#include "Hs2Boost100V.h"
 
 #define HS2_FW_VERSION_MAJOR 53
 #define HS2_FW_VERSION_MINOR 02

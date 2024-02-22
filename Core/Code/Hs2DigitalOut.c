@@ -10,7 +10,7 @@ static uint8_t boost;
 static void init();
 static void init_dout();
 static void init_boost();
-static void init_boostenable();
+
 
 static void write_dOut();
 static void write_boost();
@@ -131,7 +131,6 @@ static void init()
 {
     init_dout();
     init_boost();
-    init_boostenable();
 }
 
 static void init_dout()
@@ -168,15 +167,4 @@ static void init_boost()
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
 
-static void init_boostenable()
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    HAL_GPIO_WritePin(GPIOB, N_ENABLEBOOST_Pin, GPIO_PIN_SET); // inverted!
-
-    GPIO_InitStruct.Pin   = N_ENABLEBOOST_Pin;
-    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull  = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-}

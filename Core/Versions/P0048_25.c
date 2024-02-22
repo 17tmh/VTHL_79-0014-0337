@@ -5,6 +5,7 @@
 #include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
+#include "Hs2Boost100V.h"
 
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 25

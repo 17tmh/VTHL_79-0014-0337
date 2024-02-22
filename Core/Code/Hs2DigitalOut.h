@@ -34,8 +34,7 @@
 #define BOOST3_Pin       GPIO_PIN_12
 #define BOOST3_GPIO_Port GPIOB
 
-#define N_ENABLEBOOST_Pin       GPIO_PIN_13
-#define N_ENABLEBOOST_GPIO_Port GPIOB
+
 
 typedef enum Level_t_tag
 {
@@ -169,14 +168,5 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST3_Reset()
     HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST_Enable()
-{
-    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
-}
-
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST_Disable()
-{
-    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
-}
 
 #endif /* HS2DIGITALOUT_H_ */

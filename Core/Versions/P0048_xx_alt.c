@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <assert.h>
+#include "Hs2Boost100V.h"
 
 #define P0048_xx_VERSION_MAJOR 48
 #define P0048_24_VERSION_MINOR 25
