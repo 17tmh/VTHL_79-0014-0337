@@ -1,12 +1,10 @@
 #include "P0048_25.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
-// #include "Hs2Booster.h"
 #include "SwitchXBit.h"
 #include "stm32g0xx_hal.h"
 #include <stdint.h>
 #include <stdbool.h>
-// #include <assert.h>
 
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 25
