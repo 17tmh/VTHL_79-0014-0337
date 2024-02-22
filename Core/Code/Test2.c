@@ -48,3 +48,48 @@ void test2_loop()
     HAL_Delay(200);
 }
 
+void test3_loop()
+{
+	uint32_t time = 200;
+
+	HAL_Delay(time);
+	Hs2_DOUT0_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT0_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT1_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT1_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT2_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT2_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT3_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT3_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT4_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT4_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT5_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT5_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT6_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT6_Toggle();
+
+	HAL_Delay(time);
+	Hs2_DOUT7_Toggle();
+	HAL_Delay(time);
+	Hs2_DOUT7_Toggle();
+}
+
