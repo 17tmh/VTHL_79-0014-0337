@@ -179,12 +179,12 @@ static uint16_t uwBoostAccu;
 
 // Port defines
 
-static bool DIN0;
-static bool DIN1;
-static bool DIN2;
-static bool DIN3;
-static bool DIN4;
-static bool DIN5;
+//static bool DIN0;
+//static bool DIN1;
+//static bool DIN2;
+//static bool DIN3;
+//static bool DIN4;
+//static bool DIN5;
 
 static bool DOUT0;
 static bool DOUT1;
@@ -451,32 +451,32 @@ static void Hs2ReadDINs(void)
 
     // DINs einlesen
 
-    if (DIN0)
+    if (Hs2_DIN0_Get())
         (ubParm_DIN0 |= 0x01);
     else
         (ubParm_DIN0 &= ~0x01);
 
-    if (DIN1)
+    if (Hs2_DIN1_Get())
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
 
-    if (DIN2)
+    if (Hs2_DIN2_Get())
         (ubParm_DIN0 |= 0x04);
     else
         (ubParm_DIN0 &= ~0x04);
 
-    if (DIN3)
+    if (Hs2_DIN3_Get())
         (ubParm_DIN0 |= 0x08);
     else
         (ubParm_DIN0 &= ~0x08);
 
-    if (DIN4)
+    if (Hs2_DIN4_Get())
         (ubParm_DIN0 |= 0x10);
     else
         (ubParm_DIN0 &= ~0x10);
 
-    if (DIN5)
+    if (Hs2_DIN5_Get())
         (ubParm_DIN0 |= 0x20);
     else
         (ubParm_DIN0 &= ~0x20);
@@ -918,7 +918,7 @@ static uint8_t SelftestBoost01(void)
     while (mTIMER_GET_TMR3RUN)
         ;
 
-    if (DIN5)
+    if (Hs2_DIN5_Get())
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -932,7 +932,7 @@ static uint8_t SelftestBoost01(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!DIN5)
+    if (!Hs2_DIN5_Get())
     {
         BOOST0 = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -944,7 +944,7 @@ static uint8_t SelftestBoost01(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (DIN5)
+    if (Hs2_DIN5_Get())
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -959,7 +959,7 @@ static uint8_t SelftestBoost01(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!DIN5)
+    if (!Hs2_DIN5_Get())
     {
         BOOST1 = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -995,7 +995,7 @@ static uint8_t SelftestBoost23(void)
     while (mTIMER_GET_TMR3RUN)
         ;
 
-    if (DIN5)
+    if (Hs2_DIN5_Get())
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -1009,7 +1009,7 @@ static uint8_t SelftestBoost23(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!DIN5)
+    if (!Hs2_DIN5_Get())
     {
         BOOST2 = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -1021,7 +1021,7 @@ static uint8_t SelftestBoost23(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (DIN5)
+    if (Hs2_DIN5_Get())
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -1036,7 +1036,7 @@ static uint8_t SelftestBoost23(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!DIN5)
+    if (!Hs2_DIN5_Get())
     {
         BOOST3 = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -1066,7 +1066,7 @@ static uint8_t SelftestBoost23(void)
 
 static uint8_t SelftestDout014(void)
 {
-    if (DIN0 || DIN1 || DIN4)
+    if (Hs2_DIN0_Get() || Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
         return 1;
     }
@@ -1077,7 +1077,7 @@ static uint8_t SelftestDout014(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!DIN0 || DIN1 || DIN4)
+    if (!Hs2_DIN0_Get() || Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
         DOUT0 = 0;
         return 1;
@@ -1090,7 +1090,7 @@ static uint8_t SelftestDout014(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (DIN0 || !DIN1 || DIN4)
+    if (Hs2_DIN0_Get() || !Hs2_DIN1_Get() || Hs2_DIN4_Get())
     {
         DOUT1 = 0;
         return 1;
@@ -1104,7 +1104,7 @@ static uint8_t SelftestDout014(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (DIN0 || DIN1 || !DIN4)
+    if (Hs2_DIN0_Get() || Hs2_DIN1_Get() || !Hs2_DIN4_Get())
     {
         DOUT4 = 0;
         return 1;
@@ -1132,7 +1132,7 @@ static uint8_t SelftestDout014(void)
 
 static uint8_t SelftestDout235(void)
 {
-    if (DIN2 || DIN3 || DIN5)
+    if (Hs2_DIN2_Get() || Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
         return 1;
     }
@@ -1141,7 +1141,7 @@ static uint8_t SelftestDout235(void)
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-    if (!DIN2 || DIN3 || DIN5)
+    if (!Hs2_DIN2_Get() || Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
         DOUT2 = 0;
         return 1;
@@ -1152,7 +1152,7 @@ static uint8_t SelftestDout235(void)
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-    if (DIN2 || !DIN3 || DIN5)
+    if (Hs2_DIN2_Get() || !Hs2_DIN3_Get() || Hs2_DIN5_Get())
     {
         DOUT3 = 0;
         return 1;
