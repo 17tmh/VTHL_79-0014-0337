@@ -1,4 +1,4 @@
-#include "testing.h"
+#include "Testing.h"
 #include "stm32g0xx_hal.h"
 #include "stopwatch_helper.h"
 
@@ -7,15 +7,15 @@
 #define TEST1_Pin       GPIO_PIN_1
 #define TEST1_GPIO_Port GPIOF
 
-stopwatch_t test_stopwatchFine1;
-stopwatch_t test_stopwatchCoarse1;
+static stopwatch_t test_stopwatchFine1;
+static stopwatch_t test_stopwatchCoarse1;
 
-static void pins_init();
+static void TestPins_Init();
 
-void test_init()
+void Testing_Init()
 {
     InitStopWatchHelper();
-    pins_init();
+    TestPins_Init();
 }
 
 void test_StartStopwatchFine1()
@@ -74,7 +74,7 @@ void test_pin1_toggle()
     HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
 }
 
-static void pins_init()
+static void TestPins_Init()
 {
     __HAL_RCC_GPIOF_CLK_ENABLE();
 

@@ -3,10 +3,7 @@
 
 #include "stopwatch.h"
 
-extern stopwatch_t test_stopwatchFine1;
-extern stopwatch_t test_stopwatchCoarse1;
-
-void test_init();
+void Testing_Init();
 
 void test_StartStopwatchFine1();
 void test_StopStopwatchFine1();
