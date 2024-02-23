@@ -5,19 +5,19 @@
 
 void Testing_Init();
 
-void test_StartStopwatchFine1();
-void test_StopStopwatchFine1();
-void test_ResetStopwatchFine1();
-void test_StartStopwatchCoarse1();
-void test_StopStopwatchCoarse1();
-void test_ResetStopwatchCoarse1();
+void Testing_StartStopwatchFine1();
+void Testing_StopStopwatchFine1();
+void Testing_ResetStopwatchFine1();
+void Testing_StartStopwatchCoarse1();
+void Testing_StopStopwatchCoarse1();
+void Testing_ResetStopwatchCoarse1();
 
-void test_pin0_on();
-void test_pin0_off();
-void test_pin0_toggle();
+void Testing_Pin0_Set();
+void Testing_Pin0_Reset();
+void Testing_Pin0_Toggle();
 
-void test_pin1_on();
-void test_pin1_off();
-void test_pin1_toggle();
+void Testing_Pin1_On();
+void Testing_Pin1_Off();
+void Testing_Pin1_Toggle();
 
 #endif /* TESTING_H_ */

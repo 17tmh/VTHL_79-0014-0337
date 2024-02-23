@@ -10,71 +10,71 @@
 static stopwatch_t test_stopwatchFine1;
 static stopwatch_t test_stopwatchCoarse1;
 
-static void TestPins_Init();
+static void Pins_Init();
 
 void Testing_Init()
 {
     InitStopWatchHelper();
-    TestPins_Init();
+    Pins_Init();
 }
 
-void test_StartStopwatchFine1()
+void Testing_StartStopwatchFine1()
 {
     StopwatchFineStart(&test_stopwatchFine1);
 }
 
-void test_StopStopwatchFine1()
+void Testing_StopStopwatchFine1()
 {
     StopwatchFineStop(&test_stopwatchFine1);
 }
 
-void test_ResetStopwatchFine1()
+void Testing_ResetStopwatchFine1()
 {
     StopwatchFineReset(&test_stopwatchFine1);
 }
 
-void test_StartStopwatchCoarse1()
+void Testing_StartStopwatchCoarse1()
 {
     StopwatchCoarseStart(&test_stopwatchCoarse1);
 }
 
-void test_StopStopwatchCoarse1()
+void Testing_StopStopwatchCoarse1()
 {
     StopwatchCoarseStop(&test_stopwatchCoarse1);
 }
 
-void test_ResetStopwatchCoarse1()
+void Testing_ResetStopwatchCoarse1()
 {
     StopwatchCoarseReset(&test_stopwatchCoarse1);
 }
 
-void test_pin0_on()
+void Testing_Pin0_Set()
 {
     HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, SET);
 }
-void test_pin0_off()
+void Testing_Pin0_Reset()
 {
     HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, RESET);
 }
-void test_pin0_toggle()
+void Testing_Pin0_Toggle()
 {
     HAL_GPIO_TogglePin(TEST0_GPIO_Port, TEST0_Pin);
 }
 
-void test_pin1_on()
+void Testing_Pin1_On()
 {
     HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, SET);
 }
-void test_pin1_off()
+void Testing_Pin1_Off()
 {
     HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, RESET);
 }
-void test_pin1_toggle()
+void Testing_Pin1_Toggle()
 {
     HAL_GPIO_TogglePin(TEST1_GPIO_Port, TEST1_Pin);
 }
 
-static void TestPins_Init()
+static void Pins_Init()
 {
     __HAL_RCC_GPIOF_CLK_ENABLE();
 
