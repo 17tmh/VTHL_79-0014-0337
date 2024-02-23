@@ -1,4 +1,4 @@
-#include "Test2.h"
+#include "TestProcedures.h"
 #include "Hs2DigitalOut.h"
 #include "Hs2DigitalIn.h"
 #include "SwitchXBit.h"

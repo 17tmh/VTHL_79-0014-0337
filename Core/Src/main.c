@@ -2,7 +2,7 @@
 #include "task_helper.h"
 #include <assert.h>
 
-#include "Test2.h"
+#include "TestProcedures.h"
 
 #include "P0047_10.h"
 #include "P0047_33.h"
