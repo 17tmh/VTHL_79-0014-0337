@@ -1,6 +1,7 @@
 #include "main.h"
 #include "task_helper.h"
 #include <assert.h>
+#include <stddef.h>
 
 #include "TestProcedures.h"
 
@@ -61,9 +62,9 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case Empty:
-        init = test2_init;
-        task = test2_task;
-        loop = test_DIP_loop;
+        init = TestProcedures_Init;
+        task = NULL;
+        loop = TestProcedures_Loop_DIP;
         break;
     case P0047_10:
         break;

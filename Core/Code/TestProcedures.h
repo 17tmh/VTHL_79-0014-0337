@@ -1,11 +1,11 @@
-#ifndef CODE_TEST2_H_
-#define CODE_TEST2_H_
+#ifndef TESTPROCEDURES_H_
+#define TESTPROCEDURES_H_
 
-void test2_init();
-void test2_task();
-void test_DOUT_loop();
-void test_DIN_loop();
-void test_DIP_loop();
-void test_RS232_loop();
+void TestProcedures_Init();
 
-#endif /* CODE_TEST2_H_ */
+void TestProcedures_Loop_DOUT();
+void TestProcedures_Loop_DIN();
+void TestProcedures_Loop_DIP();
+void TestProcedures_Loop_RS232();
+
+#endif /* TESTPROCEDURES_H_ */

@@ -8,17 +8,13 @@
 
 static void ChristmasTree(bool on);
 
-void test2_init()
+void TestProcedures_Init()
 {
     Hs2DOut_Init();
     Hs2DIn_Init();
     SwitchXBit_Init();
     Hs2Boost100V_Init();
     Rs232_Init();
-}
-
-void test2_task()
-{
 }
 
 static void ChristmasTree(bool on)
@@ -47,7 +43,7 @@ static void ChristmasTree(bool on)
     }
 }
 
-void test_DOUT_loop()
+void TestProcedures_Loop_DOUT()
 {
     uint32_t time = 200;
 
@@ -92,7 +88,7 @@ void test_DOUT_loop()
     Hs2_DOUT7_Toggle();
 }
 
-void test_DIN_loop()
+void TestProcedures_Loop_DIN()
 {
     if (Hs2_DIN0_Get())
         Hs2_DOUT0_Set();
@@ -125,7 +121,7 @@ void test_DIN_loop()
         Hs2_DOUT5_Reset();
 }
 
-void test_DIP_loop()
+void TestProcedures_Loop_DIP()
 {
     if (Hs2_DIP_VAL1_Get())
         Hs2_DOUT2_Set();
@@ -149,7 +145,7 @@ void test_DIP_loop()
 }
 
 // Connect RX with TX via a simple cable for this test!
-void test_RS232_loop()
+void TestProcedures_Loop_RS232()
 {
     for (uint8_t data = 0;; data++)
     {
