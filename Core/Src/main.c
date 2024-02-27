@@ -12,7 +12,7 @@
 #include "P0047_78.h"
 #include "P0047_89.h"
 #include "P0048_25.h"
-#include "P0053_02.h"
+#include "P0053_02_old.h"
 #include "P0048_xx_alt.h"
 
 #define HS2_FW_VERSION 10
