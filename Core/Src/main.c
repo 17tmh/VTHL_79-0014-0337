@@ -11,6 +11,7 @@
 #include "P0047_55.h"
 #include "P0047_78.h"
 #include "P0047_89.h"
+#include "P0048_03.h"
 #include "P0048_25.h"
 #include "P0053_02_old.h"
 #include "P0048_xx_alt.h"
@@ -26,10 +27,11 @@ typedef enum Version_t_tag
     P0047_55     = 4,
     P0047_78     = 5,
     P0047_89     = 6,
-    P0048_25     = 7,
-    P0053_02     = 8,  // Firmware for testing
-    P0048_03_alt = 9,  // 2 channel booster with alternative code-design
-    P0048_25_alt = 10, // 4 channel booster with alternative code-design
+	P0048_03     = 7,
+    P0048_25     = 8,
+    P0053_02     = 9,  // Firmware for testing
+    P0048_03_alt = 10,  // 2 channel booster with alternative code-design
+    P0048_25_alt = 11, // 4 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -77,6 +79,11 @@ static void SetVersion()
     case P0047_78:
         break;
     case P0047_89:
+        break;
+    case P0048_03:
+        init = Init_P0048_03;
+        task = Task_P0048_03;
+        loop = Loop_P0048_03;
         break;
     case P0048_25:
         init = Init_P0048_25;

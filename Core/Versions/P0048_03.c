@@ -1,0 +1,36 @@
+#include "P0048_03.h"
+#include <stdint.h>
+#include <stdbool.h>
+#include "Hs2DigitalIn.h"
+#include "Hs2DigitalOut.h"
+#include "SwitchXBit.h"
+#include "Hs2Boost100V.h"
+#include "Adc.h"
+#include "stm32g0xx_hal.h"
+
+#define HS2_FW_VERSION_MAJOR 48
+#define HS2_FW_VERSION_MINOR 03
+
+uint8_t GetMajorVersion_P0048_03()
+{
+    return HS2_FW_VERSION_MAJOR;
+}
+
+uint8_t GetMinorVersion_P0048_03()
+{
+    return HS2_FW_VERSION_MINOR;
+}
+
+// Add code from old HS2-Firmware here!
+
+void Init_P0048_03()
+{
+}
+
+void Loop_P0048_03()
+{
+}
+
+void Task_P0048_03()
+{
+}
