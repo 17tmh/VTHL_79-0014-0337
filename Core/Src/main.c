@@ -84,9 +84,9 @@ static void SetVersion()
         loop = Loop_P0048_25;
         break;
     case P0053_02:
-        init = Init_P0053_02;
-        task = Task_P0053_02;
-        loop = Loop_P0053_02;
+        init = Init_P0053_02_old;
+        task = Task_P0053_02_old;
+        loop = Loop_P0053_02_old;
         break;
     case P0048_03_alt:
         init = Init_P0048_03_alt;

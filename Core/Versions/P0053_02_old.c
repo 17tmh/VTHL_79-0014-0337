@@ -13,12 +13,12 @@
 #define HS2_FW_VERSION_MAJOR 53
 #define HS2_FW_VERSION_MINOR 02
 
-uint8_t GetMajorVersion_P0053_02()
+uint8_t GetMajorVersion_P0053_02_old()
 {
     return HS2_FW_VERSION_MAJOR;
 }
 
-uint8_t GetMinorVersion_P0053_02()
+uint8_t GetMinorVersion_P0053_02_old()
 {
     return HS2_FW_VERSION_MINOR;
 }
@@ -1098,7 +1098,7 @@ static uint8_t SendAndReceiveByte(uint8_t data)
 
 //----------------------- Ende: INIT.C ----------------------------------------
 
-void Init_P0053_02()
+void Init_P0053_02_old()
 {
     //    uint8_t ubSignal;
     //    HwInitPic16f874(); // Initialisierung Pic 16F874
@@ -1112,7 +1112,7 @@ void Init_P0053_02()
     Adc_Init();
 }
 
-void Loop_P0053_02()
+void Loop_P0053_02_old()
 {
     Hs2InitVariables();  // Vorbelegen
     Hs2ReadDINs();       // Dip-Switch lesen
@@ -1134,7 +1134,7 @@ void Loop_P0053_02()
     }
 }
 
-void Task_P0053_02()
+void Task_P0053_02_old()
 {
     timer0_isr();
     Adc_Run();
