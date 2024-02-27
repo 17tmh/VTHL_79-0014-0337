@@ -1,14 +1,16 @@
 #include "P0053_02.h"
+
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
+#include "Hs2Boost100V.h"
 #include "SwitchXBit.h"
-#include "Rs232.h"
 #include "Adc.h"
-#include "stm32g0xx_hal.h"
+#include "Rs232.h"
+
 #include <stdint.h>
 #include <stdbool.h>
-#include <assert.h>
-#include "Hs2Boost100V.h"
+#include "stm32g0xx_hal.h"
+#include "main.h"
 
 #define HS2_FW_VERSION_MAJOR 53
 #define HS2_FW_VERSION_MINOR 02
