@@ -40,4 +40,9 @@ __attribute__((always_inline)) __STATIC_INLINE bool Rs232_RxGotOverrun()
     return (huart1.Instance->ISR & USART_ISR_ORE);
 }
 
+__attribute__((always_inline)) __STATIC_INLINE void Rs232_RxClearOverrun()
+{
+    huart1.Instance->ISR |= (1 << 3);
+}
+
 #endif /* RS232_H_h */
