@@ -5,6 +5,7 @@
 #include "Hs2DigitalOut.h"
 #include "SwitchXBit.h"
 #include "Hs2Boost100V.h"
+#include "Adc.h"
 #include "stm32g0xx_hal.h"
 
 #define HS2_FW_VERSION_MAJOR 48
