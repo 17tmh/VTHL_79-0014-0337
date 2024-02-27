@@ -1,4 +1,14 @@
 #include "P0047_10.h"
+#include "Hs2DigitalIn.h"
+#include "Hs2DigitalOut.h"
+#include "SwitchXBit.h"
+#include "Rs232.h"
+#include "Adc.h"
+#include "stm32g0xx_hal.h"
+#include <stdint.h>
+#include <stdbool.h>
+#include <assert.h>
+#include "Hs2Boost100V.h"
 
 #define HS2_FW_VERSION_MAJOR 47 // P0047
 #define HS2_FW_VERSION_MINOR 10 // -10
