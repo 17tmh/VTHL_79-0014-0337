@@ -12,6 +12,8 @@ uint8_t GetMinorVersion_P0047_10()
     return HS2_FW_VERSION_MINOR;
 }
 
+// Add code from old HS2-Firmware here!
+
 void Init_P0047_10()
 {
 }
