@@ -1,11 +1,9 @@
 #ifndef TESTPROCEDURES_H_
 #define TESTPROCEDURES_H_
 
-void TestProcedures_Init();
-
-void TestProcedures_Loop_DOUT();
-void TestProcedures_Loop_DIN();
-void TestProcedures_Loop_DIP();
-void TestProcedures_Loop_RS232();
+void TestProcedures_DOUT_main();
+void TestProcedures_DIN_main();
+void TestProcedures_DIP_main();
+void TestProcedures_RS232_main();
 
 #endif /* TESTPROCEDURES_H_ */

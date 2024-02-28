@@ -8,145 +8,130 @@
 
 static void ChristmasTree(bool on);
 
-void TestProcedures_Init()
+void TestProcedures_DOUT_main()
 {
-    Hs2DOut_Init();
-    Hs2DIn_Init();
-    SwitchXBit_Init();
-    Hs2Boost100V_Init();
-    Rs232_Init();
-}
+	Hs2DOut_Init();
 
-static void ChristmasTree(bool on)
-{
-    if (on)
-    {
-        Hs2_DOUT0_Set();
-        Hs2_DOUT1_Set();
-        Hs2_DOUT2_Set();
-        Hs2_DOUT3_Set();
-        Hs2_DOUT4_Set();
-        Hs2_DOUT5_Set();
-        Hs2_DOUT6_Set();
-        Hs2_DOUT7_Set();
-    }
-    else
-    {
-        Hs2_DOUT0_Reset();
-        Hs2_DOUT1_Reset();
-        Hs2_DOUT2_Reset();
-        Hs2_DOUT3_Reset();
-        Hs2_DOUT4_Reset();
-        Hs2_DOUT5_Reset();
-        Hs2_DOUT6_Reset();
-        Hs2_DOUT7_Reset();
-    }
-}
-
-void TestProcedures_Loop_DOUT()
-{
     uint32_t time = 200;
 
-    HAL_Delay(time);
-    Hs2_DOUT0_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT0_Toggle();
+    while(true)
+    {
+        HAL_Delay(time);
+        Hs2_DOUT0_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT0_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT1_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT1_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT1_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT1_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT2_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT2_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT2_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT2_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT3_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT3_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT3_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT3_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT4_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT4_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT4_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT4_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT5_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT5_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT5_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT5_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT6_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT6_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT6_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT6_Toggle();
 
-    HAL_Delay(time);
-    Hs2_DOUT7_Toggle();
-    HAL_Delay(time);
-    Hs2_DOUT7_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT7_Toggle();
+        HAL_Delay(time);
+        Hs2_DOUT7_Toggle();
+    }
 }
 
-void TestProcedures_Loop_DIN()
+void TestProcedures_DIN_main()
 {
-    if (Hs2_DIN0_Get())
-        Hs2_DOUT0_Set();
-    else
-        Hs2_DOUT0_Reset();
+	Hs2DOut_Init();
+	Hs2DIn_Init();
 
-    if (Hs2_DIN1_Get())
-        Hs2_DOUT1_Set();
-    else
-        Hs2_DOUT1_Reset();
+	while(true)
+	{
+	    if (Hs2_DIN0_Get())
+	        Hs2_DOUT0_Set();
+	    else
+	        Hs2_DOUT0_Reset();
 
-    if (Hs2_DIN2_Get())
-        Hs2_DOUT2_Set();
-    else
-        Hs2_DOUT2_Reset();
+	    if (Hs2_DIN1_Get())
+	        Hs2_DOUT1_Set();
+	    else
+	        Hs2_DOUT1_Reset();
 
-    if (Hs2_DIN3_Get())
-        Hs2_DOUT3_Set();
-    else
-        Hs2_DOUT3_Reset();
+	    if (Hs2_DIN2_Get())
+	        Hs2_DOUT2_Set();
+	    else
+	        Hs2_DOUT2_Reset();
 
-    if (Hs2_DIN4_Get())
-        Hs2_DOUT4_Set();
-    else
-        Hs2_DOUT4_Reset();
+	    if (Hs2_DIN3_Get())
+	        Hs2_DOUT3_Set();
+	    else
+	        Hs2_DOUT3_Reset();
 
-    if (Hs2_DIN5_Get())
-        Hs2_DOUT5_Set();
-    else
-        Hs2_DOUT5_Reset();
+	    if (Hs2_DIN4_Get())
+	        Hs2_DOUT4_Set();
+	    else
+	        Hs2_DOUT4_Reset();
+
+	    if (Hs2_DIN5_Get())
+	        Hs2_DOUT5_Set();
+	    else
+	        Hs2_DOUT5_Reset();
+	}
 }
 
-void TestProcedures_Loop_DIP()
+void TestProcedures_DIP_main()
 {
-    if (Hs2_DIP_VAL1_Get())
-        Hs2_DOUT2_Set();
-    else
-        Hs2_DOUT2_Reset();
+	Hs2DOut_Init();
+	SwitchXBit_Init();
 
-    if (Hs2_DIP_VAL2_Get())
-        Hs2_DOUT3_Set();
-    else
-        Hs2_DOUT3_Reset();
+	while(true)
+	{
+	    if (Hs2_DIP_VAL1_Get())
+	        Hs2_DOUT2_Set();
+	    else
+	        Hs2_DOUT2_Reset();
 
-    if (Hs2_DIP_VAL4_Get())
-        Hs2_DOUT4_Set();
-    else
-        Hs2_DOUT4_Reset();
+	    if (Hs2_DIP_VAL2_Get())
+	        Hs2_DOUT3_Set();
+	    else
+	        Hs2_DOUT3_Reset();
 
-    if (Hs2_DIP_VAL8_Get())
-        Hs2_DOUT5_Set();
-    else
-        Hs2_DOUT5_Reset();
+	    if (Hs2_DIP_VAL4_Get())
+	        Hs2_DOUT4_Set();
+	    else
+	        Hs2_DOUT4_Reset();
+
+	    if (Hs2_DIP_VAL8_Get())
+	        Hs2_DOUT5_Set();
+	    else
+	        Hs2_DOUT5_Reset();
+	}
 }
 
 // Connect RX with TX via a simple cable for this test!
-void TestProcedures_Loop_RS232()
+void TestProcedures_RS232_main()
 {
+	Hs2DOut_Init();
+	Rs232_Init();
+
     for (uint8_t data = 0;; data++)
     {
         if (Rs232_TxHasByteToSend())
@@ -178,5 +163,31 @@ void TestProcedures_Loop_RS232()
     while (true)
     {
         ;
+    }
+}
+
+static void ChristmasTree(bool on)
+{
+    if (on)
+    {
+        Hs2_DOUT0_Set();
+        Hs2_DOUT1_Set();
+        Hs2_DOUT2_Set();
+        Hs2_DOUT3_Set();
+        Hs2_DOUT4_Set();
+        Hs2_DOUT5_Set();
+        Hs2_DOUT6_Set();
+        Hs2_DOUT7_Set();
+    }
+    else
+    {
+        Hs2_DOUT0_Reset();
+        Hs2_DOUT1_Reset();
+        Hs2_DOUT2_Reset();
+        Hs2_DOUT3_Reset();
+        Hs2_DOUT4_Reset();
+        Hs2_DOUT5_Reset();
+        Hs2_DOUT6_Reset();
+        Hs2_DOUT7_Reset();
     }
 }

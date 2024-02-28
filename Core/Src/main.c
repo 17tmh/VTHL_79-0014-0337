@@ -60,9 +60,7 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case Empty:
-        init = TestProcedures_Init;
-        task = NULL;
-        loop = TestProcedures_Loop_DIP;
+        init = TestProcedures_DIP_main;
         break;
     case P0047_10:
         break;
