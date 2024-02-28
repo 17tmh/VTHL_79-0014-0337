@@ -29,8 +29,8 @@ typedef enum Version_t_tag
     P0047_89       = 7,
     P0048_25       = 8,
     P0048_03       = 9,
-    P0048_03_alt   = 10, // 2 channel booster with alternative code-design
-    P0048_25_alt   = 11, // 4 channel booster with alternative code-design
+    P0048_25_alt   = 10, // 4 channel booster with alternative code-design
+    P0048_03_alt   = 11, // 2 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
