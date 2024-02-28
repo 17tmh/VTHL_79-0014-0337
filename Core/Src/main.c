@@ -1,6 +1,7 @@
 #include "main.h"
 #include <assert.h>
 #include <stddef.h>
+#include <stdbool.h>
 
 #include "TestProcedures.h"
 
@@ -36,9 +37,7 @@ typedef enum Version_t_tag
 static void SystemClock_Config(void);
 static void SetVersion();
 
-static void (*init)();
-static void (*task)();
-static void (*loop)();
+static void (*version_main)();
 
 int main(void)
 {
@@ -47,12 +46,9 @@ int main(void)
 
     SetVersion();
 
-    init();
+    version_main();
 
-    while (1)
-    {
-        loop();
-    }
+    assert(false);
 }
 
 static void SetVersion()
@@ -60,7 +56,7 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case Empty:
-        init = TestProcedures_DIP_main;
+        version_main = TestProcedures_DOUT_main;
         break;
     case P0047_10:
         break;
@@ -75,32 +71,22 @@ static void SetVersion()
     case P0047_89:
         break;
     case P0048_03:
-        init = Init_P0048_03;
-        task = Task_P0048_03;
-        loop = Loop_P0048_03;
+        version_main = Init_P0048_03;
         break;
     case P0048_25:
-        init = Init_P0048_25;
-        task = Task_P0048_25;
-        loop = Loop_P0048_25;
+        version_main = Init_P0048_25;
         break;
     case P0053_02:
-        init = Init_P0053_02_old;
-        task = Task_P0053_02_old;
-        loop = Loop_P0053_02_old;
+        version_main = Init_P0053_02_old;
         break;
     case P0048_03_alt:
-        init = Init_P0048_03_alt;
-        task = Task_P0048_03_alt;
-        loop = Loop_P0048_03_alt;
+        version_main = Init_P0048_03_alt;
         break;
     case P0048_25_alt:
-        init = Init_P0048_25_alt;
-        task = Task_P0048_25_alt;
-        loop = Loop_P0048_25_alt;
+        version_main = Init_P0048_25_alt;
         break;
     default:
-        assert(0);
+        assert(false);
         break;
     }
 }
