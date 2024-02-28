@@ -36,10 +36,9 @@ enum
     HS2_MODE_8          = 8,
 };
 
-static void    Task_P0048_25_alt();
-static void    Task_P0048_03_alt();
+static void Task_P0048_25_alt();
+static void Task_P0048_03_alt();
 
-static uint8_t  GetMajorVersion_P0048_xx();
 static void     Task(v_t version);
 static void     InitFirmware(v_t version);
 static void     InitHardware();
@@ -48,7 +47,7 @@ static void     StartupBlinky();
 
 uint8_t GetMajorVersion_P0048_25_alt()
 {
-    return GetMajorVersion_P0048_xx();
+    return P0048_xx_VERSION_MAJOR;
 }
 
 uint8_t GetMinorVersion_P0048_25_alt()
@@ -58,17 +57,12 @@ uint8_t GetMinorVersion_P0048_25_alt()
 
 uint8_t GetMajorVersion_P0048_03_alt()
 {
-    return GetMajorVersion_P0048_xx();
+    return P0048_xx_VERSION_MAJOR;
 }
 
 uint8_t GetMinorVersion_P0048_03_alt()
 {
     return P0048_03_VERSION_MINOR;
-}
-
-static uint8_t GetMajorVersion_P0048_xx()
-{
-    return P0048_xx_VERSION_MAJOR;
 }
 
 void P0048_25_main_alt()
@@ -78,8 +72,10 @@ void P0048_25_main_alt()
 
     Hs2TaskHelper_Start(Task_P0048_25_alt);
 
-    while(true)
-    {;}
+    while (true)
+    {
+        ;
+    }
 }
 
 void P0048_03_main_alt()
@@ -89,8 +85,10 @@ void P0048_03_main_alt()
 
     Hs2TaskHelper_Start(Task_P0048_03_alt);
 
-    while(true)
-    {;}
+    while (true)
+    {
+        ;
+    }
 }
 
 /* Call every 200us */
@@ -194,7 +192,7 @@ static uint32_t GetBoostTicks(uint8_t switchBits)
         Hs2_BOOST_Enable();
         break;
     default:
-        // stay disabled in all other cases
+        // BOOST stays disabled in all other cases
         break;
     }
 
