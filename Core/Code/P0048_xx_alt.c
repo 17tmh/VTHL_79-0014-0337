@@ -45,22 +45,22 @@ static void     InitHardware();
 static uint32_t GetBoostTicks(uint8_t switchBits);
 static void     StartupBlinky();
 
-uint8_t GetMajorVersion_P0048_25_alt()
+uint8_t P0048_25_GetMajorVersion_alt()
 {
     return P0048_xx_VERSION_MAJOR;
 }
 
-uint8_t GetMinorVersion_P0048_25_alt()
+uint8_t P0048_25_GetMinorVersion_alt()
 {
     return P0048_24_VERSION_MINOR;
 }
 
-uint8_t GetMajorVersion_P0048_03_alt()
+uint8_t P0048_03_GetMajorVersion_alt()
 {
     return P0048_xx_VERSION_MAJOR;
 }
 
-uint8_t GetMinorVersion_P0048_03_alt()
+uint8_t P0048_03_GetMinorVersion_alt()
 {
     return P0048_03_VERSION_MINOR;
 }
