@@ -5,14 +5,12 @@
 
 uint8_t GetMajorVersion_P0048_25_alt();
 uint8_t GetMinorVersion_P0048_25_alt();
-void    Init_P0048_25_alt();
-void    Loop_P0048_25_alt();
-void    Task_P0048_25_alt();
+void    P0048_25_main_alt();
+
 
 uint8_t GetMajorVersion_P0048_03_alt();
 uint8_t GetMinorVersion_P0048_03_alt();
-void    Init_P0048_03_alt();
-void    Loop_P0048_03_alt();
-void    Task_P0048_03_alt();
+void    P0048_03_main_alt();
+
 
 #endif /* P0048_XX_ALT_H_ */

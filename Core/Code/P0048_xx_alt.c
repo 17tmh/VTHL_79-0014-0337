@@ -1,13 +1,14 @@
 #include "P0048_xx_alt.h"
+#include <stdint.h>
+#include <stdbool.h>
+#include <assert.h>
+#include "stm32g0xx_hal.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "Hs2Booster.h"
 #include "Hs2DipSwitsch.h"
-#include "stm32g0xx_hal.h"
-#include <stdint.h>
-#include <stdbool.h>
-#include <assert.h>
 #include "Hs2Boost100V.h"
+#include "Hs2TaskHelper.h"
 
 #define P0048_xx_VERSION_MAJOR 48
 #define P0048_24_VERSION_MINOR 25
@@ -34,6 +35,9 @@ enum
     HS2_MODE_7          = 7,
     HS2_MODE_8          = 8,
 };
+
+static void    Task_P0048_25_alt();
+static void    Task_P0048_03_alt();
 
 static uint8_t  GetMajorVersion_P0048_xx();
 static void     Task(v_t version);
@@ -67,26 +71,26 @@ static uint8_t GetMajorVersion_P0048_xx()
     return P0048_xx_VERSION_MAJOR;
 }
 
-void Init_P0048_25_alt()
+void P0048_25_main_alt()
 {
     InitHardware();
     InitFirmware(V25);
+
+    Hs2TaskHelper_Start(Task_P0048_25_alt);
+
+    while(true)
+    {;}
 }
 
-void Init_P0048_03_alt()
+void P0048_03_main_alt()
 {
     InitHardware();
     InitFirmware(V03);
-}
 
-void Loop_P0048_25_alt()
-{
-    // Nothing...
-}
+    Hs2TaskHelper_Start(Task_P0048_03_alt);
 
-void Loop_P0048_03_alt()
-{
-    // Nothing...
+    while(true)
+    {;}
 }
 
 /* Call every 200us */
@@ -145,6 +149,7 @@ static void InitHardware()
     Hs2DIn_Init();
     Hs2DOut_Init();
     Hs2Boost100V_Init();
+    Hs2TaskHelper_Init();
 }
 
 static uint32_t GetBoostTicks(uint8_t switchBits)

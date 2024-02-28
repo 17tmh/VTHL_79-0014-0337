@@ -15,7 +15,7 @@
 #include "P0048_25.h"
 #include "P0048_xx_alt.h"
 
-#define HS2_FW_VERSION 0
+#define HS2_FW_VERSION 11
 
 typedef enum Version_t_tag
 {
@@ -77,10 +77,10 @@ static void SetVersion()
     case P0053_02:
         break;
     case P0048_03_alt:
-        version_main = Init_P0048_03_alt;
+        version_main = P0048_03_main_alt;
         break;
     case P0048_25_alt:
-        version_main = Init_P0048_25_alt;
+        version_main = P0048_25_main_alt;
         break;
     default:
         assert(false);
