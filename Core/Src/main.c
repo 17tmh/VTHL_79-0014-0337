@@ -13,7 +13,6 @@
 #include "P0047_89.h"
 #include "P0048_03.h"
 #include "P0048_25.h"
-#include "P0053_02_old.h"
 #include "P0048_xx_alt.h"
 
 #define HS2_FW_VERSION 0
@@ -76,7 +75,6 @@ static void SetVersion()
         version_main = Init_P0048_25;
         break;
     case P0053_02:
-        version_main = Init_P0053_02_old;
         break;
     case P0048_03_alt:
         version_main = Init_P0048_03_alt;
