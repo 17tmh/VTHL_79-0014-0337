@@ -19,14 +19,14 @@ uint8_t P0047_55_GetMajorVersion()
 {
     return HS2_FW_VERSION_MAJOR;
 }
-uint8_t GetMinorVersion_P0047_55()
+uint8_t P0047_55_GetMinorVersion()
 {
     return HS2_FW_VERSION_MINOR;
 }
 
 // Add code from old HS2-Firmware here!
 
-void Init_P0047_55()
+void P0047_55_main()
 {
 }
 
