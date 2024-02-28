@@ -1,4 +1,4 @@
-#include "task_helper.h"
+#include "TaskHelper.h"
 #include "TimerInfo.h"
 #include "float_helper.h"
 #include <assert.h>
@@ -10,12 +10,12 @@ static void (*CallbackTask1)();
 
 static void Init_Timer14_Task1_200us();
 
-void InitTaskHelper()
+void TaskHelper_Init()
 {
     Init_Timer14_Task1_200us();
 }
 
-void StartTask1(void (*callback)())
+void TaskHelper_Start(void (*callback)())
 {
     CallbackTask1 = callback;
     HAL_TIM_Base_Start_IT(&htim14);

@@ -1,7 +1,7 @@
-#ifndef TASK_HELPER_H_
-#define TASK_HELPER_H_
+#ifndef TASKHELPER_H_
+#define TASKHELPER_H_
 
-void InitTaskHelper();
-void StartTask1(void (*callback)());
+void TaskHelper_Init();
+void TaskHelper_Start(void (*callback)());
 
-#endif /* TASK_HELPER_H_ */
+#endif /* TASKHELPER_H_ */
