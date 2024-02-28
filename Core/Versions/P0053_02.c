@@ -30,4 +30,3 @@ uint8_t P0053_02_GetMinorVersion()
 void P0053_02_main()
 {
 }
-

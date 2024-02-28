@@ -30,4 +30,3 @@ uint8_t P0048_25_GetMinorVersion()
 void P0048_25_main()
 {
 }
-
