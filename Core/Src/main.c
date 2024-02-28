@@ -19,18 +19,18 @@
 
 typedef enum Version_t_tag
 {
-    Empty        = 0, // Usage not yet determined
-    P0047_10     = 1,
-    P0047_33     = 2,
-    P0047_44     = 3,
-    P0047_55     = 4,
-    P0047_78     = 5,
-    P0047_89     = 6,
-    P0048_03     = 7,
-    P0048_25     = 8,
-    P0053_02     = 9,  // Firmware for testing
-    P0048_03_alt = 10, // 2 channel booster with alternative code-design
-    P0048_25_alt = 11, // 4 channel booster with alternative code-design
+    TestProcedures = 0,
+    P0053_02       = 1,
+    P0047_10       = 2,
+    P0047_33       = 3,
+    P0047_44       = 4,
+    P0047_55       = 5,
+    P0047_78       = 6,
+    P0047_89       = 7,
+    P0048_25       = 8,
+    P0048_03       = 9,
+    P0048_03_alt   = 10, // 2 channel booster with alternative code-design
+    P0048_25_alt   = 11, // 4 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -53,8 +53,10 @@ static void SetVersion()
 {
     switch (HS2_FW_VERSION)
     {
-    case Empty:
+    case TestProcedures:
         version_main = TestProcedures_main;
+        break;
+    case P0053_02:
         break;
     case P0047_10:
         break;
@@ -68,19 +70,17 @@ static void SetVersion()
         break;
     case P0047_89:
         break;
-    case P0048_03:
-        version_main = Init_P0048_03;
-        break;
     case P0048_25:
         version_main = Init_P0048_25;
         break;
-    case P0053_02:
-        break;
-    case P0048_03_alt:
-        version_main = P0048_03_main_alt;
+    case P0048_03:
+        version_main = Init_P0048_03;
         break;
     case P0048_25_alt:
         version_main = P0048_25_main_alt;
+        break;
+    case P0048_03_alt:
+        version_main = P0048_03_main_alt;
         break;
     default:
         assert(false);
