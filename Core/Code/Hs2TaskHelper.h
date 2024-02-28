@@ -1,7 +1,7 @@
-#ifndef TASKHELPER_H_
-#define TASKHELPER_H_
+#ifndef HS2TASKHELPER_H_
+#define HS2TASKHELPER_H_
 
-void TaskHelper_Init();
-void TaskHelper_Start(void (*callback)());
+void Hs2TaskHelper_Init();
+void Hs2TaskHelper_Start(void (*callback)());
 
-#endif /* TASKHELPER_H_ */
+#endif /* HS2TASKHELPER_H_ */
