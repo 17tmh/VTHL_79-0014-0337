@@ -2,17 +2,73 @@
 #include "Hs2DigitalOut.h"
 #include "Hs2DigitalIn.h"
 #include "SwitchXBit.h"
-#include "Hs2Boost100V.h"
 #include "stm32g0xx_hal.h"
 #include "Rs232.h"
 #include "Adc.h"
 
+static void TestProcedures_DOUT_main();
+static void TestProcedures_DIN_main();
+static void TestProcedures_DIP_main();
+static void TestProcedures_RS232_main();
+static void TestProcedures_ADC_0V_main();
+static void TestProcedures_ADC_10V_main();
+
+static void ErrorLoop();
+static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold);
 static void ChristmasTree(bool on);
 
-void TestProcedures_DOUT_main()
+enum
+{
+    DOUT    = 0,
+    DIN     = 1,
+    DIP     = 2,
+    RS232   = 3,
+    ADC_0V  = 4,
+    ADC_10V = 5,
+};
+
+void TestProcedures_main()
 {
     Hs2DOut_Init();
+    Hs2DIn_Init();
+    SwitchXBit_Init();
+    Rs232_Init();
+    Adc_Init();
 
+    uint8_t testNumber = SwitchXBit_GetValue(4);
+
+    ChristmasTree(true);
+    HAL_Delay(1000);
+    ChristmasTree(false);
+
+    switch (testNumber)
+    {
+    case DOUT:
+        TestProcedures_DOUT_main();
+        break;
+    case DIN:
+        TestProcedures_DIN_main();
+        break;
+    case DIP:
+        TestProcedures_DIP_main();
+        break;
+    case RS232:
+        TestProcedures_RS232_main();
+        break;
+    case ADC_0V:
+        TestProcedures_ADC_0V_main();
+        break;
+    case ADC_10V:
+        TestProcedures_ADC_10V_main();
+        break;
+    default:
+        ErrorLoop();
+        break;
+    }
+}
+
+static void TestProcedures_DOUT_main()
+{
     uint32_t time = 200;
 
     while (true)
@@ -59,11 +115,8 @@ void TestProcedures_DOUT_main()
     }
 }
 
-void TestProcedures_DIN_main()
+static void TestProcedures_DIN_main()
 {
-    Hs2DOut_Init();
-    Hs2DIn_Init();
-
     while (true)
     {
         if (Hs2_DIN0_Get())
@@ -98,11 +151,8 @@ void TestProcedures_DIN_main()
     }
 }
 
-void TestProcedures_DIP_main()
+static void TestProcedures_DIP_main()
 {
-    Hs2DOut_Init();
-    SwitchXBit_Init();
-
     while (true)
     {
         if (Hs2_DIP_VAL1_Get())
@@ -128,11 +178,8 @@ void TestProcedures_DIP_main()
 }
 
 // Connect RX with TX via a simple cable for this test!
-void TestProcedures_RS232_main()
+static void TestProcedures_RS232_main()
 {
-    Hs2DOut_Init();
-    Rs232_Init();
-
     for (uint8_t data = 0;; data++)
     {
         if (Rs232_TxHasByteToSend())
@@ -160,18 +207,23 @@ void TestProcedures_RS232_main()
         HAL_Delay(20);
     }
 
-    ChristmasTree(true);
-    while (true)
-    {
-        ;
-    }
+    ErrorLoop();
+}
+
+// Connect AIN0, AIN1, AIN2 with 0V for this test!
+static void TestProcedures_ADC_0V_main()
+{
+    TestProcedures_ADC_main(true, 50);
+}
+
+// Connect AIN0, AIN1, AIN2 with 10V for this test!
+static void TestProcedures_ADC_10V_main()
+{
+    TestProcedures_ADC_main(false, 4050);
 }
 
 static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
 {
-    Hs2DOut_Init();
-    Adc_Init();
-
     HAL_Delay(500); // Wait until the voltage is reached.
 
     while (true)
@@ -201,23 +253,19 @@ static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
         HAL_Delay(20);
     }
 
-    ChristmasTree(true);
+    ErrorLoop();
+}
+
+static void ErrorLoop()
+{
+    bool on = true;
+
     while (true)
     {
-        ;
+        ChristmasTree(on);
+        on = !on;
+        HAL_Delay(250);
     }
-}
-
-// Connect AIN0, AIN1, AIN2 with 0V for this test!
-void TestProcedures_ADC_0V_main()
-{
-    TestProcedures_ADC_main(true, 50);
-}
-
-// Connect AIN0, AIN1, AIN2 with 10V for this test!
-void TestProcedures_ADC_10V_main()
-{
-    TestProcedures_ADC_main(false, 4050);
 }
 
 static void ChristmasTree(bool on)

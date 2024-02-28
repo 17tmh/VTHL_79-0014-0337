@@ -27,10 +27,10 @@ typedef enum Version_t_tag
     P0047_55     = 4,
     P0047_78     = 5,
     P0047_89     = 6,
-	P0048_03     = 7,
+    P0048_03     = 7,
     P0048_25     = 8,
     P0053_02     = 9,  // Firmware for testing
-    P0048_03_alt = 10,  // 2 channel booster with alternative code-design
+    P0048_03_alt = 10, // 2 channel booster with alternative code-design
     P0048_25_alt = 11, // 4 channel booster with alternative code-design
 } Version_t;
 
@@ -56,7 +56,7 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case Empty:
-        version_main = TestProcedures_DOUT_main;
+        version_main = TestProcedures_main;
         break;
     case P0047_10:
         break;
