@@ -1,5 +1,5 @@
-#ifndef SWITCHXBIT_H
-#define SWITCHXBIT_H
+#ifndef HS2DIPSWITCH_H_
+#define HS2DIPSWITCH_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -37,4 +37,4 @@ __attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL8_Get()
     return (bool)HAL_GPIO_ReadPin(DIP_VAL8_GPIO_Port, DIP_VAL8_Pin);
 }
 
-#endif /* SWITCHXBIT_H */
+#endif /* HS2DIPSWITCH_H_ */
