@@ -31,11 +31,11 @@ void TestProcedures_main()
 {
     Hs2DOut_Init();
     Hs2DIn_Init();
-    SwitchXBit_Init();
+    Hs2DipSwitch_Init();
     Rs232_Init();
     Adc_Init();
 
-    uint8_t testNumber = SwitchXBit_GetValue(4);
+    uint8_t testNumber = Hs2DipSwitch_GetValueXBit(4);
 
     ChristmasTree(true);
     HAL_Delay(1000);

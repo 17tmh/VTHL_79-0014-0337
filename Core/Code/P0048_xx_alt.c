@@ -141,7 +141,7 @@ static void InitFirmware(v_t version)
 
 static void InitHardware()
 {
-    SwitchXBit_Init();
+    Hs2DipSwitch_Init();
     Hs2DIn_Init();
     Hs2DOut_Init();
     Hs2Boost100V_Init();
@@ -151,7 +151,7 @@ static uint32_t GetBoostTicks(uint8_t switchBits)
 {
     uint8_t BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
 
-    switch (SwitchXBit_GetValue(switchBits))
+    switch (Hs2DipSwitch_GetValueXBit(switchBits))
     {
     case HS2_MODE_0:
         BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
