@@ -71,10 +71,10 @@ static void SetVersion()
     case P0047_89:
         break;
     case P0048_25:
-        version_main = Init_P0048_25;
+        version_main = P0048_25_main;
         break;
     case P0048_03:
-        version_main = Init_P0048_03;
+        version_main = P0048_03_main;
         break;
     case P0048_25_alt:
         version_main = P0048_25_main_alt;

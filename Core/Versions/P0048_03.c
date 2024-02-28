@@ -15,26 +15,18 @@
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 03
 
-uint8_t GetMajorVersion_P0048_03()
+uint8_t P0048_03_GetMajorVersion()
 {
     return HS2_FW_VERSION_MAJOR;
 }
 
-uint8_t GetMinorVersion_P0048_03()
+uint8_t P0048_03_GetMinorVersion()
 {
     return HS2_FW_VERSION_MINOR;
 }
 
 // Add code from old HS2-Firmware here!
 
-void Init_P0048_03()
-{
-}
-
-void Loop_P0048_03()
-{
-}
-
-void Task_P0048_03()
+void P0048_03_main()
 {
 }
