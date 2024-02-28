@@ -1,5 +1,4 @@
 #include "main.h"
-#include "task_helper.h"
 #include <assert.h>
 #include <stddef.h>
 
@@ -16,7 +15,7 @@
 #include "P0053_02_old.h"
 #include "P0048_xx_alt.h"
 
-#define HS2_FW_VERSION 10
+#define HS2_FW_VERSION 0
 
 typedef enum Version_t_tag
 {
@@ -46,12 +45,9 @@ int main(void)
     HAL_Init();
     SystemClock_Config();
 
-    InitTaskHelper();
-
     SetVersion();
 
     init();
-    StartTask1(task);
 
     while (1)
     {
