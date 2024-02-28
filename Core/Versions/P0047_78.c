@@ -3,7 +3,7 @@
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
 #include "Hs2Boost100V.h"
-#include "SwitchXBit.h"
+#include "Hs2DipSwitsch.h"
 #include "Adc.h"
 #include "Rs232.h"
 

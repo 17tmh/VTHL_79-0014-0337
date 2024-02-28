@@ -1,7 +1,7 @@
 #include "TestProcedures.h"
 #include "Hs2DigitalOut.h"
 #include "Hs2DigitalIn.h"
-#include "SwitchXBit.h"
+#include "Hs2DipSwitsch.h"
 #include "stm32g0xx_hal.h"
 #include "Rs232.h"
 #include "Adc.h"
