@@ -5,14 +5,16 @@
 
 #include "TestProcedures.h"
 
+#include "P0053_02.h"
 #include "P0047_10.h"
 #include "P0047_33.h"
 #include "P0047_44.h"
 #include "P0047_55.h"
 #include "P0047_78.h"
 #include "P0047_89.h"
-#include "P0048_03.h"
 #include "P0048_25.h"
+#include "P0048_03.h"
+
 #include "P0048_xx_alt.h"
 
 #define HS2_FW_VERSION 11
@@ -57,18 +59,25 @@ static void SetVersion()
         version_main = TestProcedures_main;
         break;
     case P0053_02:
+        version_main = P0053_02_main;
         break;
     case P0047_10:
+        version_main = P0047_10_main;
         break;
     case P0047_33:
+        version_main = P0047_33_main;
         break;
     case P0047_44:
+        version_main = P0047_44_main;
         break;
     case P0047_55:
+        version_main = P0047_55_main;
         break;
     case P0047_78:
+        version_main = P0047_78_main;
         break;
     case P0047_89:
+        version_main = P0047_89_main;
         break;
     case P0048_25:
         version_main = P0048_25_main;
