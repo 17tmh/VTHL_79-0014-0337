@@ -45,7 +45,6 @@ int main(void)
     SystemClock_Config();
 
     SetVersion();
-
     version_main();
 
     assert(false);
