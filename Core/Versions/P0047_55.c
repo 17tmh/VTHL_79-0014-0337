@@ -30,10 +30,3 @@ void P0047_55_main()
 {
 }
 
-void Loop_P0047_55()
-{
-}
-
-void Task_P0047_55()
-{
-}

@@ -29,11 +29,3 @@ uint8_t P0047_89_GetMinorVersion()
 void P0047_89_main()
 {
 }
-
-void Loop_P0047_89()
-{
-}
-
-void Task_P0047_89()
-{
-}
