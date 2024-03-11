@@ -1,5 +1,3 @@
-
-
 #include "../16F877.h"
 
 #define uint8_t  int8
@@ -49,17 +47,6 @@
 #define mTIMER_CLR_TMR1RUN (ubTimerFlag &= ~0x02)
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
-
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimerBoostLimit = 80;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-
-uint8_t ubMcCycle;
-uint8_t ubMcState;
 
 #define MC_STATE_BASIC_UNLOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_UNLOCKED)
 #define MC_STATE_BASIC_LOCKED   ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
@@ -219,55 +206,6 @@ uint8_t ubMcState;
 
 #define MC_SIGNAL_OSC_START 40
 #define MC_SIGNAL_OSC_STOP  41
-
-static void McycleStateMachine(uint8_t ubSignal);
-static void McycleBasicStateMachine(uint8_t ubSignal);
-static void McyclePunchStateMachine(uint8_t ubSignal);
-static void McycleFormStateMachine(uint8_t ubSignal);
-static void McycleOszillate1Statemachine(uint8_t ubSignal);
-static void McycleOszillate2Statemachine(uint8_t ubSignal);
-static void McycleOszillate3Statemachine(uint8_t ubSignal);
-
-uint8_t ubParm_CMD0;
-uint8_t ubParm_res01;
-uint8_t ubParm_PARM0;
-uint8_t ubParm_res03;
-uint8_t ubParm_res04;
-uint8_t ubParm_SPC_DAT;
-uint8_t ubParm_MODE;
-uint8_t ubParm_FLAG0;
-
-uint8_t  ubParm_STATUS0;
-uint8_t  ubParm_STATUS1;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_UTREACHED;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint16_t uwParm_POS1;
-uint16_t uwParm_POS2;
-uint16_t uwParm_POS5;
-uint16_t uwParm_POS6;
-uint8_t  ubParm_TIME2;
-uint8_t  ubParm_PARM_BOOST;
-uint8_t  ubParm_PARM_OT1;
-uint8_t  ubParm_PARM_UT1;
-uint8_t  ubParm_PARM_OT2;
-uint8_t  ubParm_PARM_UT2;
-uint16_t uwParm_POS_OT;
-
-uint8_t ubDilSwitch;
-uint8_t ubDIN0_OLD;
-uint8_t ubHS2Flags = 0;
-
-uint8_t ubHS2Flags2 = 0;
-
-uint8_t  ubBoostCounter;
-uint8_t  ubBoostsIn2s;
-uint16_t uwNoBoostTime;
-uint8_t  ubQueuePrescale;
-uint8_t  ubBoostQueue[50];
-uint8_t  ubQueueIndex;
 
 #define HS2_MSG_INIT           0
 #define HS2_MSG_WAIT_REC       1
@@ -457,6 +395,60 @@ uint8_t  ubQueueIndex;
 #define mHS2_GET_STATUS0    (ubParm_STATUS0)
 #define mHS2_SET_STATUS1(x) (ubParm_STATUS1 = x)
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
+
+uint8_t  ubTimer0 = 0;
+uint8_t  ubTimerBoostLimit = 80;
+uint8_t  ubTimer1;
+uint16_t uwTimer2;
+uint16_t uwTimer3;
+uint16_t ubTimer1msPrescale;
+uint8_t  ubTimerFlag;
+uint8_t  ubMcCycle;
+uint8_t  ubMcState;
+uint8_t  ubParm_CMD0;
+uint8_t  ubParm_res01;
+uint8_t  ubParm_PARM0;
+uint8_t  ubParm_res03;
+uint8_t  ubParm_res04;
+uint8_t  ubParm_SPC_DAT;
+uint8_t  ubParm_MODE;
+uint8_t  ubParm_FLAG0;
+uint8_t  ubParm_STATUS0;
+uint8_t  ubParm_STATUS1;
+uint16_t uwParm_RAMPOS;
+uint8_t  ubParm_DIN0;
+uint8_t  ubParm_UTREACHED;
+uint8_t  ubParm_DOUT0;
+uint8_t  ubParm_BOOSTREQ;
+uint16_t uwParm_POS1;
+uint16_t uwParm_POS2;
+uint16_t uwParm_POS5;
+uint16_t uwParm_POS6;
+uint8_t  ubParm_TIME2;
+uint8_t  ubParm_PARM_BOOST;
+uint8_t  ubParm_PARM_OT1;
+uint8_t  ubParm_PARM_UT1;
+uint8_t  ubParm_PARM_OT2;
+uint8_t  ubParm_PARM_UT2;
+uint16_t uwParm_POS_OT;
+uint8_t  ubDilSwitch;
+uint8_t  ubDIN0_OLD;
+uint8_t  ubHS2Flags = 0;
+uint8_t  ubHS2Flags2 = 0;
+uint8_t  ubBoostCounter;
+uint8_t  ubBoostsIn2s;
+uint16_t uwNoBoostTime;
+uint8_t  ubQueuePrescale;
+uint8_t  ubBoostQueue[50];
+uint8_t  ubQueueIndex;
+
+static void McycleStateMachine(uint8_t ubSignal);
+static void McycleBasicStateMachine(uint8_t ubSignal);
+static void McyclePunchStateMachine(uint8_t ubSignal);
+static void McycleFormStateMachine(uint8_t ubSignal);
+static void McycleOszillate1Statemachine(uint8_t ubSignal);
+static void McycleOszillate2Statemachine(uint8_t ubSignal);
+static void McycleOszillate3Statemachine(uint8_t ubSignal);
 
 static void    Hs2InitVariables();
 static void    Hs2InitParameters();
