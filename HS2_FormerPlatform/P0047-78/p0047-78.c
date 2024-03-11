@@ -82,12 +82,6 @@
     ASY_FLAGS, 1;                                                                                  \
     Transmit active
 
-uint8_t ubComBuffer[5];
-uint8_t ubComCtrl;
-
-static uint8_t Asy232Init(uint8_t ubBaudrate);
-static void    Asy232ComHandler();
-
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
 #define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
 #define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)
@@ -102,53 +96,6 @@ static void    Asy232ComHandler();
 #define mTIMER_CLR_TMR1RUN (ubTimerFlag &= ~0x02)
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
-
-uint8_t  ubTimer0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-
-// ObjDir Start
-uint8_t  ubParm_CMD0;
-uint8_t  ubParm_res01;
-uint8_t  ubParm_PARM0;
-uint8_t  ubParm_res03;
-uint8_t  ubParm_res04;
-uint8_t  ubParm_SPC_DAT;
-uint8_t  ubParm_MODE;
-uint8_t  ubParm_FLAG0;
-uint8_t  ubParm_STATUS0;
-uint8_t  ubParm_STATUS1;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_UTREACHED;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint16_t uwParm_POS1;
-uint16_t uwParm_POS2;
-uint16_t uwParm_POS5;
-uint16_t uwParm_POS6;
-uint8_t  ubParm_TIME2;
-uint8_t  ubParm_PARM_BOOST;
-uint8_t  ubParm_PARM_OT1;
-uint8_t  ubParm_PARM_UT1;
-uint8_t  ubParm_PARM_OT2;
-uint8_t  ubParm_PARM_UT2;
-uint16_t uwParm_POS_OT;
-// ObjDir End
-
-uint8_t ubDIN0_OLD;
-uint8_t ubHS2Flags;
-
-uint8_t ubHS2Flags2 = 0;
-
-uint8_t  ubDilSwitch;
-uint16_t uwRS232Data;
-uint16_t uwRS232Checksum;
-uint8_t  ubHs2MsgHandlerUbState;
-uint8_t  ubHomeCounter;
 
 #define HS2_STATUS1_NOERR    0
 #define HS2_STATUS1_RX_CHK   1
@@ -327,24 +274,6 @@ uint8_t  ubHomeCounter;
 #define mHS2_GET_STATUS0    (ubParm_STATUS0)
 #define mHS2_SET_STATUS1(x) (ubParm_STATUS1 = x)
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
-
-static void    Hs2InitVariables();
-static void    Hs2InitParameters();
-static uint8_t Hs2MessageHandler(uint8_t);
-static void    Hs2GenerateBoosterSignal();
-static void    Hs2ReadDINs();
-static void    Hs2WriteDOUTs();
-static void    Hs2ReadAIN0();
-static uint8_t Hs2GetSignal();
-static uint8_t Hs2ParameterCheck();
-static void    Hs2ParmSet1();
-static void    Hs2ParmSet2();
-static void    Hs2ParmSet3();
-
-static void InitCpu();
-
-uint8_t ubMcCycle;
-uint8_t ubMcState;
 
 #define MC_STATE_BASIC_UNLOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_UNLOCKED)
 #define MC_STATE_BASIC_LOCKED   ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
@@ -545,9 +474,73 @@ static void McycleJogStateMachine(uint8_t ubSignal);
 #define HS2_CMD_JOG_ON    10
 #define HS2_CMD_JOG_OFF   11
 
-uint8_t ubHS2MsgHandlerState;
-uint8_t ubMsgCounter;
+uint8_t  ubComBuffer[5];
+uint8_t  ubComCtrl;
+uint8_t  ubTimer0;
+uint8_t  ubTimer1;
+uint16_t uwTimer2;
+uint16_t uwTimer3;
+uint16_t ubTimer1msPrescale;
+uint8_t  ubTimerFlag;
 
+// ObjDir Start
+uint8_t  ubParm_CMD0;
+uint8_t  ubParm_res01;
+uint8_t  ubParm_PARM0;
+uint8_t  ubParm_res03;
+uint8_t  ubParm_res04;
+uint8_t  ubParm_SPC_DAT;
+uint8_t  ubParm_MODE;
+uint8_t  ubParm_FLAG0;
+uint8_t  ubParm_STATUS0;
+uint8_t  ubParm_STATUS1;
+uint16_t uwParm_RAMPOS;
+uint8_t  ubParm_DIN0;
+uint8_t  ubParm_UTREACHED;
+uint8_t  ubParm_DOUT0;
+uint8_t  ubParm_BOOSTREQ;
+uint16_t uwParm_POS1;
+uint16_t uwParm_POS2;
+uint16_t uwParm_POS5;
+uint16_t uwParm_POS6;
+uint8_t  ubParm_TIME2;
+uint8_t  ubParm_PARM_BOOST;
+uint8_t  ubParm_PARM_OT1;
+uint8_t  ubParm_PARM_UT1;
+uint8_t  ubParm_PARM_OT2;
+uint8_t  ubParm_PARM_UT2;
+uint16_t uwParm_POS_OT;
+// ObjDir End
+
+uint8_t  ubDIN0_OLD;
+uint8_t  ubHS2Flags;
+uint8_t  ubHS2Flags2 = 0;
+uint8_t  ubDilSwitch;
+uint16_t uwRS232Data;
+uint16_t uwRS232Checksum;
+uint8_t  ubHs2MsgHandlerUbState;
+uint8_t  ubHomeCounter;
+uint8_t  ubMcCycle;
+uint8_t  ubMcState;
+uint8_t  ubHS2MsgHandlerState;
+uint8_t  ubMsgCounter;
+
+static uint8_t Asy232Init(uint8_t ubBaudrate);
+static void    Asy232ComHandler();
+static void    Hs2InitVariables();
+static void    Hs2InitParameters();
+static uint8_t Hs2MessageHandler(uint8_t);
+static void    Hs2GenerateBoosterSignal();
+static void    Hs2ReadDINs();
+static void    Hs2WriteDOUTs();
+static void    Hs2ReadAIN0();
+static uint8_t Hs2GetSignal();
+static uint8_t Hs2ParameterCheck();
+static void    Hs2ParmSet1();
+static void    Hs2ParmSet2();
+static void    Hs2ParmSet3();
+
+static void    InitCpu();
 static uint8_t Hs2MessageHandler(uint8_t ubSignal);
 
 static void    Selftest();
