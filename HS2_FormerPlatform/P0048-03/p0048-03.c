@@ -13,18 +13,12 @@
 //
 //
 //---------------------------------------------------------------------------
-// #define P16F877
-// #define full
 #define P16F628
-#define NODOUT4
 
-#ifdef P16F877
-#include "16F877.h"
-#endif
+#include "../16F628.h"
 
-#ifdef P16F628
-#include "16F628.h"
-#endif
+#define uint8_t  int8
+#define uint16_t int16
 
 #include "version.h"
 #include "timer.h"
@@ -42,19 +36,12 @@
 #reserve 0xEB : 0xF0
 #zero_ram // Alle Variablen werden NULL gesetzt
 
-void main(void)
+void main()
 {
-    int8 ubCount;
+    uint8_t ubCount;
 
-#ifdef P16F877
-    HwInitPic16f877(); // Initialisierung Pic 16F874
-#endif
-
-#ifdef P16F628
-    HwInitPic16f628(); // Initialisierung Pic 16F628
-#endif
-
-    HS2InitVariables();  // Vorbelegen
+    HwInitPic16f628();   // Initialisierung Pic 16F628
+    Hs2InitVariables();  // Vorbelegen
     Hs2ReadDINs();       // Dip-Switch lesen
     HS2InitParameters(); // Für Parameter muß MODE schon eingelesen sein
 

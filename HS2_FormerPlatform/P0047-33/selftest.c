@@ -10,10 +10,6 @@
  *********************************************************************
  */
 
-#define NO_SELFTEST_CODE                                                                           \
-    0 // 0 - keine Unterdrückung des Selftest code
-      // 1 - Untedrückung (CODE Größe für ICD Debug)
-
 //------------------------------------------------------------------
 //
 //  Funktion    : void Selftest( void )
@@ -24,7 +20,7 @@
 //
 //------------------------------------------------------------------
 
-void Selftest(void)
+static void Selftest()
 {
     while (1)
     {
@@ -32,40 +28,15 @@ void Selftest(void)
             break;
         if (SelftestDout014())
             break;
-#ifdef P16F874
 
         if (SelftestBoost23())
             break;
 
         if (SelftestDout235())
             break;
-#ifdef full
 
         if (SelftestDout67Ana0())
             break;
-#ifdef asy232
-        if (SelftestComRS232())
-            break;
-#endif
-#endif
-#endif
-#ifdef P16F877
-
-        if (SelftestBoost23())
-            break;
-
-        if (SelftestDout235())
-            break;
-#ifdef full
-
-        if (SelftestDout67Ana0())
-            break;
-#ifdef asy232
-        if (SelftestComRS232())
-            break;
-#endif
-#endif
-#endif
     }
     while (1)
     {
@@ -92,7 +63,7 @@ void Selftest(void)
                     ;
             }
             break;
-#ifdef P16F874
+
         case 3:
             if (SelftestBoost23())
             {
@@ -112,48 +83,7 @@ void Selftest(void)
                     ;
             }
             break;
-#ifdef full
-        case 5:
-            if (SelftestDout67Ana0())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
-            break;
-        case 6:
-            if (SelftestComRS232())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
-            break;
-#endif
-#endif
-#ifdef P16F877
-        case 3:
-            if (SelftestBoost23())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
 
-            break;
-        case 4:
-            if (SelftestDout235())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
-            break;
-#ifdef full
         case 5:
             if (SelftestDout67Ana0())
             {
@@ -172,8 +102,7 @@ void Selftest(void)
                     ;
             }
             break;
-#endif
-#endif
+
         default:
             break;
         }
@@ -182,7 +111,7 @@ void Selftest(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestBoost01( void )
+//  Funktion    : uint8_t SelftestBoost01( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -190,7 +119,7 @@ void Selftest(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestBoost01(void)
+static uint8_t SelftestBoost01()
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -258,7 +187,7 @@ int8 SelftestBoost01(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestBoost23( void )
+//  Funktion    : uint8_t SelftestBoost23( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -266,7 +195,7 @@ int8 SelftestBoost01(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestBoost23(void)
+static uint8_t SelftestBoost23()
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -334,7 +263,7 @@ int8 SelftestBoost23(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout014( void )
+//  Funktion    : uint8_t SelftestDout014( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -342,7 +271,7 @@ int8 SelftestBoost23(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestDout014(void)
+static uint8_t SelftestDout014()
 {
     if (DIN0 || DIN1 || DIN4)
     {
@@ -391,7 +320,7 @@ int8 SelftestDout014(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout235( void )
+//  Funktion    : uint8_t SelftestDout235( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -399,7 +328,7 @@ int8 SelftestDout014(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestDout235(void)
+static uint8_t SelftestDout235()
 {
     if (DIN2 || DIN3 || DIN5)
     {
@@ -447,7 +376,7 @@ int8 SelftestDout235(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout67( void )
+//  Funktion    : uint8_t SelftestDout67( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
@@ -455,7 +384,7 @@ int8 SelftestDout235(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestDout67Ana0(void)
+static uint8_t SelftestDout67Ana0()
 {
     DOUT6         = 0;
     DOUT7         = 0;
@@ -526,7 +455,7 @@ int8 SelftestDout67Ana0(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestComRS232( void )
+//  Funktion    : uint8_t SelftestComRS232( void )
 //  Parameter   : -
 //  Return      :   0 O.K.
 //                  1 Fehler
@@ -535,7 +464,7 @@ int8 SelftestDout67Ana0(void)
 //
 //------------------------------------------------------------------
 
-int8 SelftestComRS232(void)
+static uint8_t SelftestComRS232()
 {
     // Beginn init
     trisc6 = 0;    // PORT C6 = TXD

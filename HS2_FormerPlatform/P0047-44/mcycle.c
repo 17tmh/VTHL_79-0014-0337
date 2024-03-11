@@ -13,7 +13,7 @@
 //
 //---------------------------------------------------------------------------
 
-void McycleStateMachine(int8 ubSignal)
+static void McycleStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // Globale Signale
     {
@@ -61,7 +61,7 @@ void McycleStateMachine(int8 ubSignal)
 
     case MC_CYCLE_WHEEL: // WHEEL: WHEEL-Zyklus läuft
 
-        McycleWheelStatemachine(ubSignal);
+        McycleWheelStateMachine(ubSignal);
         break;
 
     case MC_CYCLE_JOG:
@@ -80,7 +80,7 @@ void McycleStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McycleBasicStateMachine( int8 ubSignal )
+//  Funktion    : void McycleBasicStateMachine( uint8_t ubSignal )
 //  Parameter   : -
 //  Return      : -
 //
@@ -88,7 +88,7 @@ void McycleStateMachine(int8 ubSignal)
 // aktiv ist.
 //
 //*********************************************************************
-void McycleBasicStateMachine(int8 ubSignal)
+static void McycleBasicStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // Globale Signale
     {
@@ -242,10 +242,10 @@ void McycleBasicStateMachine(int8 ubSignal)
                 if (uwParm_POS_OT == uwParm_POS1) // OT = POS1
                 {
                     // Stößel außerhalb des Fensters ?
-                    if (uwParm_RAMPOS >
-                            (uwParm_POS_OT + ((int16)ubParm_PARM_UT2 + (ubParm_PARM_UT2 >> 1))) ||
+                    if (uwParm_RAMPOS > (uwParm_POS_OT +
+                                         ((uint16_t)ubParm_PARM_UT2 + (ubParm_PARM_UT2 >> 1))) ||
                         uwParm_RAMPOS <
-                            (uwParm_POS_OT - ((int16)ubParm_PARM_OT2 + (ubParm_PARM_OT2 >> 1))))
+                            (uwParm_POS_OT - ((uint16_t)ubParm_PARM_OT2 + (ubParm_PARM_OT2 >> 1))))
                     {
                         // Ja: korrigieren !
                         mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
@@ -256,8 +256,8 @@ void McycleBasicStateMachine(int8 ubSignal)
                 if (uwParm_POS_OT == uwParm_POS2) // OT = POS2
                 {
                     // Stößel im Pos._Fenster ?
-                    if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_UT2 ||
-                        uwParm_RAMPOS < uwParm_POS_OT - (int16)ubParm_PARM_OT2)
+                    if (uwParm_RAMPOS > uwParm_POS_OT + (uint16_t)ubParm_PARM_UT2 ||
+                        uwParm_RAMPOS < uwParm_POS_OT - (uint16_t)ubParm_PARM_OT2)
                     {
                         // Nein: korrigieren !
                         mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
@@ -296,7 +296,7 @@ void McycleBasicStateMachine(int8 ubSignal)
 // 09.10.03/Bra
 //
 //*********************************************************************
-void McycleWheelStateMachine(int8 ubSignal)
+void McycleWheelStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // State-globale Signale ?
     {
@@ -362,7 +362,7 @@ void McycleWheelStateMachine(int8 ubSignal)
         }
 
         if (uwParm_RAMPOS >
-            uwParm_POS5 - (int16)ubParm_PARM_UT2) // UT erreicht ? UT2 !!! P0047-01/Bra
+            uwParm_POS5 - (uint16_t)ubParm_PARM_UT2) // UT erreicht ? UT2 !!! P0047-01/Bra
         {
             mHS2_SET_DOUT_UT;     // Signal setzen
             mHS2_CLR_DOUT_S_DOWN; // Spule langsam down abschalten
@@ -471,14 +471,14 @@ void McycleWheelStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McyclePunchStateMachine(  int8 ubSignal )
+//  Funktion    : void McyclePunchStateMachine(  uint8_t ubSignal )
 //  Parameter   : -
 //  Return      : -
 //
 // Diese State Machine läuft zur Bearbeitung eines PUNCH Zyklus.
 //
 //*********************************************************************
-void McyclePunchStateMachine(int8 ubSignal)
+static void McyclePunchStateMachine(uint8_t ubSignal)
 {
     switch (ubMcState)
     {
@@ -521,7 +521,7 @@ void McyclePunchStateMachine(int8 ubSignal)
 
     case MC_CYCLE_PUNCH_START1:
 
-        if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_OT1) // OT verlassen ?
+        if (uwParm_RAMPOS > uwParm_POS_OT + (uint16_t)ubParm_PARM_OT1) // OT verlassen ?
         {
             if (!mHS2_GET_FLAG0_HLTEST)
                 mHS2_SET_DOUT_F_UP;             // Spule Fast Up vorerregen
@@ -539,7 +539,7 @@ void McyclePunchStateMachine(int8 ubSignal)
         if (uwParm_RAMPOS > (uwParm_POS5 - ubParm_UTREACHED)) // UT tatsächlich ?
             mHS2_SET_DOUT_UT;                                 // Signal setzen
 
-        if (uwParm_RAMPOS > uwParm_POS5 - (int16)ubParm_PARM_UT1) // UT erreicht ?
+        if (uwParm_RAMPOS > uwParm_POS5 - (uint16_t)ubParm_PARM_UT1) // UT erreicht ?
         {
             mHS2_SET_DOUT_F_UP;   // P0047-03: Spule Fast Up ein (nochmal wegen HLTEST )
             mHS2_CLR_DOUT_F_DOWN; // Spule Fast Down stromlos
@@ -559,7 +559,7 @@ void McyclePunchStateMachine(int8 ubSignal)
         if (uwParm_RAMPOS > (uwParm_POS5 - ubParm_UTREACHED)) // UT tatsächlich ?
             mHS2_SET_DOUT_UT;                                 // Signal setzen
 
-        if (uwParm_RAMPOS < uwParm_POS5 - (int16)ubParm_PARM_UT1) // UT verlassen ?
+        if (uwParm_RAMPOS < uwParm_POS5 - (uint16_t)ubParm_PARM_UT1) // UT verlassen ?
         {
             if (!mHS2_GET_FLAG0_HLTEST)
                 mHS2_CLR_DOUT_F_UP; // Spule Fast Up stromlos
@@ -584,11 +584,12 @@ void McyclePunchStateMachine(int8 ubSignal)
         }
         if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
         {
-            mHS2_CLR_DOUT_DOWN_HP;      // Hochdruck jetzt sicher abschalten
-            mHS2_CLR_HS2_FLAG_PUNCHREQ; // Request Flag löschen
-            mHS2_SET_DOUT_READY;        // Ready ausgeben
-                                        // mHS2_SET_DOUT_UT;						// P0047-07:
-                                 // UT Überwachung deaktiviert
+            mHS2_CLR_DOUT_DOWN_HP;               // Hochdruck jetzt sicher abschalten
+            mHS2_CLR_HS2_FLAG_PUNCHREQ;          // Request Flag löschen
+            mHS2_SET_DOUT_READY;                 // Ready ausgeben
+                                                 // mHS2_SET_DOUT_UT;						//
+                                                 // P0047-07:
+                                                 // UT Überwachung deaktiviert
             mMC_SET_STATE(MC_STATE_PUNCH_READY); // Nächster Zustand
 
             // Ready wird ausgegeben, nun muß auch UT da gewesen sein !!!
@@ -680,7 +681,7 @@ void McyclePunchStateMachine(int8 ubSignal)
 // Diese State Machine läuft zur Bearbeitung eines FORM Zyklus.
 //
 //*********************************************************************
-void McycleFormStateMachine(int8 ubSignal)
+static void McycleFormStateMachine(uint8_t ubSignal)
 {
     switch (ubMcState)
     {
@@ -721,7 +722,7 @@ void McycleFormStateMachine(int8 ubSignal)
 
     case MC_CYCLE_FORM_START1:
 
-        if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_OT2) // OT verlassen ?
+        if (uwParm_RAMPOS > uwParm_POS_OT + (uint16_t)ubParm_PARM_OT2) // OT verlassen ?
         {
             mMC_SET_STATE(MC_STATE_FORM_DOWN); // Nächster Zustand
         }
@@ -735,12 +736,12 @@ void McycleFormStateMachine(int8 ubSignal)
     case MC_CYCLE_FORM_DOWN:
 
         if (uwParm_RAMPOS >
-            uwParm_POS5 - (int16)ubParm_PARM_UT2) // UT erreicht ? UT2 !!! P0047-01/Bra
+            uwParm_POS5 - (uint16_t)ubParm_PARM_UT2) // UT erreicht ? UT2 !!! P0047-01/Bra
         {
             mHS2_SET_DOUT_UT;                     // Signal setzen
             mHS2_CLR_DOUT_S_DOWN;                 // Spule langsam down abschalten
             mHS2_SET_BOOSTREQ_3;                  // Spule langsam up 4ms schnellerregen
-            uwTimer2 = (int16)ubParm_TIME2;       // Wartezeit im UT setzen
+            uwTimer2 = (uint16_t)ubParm_TIME2;    // Wartezeit im UT setzen
             mTIMER_SET_TMR2RUN;                   // Timer starten
             mMC_SET_STATE(MC_STATE_FORM_UT_WAIT); // Nächster Zustand
         }
@@ -766,7 +767,7 @@ void McycleFormStateMachine(int8 ubSignal)
 
     case MC_CYCLE_FORM_UT:
 
-        if (uwParm_RAMPOS < uwParm_POS5 - (int16)ubParm_PARM_UT2) // UT verlassen ?
+        if (uwParm_RAMPOS < uwParm_POS5 - (uint16_t)ubParm_PARM_UT2) // UT verlassen ?
         {
             mMC_SET_STATE(MC_STATE_FORM_UP); // Ja nächster Zustand
         }
@@ -863,7 +864,7 @@ void McycleFormStateMachine(int8 ubSignal)
 // Diese State Machine läuft zur Bearbeitung des Referenzfahrens
 //
 //*********************************************************************
-void McycleHomeStateMachine(int8 ubSignal)
+static void McycleHomeStateMachine(uint8_t ubSignal)
 {
     switch (ubMcState)
     {
@@ -966,7 +967,7 @@ void McycleHomeStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McycleSeekStateMachine( int8 ubSignal )
+//  Funktion    : void McycleSeekStateMachine( uint8_t ubSignal )
 //  Parameter   : Signal
 //  Return      : -
 //  Aktion      : SEEK kommando ausführen
@@ -974,9 +975,9 @@ void McycleHomeStateMachine(int8 ubSignal)
 //  OT Controlle + Korrektur
 //
 //*********************************************************************
-void McycleSeekStateMachine(int8 ubSignal)
+static void McycleSeekStateMachine(uint8_t ubSignal)
 {
-    // int8 ubOffset = 0;                      // Offset ist Richtungsabhängig !
+    // uint8_t ubOffset = 0;                      // Offset ist Richtungsabhängig !
 
     if (!mHS2_GET_FLAG0_PARMOK) // Parameter o.k. ?
     {
@@ -1050,11 +1051,11 @@ void McycleSeekStateMachine(int8 ubSignal)
 
     case MC_CYCLE_SEEK_DOWN:
 
-        if (uwParm_RAMPOS > (uwParm_POS_OT - (int16)ubParm_PARM_UT2)) // Stössel unterhalb oberer
-        {                                                             // Grenze?
-            mHS2_CLR_DOUT_S_DOWN;                                     // Spule Slow Down Stromlos
-            mHS2_SET_BOOSTREQ_3;                                      // Boost Puls auf Slow-UP
-            mMC_SET_STATE(MC_STATE_SEEK_END);                         // Fertig ! P0047-01/Bra
+        if (uwParm_RAMPOS > (uwParm_POS_OT - (uint16_t)ubParm_PARM_UT2)) // Stössel unterhalb oberer
+        {                                                                // Grenze?
+            mHS2_CLR_DOUT_S_DOWN;                                        // Spule Slow Down Stromlos
+            mHS2_SET_BOOSTREQ_3;                                         // Boost Puls auf Slow-UP
+            mMC_SET_STATE(MC_STATE_SEEK_END);                            // Fertig ! P0047-01/Bra
         }
         if (!mTIMER_GET_TMR3RUN) // Timeout?
         {
@@ -1065,11 +1066,11 @@ void McycleSeekStateMachine(int8 ubSignal)
 
     case MC_CYCLE_SEEK_UP:
 
-        if (uwParm_RAMPOS < (uwParm_POS_OT + (int16)ubParm_PARM_OT2)) // Stössel oberhalb unterer
-        {                                                             // Grenze?
-            mHS2_CLR_DOUT_S_UP;                                       // Spule Slow Up Stromlos
-            mHS2_SET_BOOSTREQ_2;                                      // Boost Puls auf Slow-DOWN
-            mMC_SET_STATE(MC_STATE_SEEK_END);                         // Fertig ! P0047-01/Bra
+        if (uwParm_RAMPOS < (uwParm_POS_OT + (uint16_t)ubParm_PARM_OT2)) // Stössel oberhalb unterer
+        {                                                                // Grenze?
+            mHS2_CLR_DOUT_S_UP;                                          // Spule Slow Up Stromlos
+            mHS2_SET_BOOSTREQ_2;                                         // Boost Puls auf Slow-DOWN
+            mMC_SET_STATE(MC_STATE_SEEK_END);                            // Fertig ! P0047-01/Bra
         }
         if (!mTIMER_GET_TMR3RUN) // Timeout?
         {
@@ -1124,7 +1125,7 @@ void McycleSeekStateMachine(int8 ubSignal)
 // Diese State Machine läuft zum Joggen.
 //
 //*********************************************************************
-void McycleJogStateMachine(int8 ubSignal)
+static void McycleJogStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // Globale Signale
     {

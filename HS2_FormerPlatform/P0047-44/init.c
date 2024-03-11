@@ -9,7 +9,7 @@
  *
  *********************************************************************
  */
-void HwInitPic16f874(void)
+static void HwInitPic16f874()
 {
     output_d(0x08);
     output_b(0x00);

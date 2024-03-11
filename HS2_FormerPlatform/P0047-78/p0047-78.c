@@ -35,7 +35,10 @@
 //            Neues Kommando Seekpos5
 //---------------------------------------------------------------------------
 
-#include "16F877.h"
+#include "../16F877.h"
+
+#define uint8_t  int8
+#define uint16_t int16
 
 #include "version.h"
 
@@ -51,19 +54,12 @@
 #include "timer.c"
 #include "hs2.c"
 #include "mcycle.c"
-#include "HS2FANUC.C"
+#include "hs2fanuc.c"
 #include "init.c"
 #include "selftest.c"
 
 #fuses HS, NOWDT, PROTECT, PUT, NOBROWNOUT, NOLVP
 #use delay(clock = 20000000) // Erlaubt Verwendung von delay()-Funktion
-
-// 16F874: 0x6D, 0xEB-0xF0,  0x16D, 0x18E-0x18F, 0x1EB-0x1F0	CODE: 0x0EE0-0x0FFF
-//    #reserve 0x6D               // PIC16F874
-//    #reserve 0xEB:0xF0          // PIC16F874
-//    #reserve 0x16D              // PIC16F874
-//    #reserve 0x18E:0x18F        // PIC16F874
-//    #reserve 0x1EB:0x1F0        // PIC16F874
 
 // 16F877: 0x70, 0xF0, 0x170, 0x18E-0x18F, 0x1EB-0x1F0          CODE: 0x1F00-0x1FFF
 #reserve 0x70          // PIC16F877
@@ -72,9 +68,9 @@
 #reserve 0x18E : 0x18F // PIC16F877
 #reserve 0x1EB : 0x1F0 // PIC16F877
 
-void main(void)
+void main()
 {
-    int8 ubSignal;
+    uint8_t ubSignal;
     ubHomeCounter = 0;
     ubMsgCounter  = 0;
 
@@ -82,15 +78,15 @@ void main(void)
 
 WarmStart:
     HwInitPic16f877();                 // Initialisierung Pic
-    HS2InitVariables();                // Vorbelegen
-    Asy232init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
+    Hs2InitVariables();                // Vorbelegen
+    Asy232Init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
     Hs2ReadDINs();                     // Dip-Switch lesen
 
     if (ubParm_MODE == 0x0F) // Selbsttest ?
         Selftest();          // Aufruf Selbsttest Funktion
 
     HS2InitParameters();                    // Für Parameter muß MODE schon eingelesen sein
-    HS2MessageHandler(HS2_MSG_SIGNAL_INIT); // Messagehandler Initialisieren
+    Hs2MessageHandler(HS2_MSG_SIGNAL_INIT); // Messagehandler Initialisieren
     // mHS2_SET_DOUT_NOERROR;                       // Bis jetzt kein Fehler ...; P0047-70
 
     // Lebenszeichen
@@ -109,9 +105,6 @@ WarmStart:
 
     while (1) // Endlosschleife
     {
-        // if ( ! mHS2_GET_DIN_RUN )					// RUN von PLC ?    P0047-70
-        //     goto WarmStart;
-
         ubDIN0_OLD = ubParm_DIN0; // Vorgeschichte für Flankenerkennung
         Hs2ReadDINs();            // Digitale Eingänge lesen
         Hs2ReadAIN0();            // Analogwert lesen

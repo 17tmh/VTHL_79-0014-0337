@@ -10,12 +10,8 @@
  *********************************************************************
  */
 
-#define BERO
-#define POTI
-
 #ORG 0x1000
-
-void McycleStateMachine(int8 ubSignal)
+void McycleStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // Globale Signale
     {
@@ -93,7 +89,7 @@ void McycleStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McycleBasicStateMachine( int8 ubSignal )
+//  Funktion    : void McycleBasicStateMachine( uint8_t ubSignal )
 //  Parameter   : -
 //  Return      : -
 //
@@ -102,15 +98,10 @@ void McycleStateMachine(int8 ubSignal)
 //
 //*********************************************************************
 
-#ifdef F877
-
 #ORG 0x1000
-
-#endif
-
-void McycleBasicStateMachine(int8 ubSignal)
+void McycleBasicStateMachine(uint8_t ubSignal)
 {
-    int8 ubTmp1, ubTmp2;
+    uint8_t ubTmp1, ubTmp2;
 
     switch (ubSignal) // Globale Signale
     {
@@ -251,8 +242,8 @@ void McycleBasicStateMachine(int8 ubSignal)
                 }
                 ubTmp1 = ubParm_PARM_OT2 + (ubParm_PARM_OT2 >> 1);
                 ubTmp2 = ubParm_PARM_UT2 + (ubParm_PARM_UT2 >> 1);
-                if ((uwParm_RAMPOS <= (uwParm_POS_OT - (int16)ubTmp2)) ||
-                    (uwParm_RAMPOS >= (uwParm_POS_OT + (int16)ubTmp1)))
+                if ((uwParm_RAMPOS <= (uwParm_POS_OT - (uint16_t)ubTmp2)) ||
+                    (uwParm_RAMPOS >= (uwParm_POS_OT + (uint16_t)ubTmp1)))
                 {
                     mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
                 }
@@ -293,7 +284,7 @@ void McycleBasicStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McyclePunchStateMachine(  int8 ubSignal )
+//  Funktion    : void McyclePunchStateMachine(  uint8_t ubSignal )
 //  Parameter   : -
 //  Return      : -
 //
@@ -301,17 +292,11 @@ void McycleBasicStateMachine(int8 ubSignal)
 //
 //*********************************************************************
 
-#ifdef F877
-
 #ORG 0x1000
-
-#endif
-
-void McyclePunchStateMachine(int8 ubSignal)
+void McyclePunchStateMachine(uint8_t ubSignal)
 {
-    static int8 ubBoostTimeOld = 0;
+    static uint8_t ubBoostTimeOld = 0;
 
-#ifdef poti
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
     {
         switch (ubMcState)
@@ -353,7 +338,7 @@ void McyclePunchStateMachine(int8 ubSignal)
 
         case MC_CYCLE_PUNCH_START1:
 
-            if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_OT1) // OT verlassen ?
+            if (uwParm_RAMPOS > uwParm_POS_OT + (uint16_t)ubParm_PARM_OT1) // OT verlassen ?
             {
                 mHS2_SET_DOUT_F_UP;                 // Spule Fast Up vorerregen
                 mMC_SET_STATE(MC_STATE_PUNCH_DOWN); // Ja => weiter
@@ -369,7 +354,7 @@ void McyclePunchStateMachine(int8 ubSignal)
 
             // Signal setzen
 
-            if (uwParm_RAMPOS > uwParm_POS5 - (int16)ubParm_PARM_UT1) // UT erreicht ?
+            if (uwParm_RAMPOS > uwParm_POS5 - (uint16_t)ubParm_PARM_UT1) // UT erreicht ?
             {
                 mHS2_SET_DOUT_UT;                 // Signal setzen
                 mHS2_CLR_DOUT_F_DOWN;             // Spule Fast Down stromlos
@@ -389,7 +374,7 @@ void McyclePunchStateMachine(int8 ubSignal)
 
             if (!mTIMER_GET_TMR2RUN)
             {
-                if (uwParm_RAMPOS < uwParm_POS5 - (int16)ubParm_PARM_UT1) // UT verlassen ?
+                if (uwParm_RAMPOS < uwParm_POS5 - (uint16_t)ubParm_PARM_UT1) // UT verlassen ?
                 {
                     mMC_SET_STATE(MC_STATE_PUNCH_UP); // Nächster Zustand
                 }
@@ -515,9 +500,6 @@ void McyclePunchStateMachine(int8 ubSignal)
 
         return;
     }
-#endif
-
-#ifdef BERO
 
     if (mHS2_GET_HS2_FLAG_ECO_BERO)
     {
@@ -687,8 +669,6 @@ void McyclePunchStateMachine(int8 ubSignal)
 
         return;
     }
-
-#endif
 }
 
 //*********************************************************************
@@ -701,17 +681,10 @@ void McyclePunchStateMachine(int8 ubSignal)
 //
 //*********************************************************************
 
-#ifdef F877
-
 #ORG 0x1000
-
-#endif
-
-void McycleFormStateMachine(int8 ubSignal)
+void McycleFormStateMachine(uint8_t ubSignal)
 {
-    static int8 ubBoostTimeOld = 0;
-
-#ifdef POTI
+    static uint8_t ubBoostTimeOld = 0;
 
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
     {
@@ -748,7 +721,7 @@ void McycleFormStateMachine(int8 ubSignal)
 
         case MC_CYCLE_FORM_DOWN:
 
-            if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_UT1) // OT verlassen
+            if (uwParm_RAMPOS > uwParm_POS_OT + (uint16_t)ubParm_PARM_UT1) // OT verlassen
             {
                 mMC_SET_STATE(MC_STATE_FORM_UT); // In UT warten
             }
@@ -897,9 +870,7 @@ void McycleFormStateMachine(int8 ubSignal)
         }
         return;
     }
-#endif
 
-#ifdef BERO
     if (mHS2_GET_HS2_FLAG_ECO_BERO)
     {
         switch (ubMcState)
@@ -1039,7 +1010,6 @@ void McycleFormStateMachine(int8 ubSignal)
         }
         return;
     }
-#endif
 }
 
 //*********************************************************************
@@ -1052,15 +1022,9 @@ void McycleFormStateMachine(int8 ubSignal)
 //
 //*********************************************************************
 
-#ifdef F877
-
 #SEPARATE
-
-#endif
-
-void McycleHomeStateMachine(int8 ubSignal)
+void McycleHomeStateMachine(uint8_t ubSignal)
 {
-#ifdef poti
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
     {
         switch (ubMcState)
@@ -1146,9 +1110,6 @@ void McycleHomeStateMachine(int8 ubSignal)
         }
         return;
     }
-#endif
-
-#ifdef BERO
 
     if (mHS2_GET_HS2_FLAG_ECO_BERO)
     {
@@ -1255,12 +1216,11 @@ void McycleHomeStateMachine(int8 ubSignal)
         }
         return;
     }
-#endif
 }
 
 //*********************************************************************
 //
-//  Funktion    : void McycleSeekStateMachine( int8 ubSignal )
+//  Funktion    : void McycleSeekStateMachine( uint8_t ubSignal )
 //  Parameter   : Signal
 //  Return      : -
 //  Aktion      : SEEK kommando ausführen
@@ -1269,16 +1229,11 @@ void McycleHomeStateMachine(int8 ubSignal)
 //
 //*********************************************************************
 
-#ifdef F877
-
 #SEPARATE
-
-#endif
-
-void McycleSeekStateMachine(int8 ubSignal)
+void McycleSeekStateMachine(uint8_t ubSignal)
 {
-    static int8 ubCounter = 0;
-    int8        ubTmp;
+    static uint8_t ubCounter = 0;
+    uint8_t        ubTmp;
 
     ubTmp = 0;
 
@@ -1357,9 +1312,9 @@ void McycleSeekStateMachine(int8 ubSignal)
         if (1) // ! mTIMER_GET_TMR2RUN )
         {
             ubTmp = ubParm_PARM_UT2 - (ubParm_PARM_UT2 >> 2);
-            if (uwParm_RAMPOS > (uwParm_POS_OT - (int16)ubTmp)) // Stössel unterhalb oberer
-            {                                                   // Grenze?
-                mHS2_CLR_DOUT_F_DOWN;                           // Spule Slow Down Stromlos
+            if (uwParm_RAMPOS > (uwParm_POS_OT - (uint16_t)ubTmp)) // Stössel unterhalb oberer
+            {                                                      // Grenze?
+                mHS2_CLR_DOUT_F_DOWN;                              // Spule Slow Down Stromlos
                 mHS2_CLR_DOUT_F_UP;               // Spule Slow Up war bereits voreeregt
                 mHS2_SET_BOOSTREQ_1;              // Boost Puls auf Fast-UP
                 uwTimer2 = 4;                     // TIMER vorbelegen 4 ms
@@ -1384,9 +1339,9 @@ void McycleSeekStateMachine(int8 ubSignal)
         if (1) // ! mTIMER_GET_TMR2RUN )
         {
             ubTmp = ubParm_PARM_OT2 - (ubParm_PARM_OT2 >> 2);
-            if (uwParm_RAMPOS < (uwParm_POS_OT + (int16)ubTmp)) // Stössel oberhalb unterer
-            {                                                   // Grenze?
-                mHS2_CLR_DOUT_F_UP;                             // Spule Fast Up Stromlos
+            if (uwParm_RAMPOS < (uwParm_POS_OT + (uint16_t)ubTmp)) // Stössel oberhalb unterer
+            {                                                      // Grenze?
+                mHS2_CLR_DOUT_F_UP;                                // Spule Fast Up Stromlos
                 mHS2_CLR_DOUT_F_DOWN;             // Spule Fast Dn war bereits voreeregt
                 mHS2_SET_BOOSTREQ_0;              // Boost Puls auf Fast-DOWN
                 uwTimer2 = 4;                     // TIMER vorbelegen 4 ms
@@ -1415,8 +1370,8 @@ void McycleSeekStateMachine(int8 ubSignal)
 
         if (!mTIMER_GET_TMR2RUN)
         {
-            if ((uwParm_RAMPOS > (uwParm_POS_OT - (int16)ubParm_PARM_OT2)) &&
-                (uwParm_RAMPOS < (uwParm_POS_OT + (int16)ubParm_PARM_UT2)))
+            if ((uwParm_RAMPOS > (uwParm_POS_OT - (uint16_t)ubParm_PARM_OT2)) &&
+                (uwParm_RAMPOS < (uwParm_POS_OT + (uint16_t)ubParm_PARM_UT2)))
             {
                 ubCounter = 0;
                 mHS2_SET_STATUS1(HS2_STATUS1_SEEK_OK); // Status
@@ -1470,13 +1425,8 @@ void McycleSeekStateMachine(int8 ubSignal)
 //
 //*********************************************************************
 
-#ifdef F877
-
 #SEPARATE
-
-#endif
-
-void McycleJogStateMachine(int8 ubSignal)
+void McycleJogStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // Globale Signale
     {

@@ -9,9 +9,8 @@
  *
  *********************************************************************
  */
-#ifdef P16F628
 
-void HwInitPic16f628(void)
+void HwInitPic16f628()
 {
     output_b(0x08);
     setup_counters(RTCC_INTERNAL, RTCC_DIV_0);
@@ -26,34 +25,5 @@ void HwInitPic16f628(void)
     enable_interrupts(GLOBAL);
     enable_interrupts(INT_TIMER0);
 }
-
-#endif
-
-#ifdef P16F877
-
-void HwInitPic16f877(void)
-{
-    output_d(0x08);
-    output_b(0x00);
-    setup_counters(RTCC_INTERNAL, RTCC_DIV_4);
-    port_b_pullups(0);
-
-    set_tris_a(0xFF);
-    set_tris_b(0xC0);
-    set_tris_c(0xFF);
-    set_tris_d(0x00);
-    set_tris_e(0x07);
-#ifdef full
-    ADCON1 = 0x85; // mit AD/Wandler
-    ADCON0 = 0x81; // Hier keine Verwendung
-#else
-    ADCON1 = 0x06; // Eingänge alle DIN's
-#endif
-    set_timer0(12);
-    enable_interrupts(GLOBAL);
-    enable_interrupts(INT_TIMER0);
-}
-
-#endif
 
 //----------------------- Ende: INIT.C ----------------------------------------

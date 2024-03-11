@@ -65,20 +65,15 @@
 
 //------------ Variablen -------------------------------------------------
 
-int8 ubComBuffer[ASY232_PROT_LENGTH]; // Gleichzeitig RX- und TX-Buffer
-int8 ubComCtrl;                       // Bit[3..0] = Buffer Pointer
-                                      // Bit 4     = RX mode
-                                      // Bit 5     = TX mode
-                                      // Bit 6     = ERROR Flag
+uint8_t ubComBuffer[ASY232_PROT_LENGTH]; // Gleichzeitig RX- und TX-Buffer
+uint8_t ubComCtrl;                       // Bit[3..0] = Buffer Pointer
+                                         // Bit 4     = RX mode
+                                         // Bit 5     = TX mode
+                                         // Bit 6     = ERROR Flag
 
 //------------ Prototypen ------------------------------------------------
 
-int8 Asy232Init(int8 ubBaudrate);
-int8 Asy232ComHandler(void);
-
-// int8 Asy232getRXstatus( void );
-// int8 Asy232rxByte( int8 * ubRXbyte );
-// int8 Asy232rx4Byte( int8 * ubBuffer );
-// int8 Asy232txBytes( int8 * ubRXstring, int8 ublength );
+static uint8_t Asy232Init(uint8_t ubBaudrate);
+static uint8_t Asy232ComHandler();
 
 //------------------- Ende: ASY232.H -------------------------------------

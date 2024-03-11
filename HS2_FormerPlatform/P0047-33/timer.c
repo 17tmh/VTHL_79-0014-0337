@@ -29,11 +29,12 @@
 #int_timer0
 void timer0_isr()
 {
-    int8 ubIndex;
+    uint8_t ubIndex;
 
     set_timer0(0x12); // Reload Wert
+
+    // 2024-02-26 This next line is actually not necessary!
     // enable_interrupts( INT_TIMER0 );    // Und INT wieder freigeben
-    // Hs2ReadAIN0();                    // Analogwert lesen
 
     if (mTIMER_GET_TMR0RUN) // 1. Kurzzeit-Timer
     {

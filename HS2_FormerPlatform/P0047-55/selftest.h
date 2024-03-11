@@ -19,18 +19,18 @@
 // ERRORCODES COM RS232
 
 #ORG 0x1800
-void Selftest(void);
+static void Selftest();
 #ORG 0x1800
-int8 SelftestBoost01(void);
+static uint8_t SelftestBoost01();
 #ORG 0x1800
-int8 SelftestBoost23(void);
+static uint8_t SelftestBoost23();
 #ORG 0x1800
-int8 SelftestDout014(void);
+static uint8_t SelftestDout014();
 #ORG 0x1800
-int8 SelftestDout235(void);
+static uint8_t SelftestDout235();
 #ORG 0x1800
-int8 SelftestDout67Ana0(void);
+static uint8_t SelftestDout67Ana0();
 #ORG 0x1800
-int8 SelftestComRS232(void);
+static uint8_t SelftestComRS232();
 
 /*------------------------------ Ende: SELFTEST.H -------------------------------------*/

@@ -15,6 +15,24 @@
   - `+Y=9`: Optimization level x (0-9) (In docs: `+Yx`, 0=Low, 9=High)
   - `+EA`: Show all error messages and all warnings
 
+## MPLAB IDE v8.92
+
+- Start Program
+- Create and build project
+  - Project -> Project Wizard
+  - Device = PIC16F877
+  - Check "Show all installed toolsuits"
+  - Select Active Toolsuite = CCS C Compiler ...
+  - Check the executable location
+  - Create Project File in code directory
+  - Add the main source file (now or later)
+  - Build with button "Build All"
+- Flash
+  - Make Sure Microchip MPLAB ICD 2 is connected
+  - Programmer -> Select Programmer -> MPLAB ICD 2
+  - Click Red/Blue button "Reset and connect to ICD"
+  - Afterwards, use buttons to the left for erasing/flashing etc.
+
 ## Result
 
 - hex-files (alt vom Netz bzw. neu erzeugt) **sind alle binär-identisch**!

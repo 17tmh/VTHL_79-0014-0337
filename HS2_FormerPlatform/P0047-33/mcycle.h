@@ -9,8 +9,8 @@
  *
  *********************************************************************
  */
-int8 ubMcCycle; // Vorunterscheidung des Zyklus : BASIC, PUNCH, FORM
-int8 ubMcState; // Ablauf innerhalb des Zyklus
+uint8_t ubMcCycle; // Vorunterscheidung des Zyklus : BASIC, PUNCH, FORM
+uint8_t ubMcState; // Ablauf innerhalb des Zyklus
 
 #define MC_STATE_BASIC_UNLOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_UNLOCKED)
 #define MC_STATE_BASIC_LOCKED   ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
@@ -74,6 +74,7 @@ int8 ubMcState; // Ablauf innerhalb des Zyklus
 #define MC_STATE_OSC3_END     ((MC_CYCLE_OSC3 << 8) | MC_CYCLE_OSC3_END)
 #define MC_STATE_OSC3_TIMEOUT ((MC_CYCLE_OSC3 << 8) | MC_CYCLE_OSC3_TIMEOUT)
 
+// This 2-line-macro is very risky!
 #define mMC_SET_STATE(x)                                                                           \
     ubMcCycle = (x >> 8);                                                                          \
     ubMcState = (x & 0x0FF);
@@ -171,15 +172,15 @@ int8 ubMcState; // Ablauf innerhalb des Zyklus
 #define MC_SIGNAL_OSC_START 40
 #define MC_SIGNAL_OSC_STOP  41
 
-void McycleStateMachine(int8 ubSignal);      // Nur diese Funktion wird von main aufgerufen
-void McycleBasicStateMachine(int8 ubSignal); // Grundzustand
-void McyclePunchStateMachine(int8 ubSignal); // Stanzhub
-void McycleFormStateMachine(int8 ubSignal);  // Umformhub
-void McycleHomeStateMachine(int8 ubSignal);  // Home
-void McycleSeekStateMachine(int8 ubSignal);  // Position anfahren
-void McycleJogStateMachine(int8 ubSignal);   // Joggen
-void McycleOszillate1Statemachine(int8 ubSignal);
-void McycleOszillate2Statemachine(int8 ubSignal);
-void McycleOszillate3Statemachine(int8 ubSignal);
+static void McycleStateMachine(uint8_t ubSignal); // Nur diese Funktion wird von main aufgerufen
+static void McycleBasicStateMachine(uint8_t ubSignal); // Grundzustand
+static void McyclePunchStateMachine(uint8_t ubSignal); // Stanzhub
+static void McycleFormStateMachine(uint8_t ubSignal);  // Umformhub
+static void McycleHomeStateMachine(uint8_t ubSignal);  // Home
+static void McycleSeekStateMachine(uint8_t ubSignal);  // Position anfahren
+static void McycleJogStateMachine(uint8_t ubSignal);   // Joggen
+void        McycleOszillate1Statemachine(uint8_t ubSignal);
+void        McycleOszillate2Statemachine(uint8_t ubSignal);
+void        McycleOszillate3Statemachine(uint8_t ubSignal);
 
 /******************* Ende: MCYCLE.H *********************************************************/

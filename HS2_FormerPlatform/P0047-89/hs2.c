@@ -10,20 +10,6 @@
  *********************************************************************
  */
 
-// #fuses HS,NOWDT,NOPROTECT                   // Fuses o.k. ? Für Seriencode: PROTECT !
-// #use delay(clock=20000000)
-
-//
-
-// #ifdef  CCS_PIC_C
-// #define HLTYPE_LITTLE_ENDIAN 1              // Variablen: Low-High Byte Folge
-// #endif
-
-//
-
-//
-//
-
 //*********************************************************************
 //
 //  Funktion    : void InitVariables( void)
@@ -33,10 +19,10 @@
 //  Initialisierung der Variablen.
 //
 //*********************************************************************
-void HS2InitVariables()
+static void Hs2InitVariables()
 {
-    int8* ubPtr;
-    int8  ubCnt;
+    uint8_t* ubPtr;
+    uint8_t  ubCnt;
 
     ubMcCycle = MC_CYCLE_BASIC; // MCYCLE Variablen Init
     ubMcState = MC_CYCLE_BASIC_LOCKED;
@@ -82,25 +68,25 @@ void HS2InitParameters()
     {
     case HS2_MODE_0: // Nichts
 
-        HS2ParmSet1();           // Parametersatz Nr. 1
+        Hs2ParmSet1();           // Parametersatz Nr. 1
         mHS2_CLR_ENABLE_BOOSTER; // Hier AUS-geschaltet - default mode
         break;
 
     case HS2_MODE_1: // Nichts
 
-        HS2ParmSet1();           // Parametersatz Nr. 1
+        Hs2ParmSet1();           // Parametersatz Nr. 1
         mHS2_CLR_ENABLE_BOOSTER; // Hier AUS-geschaltet - default mode
         break;
 
     case HS2_MODE_2: // HKE mit Niederhalter
 
-        HS2ParmSet2();           // Parametersatz Nr. 2
+        Hs2ParmSet2();           // Parametersatz Nr. 2
         mHS2_SET_ENABLE_BOOSTER; // Hier EIN-geschaltet - default mode
         break;
 
     case HS2_MODE_3: // HKE mit Niederhalter ohne RS232 NH - L2 wird bestromt, wenn X1 - 8 High
 
-        HS2ParmSet2();           // Parametersatz Nr. 2
+        Hs2ParmSet2();           // Parametersatz Nr. 2
         mHS2_SET_FLAG0_PARMOK;   // Parameter o.k.
         mHS2_SET_ENABLE_BOOSTER; // Hier EIN-geschaltet - default mode
         break;
@@ -108,27 +94,27 @@ void HS2InitParameters()
     case HS2_MODE_4: // HKE mit Niederhalter ohne RS232 NH - L1 - L2 stromlos wenn High - Low Flanke
                      // X1 - 8
 
-        HS2ParmSet2();           // Parametersatz Nr. 2
+        Hs2ParmSet2();           // Parametersatz Nr. 2
         mHS2_SET_FLAG0_PARMOK;   // Parameter o.k.
         mHS2_SET_ENABLE_BOOSTER; // Hier EIN-geschaltet - default mode
         break;
 
     case HS2_MODE_5: // Wie Mode 3 jedoch ohne Hd Abschaltung NH mit verl. UT
 
-        HS2ParmSet2();           // Parametersatz Nr. 2
+        Hs2ParmSet2();           // Parametersatz Nr. 2
         mHS2_SET_FLAG0_PARMOK;   // Parameter o.k.
         mHS2_SET_ENABLE_BOOSTER; // Hier EIN-geschaltet - default mode
         break;
 
     case HS2_MODE_14: // HKL NG10, 20to Zylinder, 100 mm Poti
 
-        HS2ParmSet1();           // Parametersatz Nr. 1
+        Hs2ParmSet1();           // Parametersatz Nr. 1
         mHS2_CLR_ENABLE_BOOSTER; // Hier AUS-geschaltet - default mode
         break;
 
     default:
 
-        HS2ParmSet1();           // Parametersatz Nr. 1
+        Hs2ParmSet1();           // Parametersatz Nr. 1
         mHS2_CLR_ENABLE_BOOSTER; // Hier AUSgeschaltet wegen Simulator Eingängen!!!
         break;
     }
@@ -141,7 +127,7 @@ void HS2InitParameters()
 
 //*********************************************************************
 //
-//  Funktion    : void HS2ParmSet1( void)
+//  Funktion    : void Hs2ParmSet1( void)
 //  Parameter   : -
 //  Return      : -
 //
@@ -149,7 +135,7 @@ void HS2InitParameters()
 //
 //
 //*********************************************************************
-void HS2ParmSet1(void)
+static void Hs2ParmSet1()
 {
     ubParm_PARM_OT1  = 0;
     ubParm_PARM_UT1  = 0;
@@ -162,7 +148,7 @@ void HS2ParmSet1(void)
 
 //*********************************************************************
 //
-//  Funktion    : void HS2ParmSet2( void)
+//  Funktion    : void Hs2ParmSet2( void)
 //  Parameter   : -
 //  Return      : -
 //
@@ -170,7 +156,7 @@ void HS2ParmSet1(void)
 //
 //
 //*********************************************************************
-void HS2ParmSet2(void)
+static void Hs2ParmSet2()
 {
     uwParm_POS1      = 1;
     uwParm_POS2      = 1;
@@ -186,7 +172,7 @@ void HS2ParmSet2(void)
 
 //*********************************************************************
 //
-//  Funktion    : int8 Hs2MessageHandler( void )
+//  Funktion    : uint8_t Hs2MessageHandler( void )
 //  Parameter   : Zustand, 0 für normale Abarbeitung
 //  Return      : Signal
 //
@@ -194,10 +180,10 @@ void HS2ParmSet2(void)
 //
 //*********************************************************************
 
-int8 Hs2MessageHandler(int8 ubNewState)
+uint8_t Hs2MessageHandler(uint8_t ubNewState)
 {
-    static int8 ubState = 0;
-    int8        ubSignal;
+    static uint8_t ubState = 0;
+    uint8_t        ubSignal;
 
     ubSignal = MC_SIGNAL_NOP; // Vorbelegen
 
@@ -274,7 +260,7 @@ int8 Hs2MessageHandler(int8 ubNewState)
 
             if (!Hs2WriteData()) // Schreiben ausführen
             {
-                if (!HS2ParameterCheck())  // Wurden Parameter geändert ?
+                if (!Hs2ParameterCheck())  // Wurden Parameter geändert ?
                     mHS2_SET_FLAG0_PARMOK; // Parameter o.k.
                 else
                     mHS2_CLR_FLAG0_PARMOK; // Parameter nicht o.k.
@@ -414,7 +400,7 @@ int8 Hs2MessageHandler(int8 ubNewState)
 
 //*********************************************************************
 //
-//  Funktion    : int8 Hs2WriteData( void )
+//  Funktion    : uint8_t Hs2WriteData( void )
 //  Parameter   : -
 //  Return      : 0 O.K. 1 Adresse wurde nicht gefunden
 //
@@ -422,7 +408,7 @@ int8 Hs2MessageHandler(int8 ubNewState)
 //
 //*********************************************************************
 
-int8 Hs2WriteData()
+static uint8_t Hs2WriteData()
 {
     if (ubComBuffer[1] > HS2_MAX_OBJECTS)
         return 1;
@@ -433,7 +419,7 @@ int8 Hs2WriteData()
 
 //*********************************************************************
 //
-//  Funktion    : int8 Hs2ReadData( void )
+//  Funktion    : uint8_t Hs2ReadData( void )
 //  Parameter   : -
 //  Return      : 0 O.K. 1 Adresse wurde nicht gefunden
 //
@@ -441,7 +427,7 @@ int8 Hs2WriteData()
 //
 //*********************************************************************
 
-int8 Hs2ReadData()
+static uint8_t Hs2ReadData()
 {
     if (ubComBuffer[1] > HS2_MAX_OBJECTS)
         return 1;
@@ -459,7 +445,7 @@ int8 Hs2ReadData()
 //  Digitale Eingänge lesen und im Processabbild abspeichern
 //
 //*********************************************************************
-void Hs2ReadDINs(void)
+static void Hs2ReadDINs()
 {
     // Dil-Switch einlesen
     if (SWITCH_BIT1)
@@ -526,7 +512,7 @@ void Hs2ReadDINs(void)
 //  Digitale Ausgange entsprechend Processabbild setzen
 //
 //*********************************************************************
-void Hs2WriteDOUTs(void)
+static void Hs2WriteDOUTs()
 {
     disable_interrupts(GLOBAL); // P0047-01/Bra
 
@@ -583,25 +569,12 @@ void Hs2WriteDOUTs(void)
 //  zur Verfügung )
 //
 //*********************************************************************
-void Hs2ReadAIN0(void)
-{
-    static int16 uwBuf[4];
-
-    if (!adgo) // Wandlung beendet ?
-    {
-        uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
-        uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
-        uwBuf[1] = uwBuf[0];
-        uwBuf[0] = ((int16)ADRESH) << 8;
-        uwBuf[0] += (int16)ADRESL;
-        adgo          = 1;                                         // Nächste Wandlung starten
-        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
-    }
-}
+#include "../Hs2ReadAIN0.h"
+#include "../Hs2ReadAIN0.c"
 
 //*********************************************************************
 //
-//  Funktion    : int8 Hs2GetSignal( void )
+//  Funktion    : uint8_t Hs2GetSignal( void )
 //  Parameter   : -
 //  Return      : Signalbyte
 //
@@ -610,9 +583,9 @@ void Hs2ReadAIN0(void)
 //
 //*********************************************************************
 
-int8 Hs2GetSignal(void)
+static uint8_t Hs2GetSignal()
 {
-    int8 ubSig;
+    uint8_t ubSig;
 
     ubSig = MC_SIGNAL_NOP; // Vorbelegen
 
@@ -675,7 +648,7 @@ int8 Hs2GetSignal(void)
 //
 //
 //*********************************************************************
-void Hs2GenerateBoosterSignal(void)
+static void Hs2GenerateBoosterSignal()
 {
     disable_interrupts(GLOBAL); // P0047-01/Bra
 
@@ -721,7 +694,7 @@ void Hs2GenerateBoosterSignal(void)
 
 //--------------------------------------------------------------------------------
 //
-//  Funktion    : void HS2ParameterCheck( void )
+//  Funktion    : void Hs2ParameterCheck( void )
 //  Parameter   : Daten in ubParm_xxxx
 //  Return      : 0 - O.k.
 //                1 - Parameter Fehler
@@ -731,7 +704,7 @@ void Hs2GenerateBoosterSignal(void)
 // OT :! POS2
 //
 //--------------------------------------------------------------------------------
-int8 HS2ParameterCheck()
+static uint8_t Hs2ParameterCheck()
 {
     if (uwParm_POS1 == 0 || uwParm_POS1 >= 4096)
         return (1);

@@ -11,32 +11,16 @@
 //
 //--------------------------------------------------------------------------------
 
-// #fuses HS,NOWDT,NOPROTECT                   // Fuses o.k. ? Für Seriencode: PROTECT !
-// #use delay(clock=20000000)
-
-//
-
-// #ifdef  CCS_PIC_C
-// #define HLTYPE_LITTLE_ENDIAN 1              // Variablen: Low-High Byte Folge
-// #endif
-
-//
-
-//
-//
-
-// #ORG 0x1C00
-
 //----------------------------------------------------------------------
 //
-//  Funktion    : int8 Hs2MessageHandler( void )
+//  Funktion    : uint8_t Hs2MessageHandler( void )
 //  Parameter   : Zustand, 0 für normale Abarbeitung
 //  Return      : Signal
 //
 //  Bearbeitung eingehender Kommandos
 //
 //----------------------------------------------------------------------
-int8 HS2MessageHandler(int8 ubSignal)
+static uint8_t Hs2MessageHandler(uint8_t ubSignal)
 {
     switch (ubSignal)
     {
@@ -85,7 +69,7 @@ int8 HS2MessageHandler(int8 ubSignal)
             mASY232_CLR_COM_CTRL;                     // RS232 Flags und Pointer löschen
             mASY232_SET_RX_FLAG;                      // jetzt empfangen
             uwRS232Checksum = 0;                      // Neues Spiel, neues Glück
-            Asy232init(ASY_BAUD_9600_8_20MHZ);        // UART Init = ausputzen
+            Asy232Init(ASY_BAUD_9600_8_20MHZ);        // UART Init = ausputzen
             if (!(ubParm_MODE & 0x8))                 // Real Mode: ACK stehen lassen
                 mHS2_CLR_DOUT_ACK;                    // PLC: HS2 meldet Bereitschaft für RX
             ubHS2MsgHandlerState = HS2_MSG_WAIT_DATA; // Auf Telegramm warten
@@ -100,9 +84,9 @@ int8 HS2MessageHandler(int8 ubSignal)
         if (!mASY232_GET_RX_FLAG && !mASY232_GET_ERR_COM_FLAG) // Daten sind da
         {                                                      // RX Telegramm (16 Bit) auswerten
             // 16 Bit aus RX Buffer zusammenbauen
-            uwRS232Data = (int16)ubComBuffer[2];
+            uwRS232Data = (uint16_t)ubComBuffer[2];
             uwRS232Data <<= 8;
-            uwRS232Data |= (int16)ubComBuffer[3];
+            uwRS232Data |= (uint16_t)ubComBuffer[3];
             mASY232_CLR_COM_CTRL;
             mASY232_SET_RX_FLAG;
             ubHS2MsgHandlerState = HS2_MSG_WAIT_CHK; // jetzt auf CHKSUM warten
@@ -117,9 +101,9 @@ int8 HS2MessageHandler(int8 ubSignal)
         if (!mASY232_GET_RX_FLAG && !mASY232_GET_ERR_COM_FLAG) // Daten sind da
         {                                                      // RX Telegramm (16 Bit) auswerten
             // 16 Bit aus RX Buffer zusammenbauen
-            uwRS232Checksum = (int16)ubComBuffer[2];
+            uwRS232Checksum = (uint16_t)ubComBuffer[2];
             uwRS232Checksum <<= 8;
-            uwRS232Checksum |= (int16)ubComBuffer[3];
+            uwRS232Checksum |= (uint16_t)ubComBuffer[3];
             if (uwRS232Data == uwRS232Checksum)
             {
                 ubHS2MsgHandlerState = HS2_MSG_ACCEPT; // CHK o.k. -> Daten auswerten
@@ -142,7 +126,7 @@ int8 HS2MessageHandler(int8 ubSignal)
         {
             uwRS232Data -= HS2_TELE_CMD; // Codierung wegwerfen
 
-            switch ((int8)uwRS232Data) // Kommando asuwerten
+            switch ((uint8_t)uwRS232Data) // Kommando asuwerten
             {
             case HS2_CMD_RESET: // RESET
 
@@ -211,8 +195,8 @@ int8 HS2MessageHandler(int8 ubSignal)
 
         else if (uwRS232Data >= HS2_TELE_TIME2) // TIME2 ?
         {
-            ubParm_TIME2 = (int8)(uwRS232Data - HS2_TELE_TIME2); // Umrechnen
-            if (HS2ParameterCheck())
+            ubParm_TIME2 = (uint8_t)(uwRS232Data - HS2_TELE_TIME2); // Umrechnen
+            if (Hs2ParameterCheck())
                 mHS2_CLR_FLAG0_PARMOK; // Parameter schlecht !
             else
                 mHS2_SET_FLAG0_PARMOK;              // Parameter o.k. !
@@ -222,7 +206,7 @@ int8 HS2MessageHandler(int8 ubSignal)
         else if (uwRS232Data >= HS2_TELE_POS6) // POS6 ?
         {
             uwParm_POS6 = uwRS232Data - HS2_TELE_POS6; // Umrechnen
-            if (HS2ParameterCheck())
+            if (Hs2ParameterCheck())
                 mHS2_CLR_FLAG0_PARMOK; // Parameter schlecht !
             else
                 mHS2_SET_FLAG0_PARMOK;              // Parameter o.k. !
@@ -232,7 +216,7 @@ int8 HS2MessageHandler(int8 ubSignal)
         else if (uwRS232Data >= HS2_TELE_POS5) // POS5 ?
         {
             uwParm_POS5 = uwRS232Data - HS2_TELE_POS5; // Umrechnen
-            if (HS2ParameterCheck())
+            if (Hs2ParameterCheck())
                 mHS2_CLR_FLAG0_PARMOK; // Parameter schlecht !
             else
                 mHS2_SET_FLAG0_PARMOK;              // Parameter o.k. !
@@ -242,7 +226,7 @@ int8 HS2MessageHandler(int8 ubSignal)
         else if (uwRS232Data >= HS2_TELE_POS2) // POS2 ?
         {
             uwParm_POS2 = uwRS232Data - HS2_TELE_POS2; // Umrechnen
-            if (HS2ParameterCheck())
+            if (Hs2ParameterCheck())
                 mHS2_CLR_FLAG0_PARMOK; // Parameter schlecht !
             else
                 mHS2_SET_FLAG0_PARMOK;              // Parameter o.k. !
@@ -252,7 +236,7 @@ int8 HS2MessageHandler(int8 ubSignal)
         else if (uwRS232Data >= HS2_TELE_POS1) // POS1 ?
         {
             uwParm_POS1 = uwRS232Data - HS2_TELE_POS1; // Umrechnen
-            if (HS2ParameterCheck())
+            if (Hs2ParameterCheck())
                 mHS2_CLR_FLAG0_PARMOK; // Parameter schlecht !
             else
                 mHS2_SET_FLAG0_PARMOK;              // Parameter o.k. !

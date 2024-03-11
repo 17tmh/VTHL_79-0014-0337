@@ -10,8 +10,8 @@
  *********************************************************************
  */
 
-int8 ubMcCycle; // MSB
-int8 ubMcState; // LSB
+uint8_t ubMcCycle; // MSB
+uint8_t ubMcState; // LSB
 
 #define MC_STATE_BASIC_UNLOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_UNLOCKED)
 #define MC_STATE_BASIC_LOCKED   ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
@@ -64,6 +64,7 @@ int8 ubMcState; // LSB
 #define MC_STATE_WHEEL_OT       ((MC_CYCLE_WHEEL << 8) | MC_CYCLE_WHEEL_OT)
 #define MC_STATE_WHEEL_TIMEOUT  ((MC_CYCLE_WHEEL << 8) | MC_CYCLE_WHEEL_TIMEOUT)
 
+// This 2-line-macro is very risky!
 #define mMC_SET_STATE(x)                                                                           \
     ubMcCycle = (x >> 8);                                                                          \
     ubMcState = (x & 0x0FF);
@@ -148,13 +149,13 @@ int8 ubMcState; // LSB
 #define MC_SIGNAL_WHEEL_ON  40
 #define MC_SIGNAL_WHEEL_OFF 41
 
-void McycleStateMachine(int8 ubSignal);      // Nur diese Funktion wird von main aufgerufen
-void McycleBasicStateMachine(int8 ubSignal); // Grundzustand
-void McyclePunchStateMachine(int8 ubSignal); // Stanzhub
-void McycleFormStateMachine(int8 ubSignal);  // Umformhub
-void McycleWheelStateMachine(int8 ubSignal); // Wheel-Hub
-void McycleHomeStateMachine(int8 ubSignal);  // Home
-void McycleSeekStateMachine(int8 ubSignal);  // Position anfahren
-void McycleJogStateMachine(int8 ubSignal);   // Joggen
+static void McycleStateMachine(uint8_t ubSignal); // Nur diese Funktion wird von main aufgerufen
+static void McycleBasicStateMachine(uint8_t ubSignal); // Grundzustand
+static void McyclePunchStateMachine(uint8_t ubSignal); // Stanzhub
+static void McycleFormStateMachine(uint8_t ubSignal);  // Umformhub
+void        McycleWheelStateMachine(uint8_t ubSignal); // Wheel-Hub
+static void McycleHomeStateMachine(uint8_t ubSignal);  // Home
+static void McycleSeekStateMachine(uint8_t ubSignal);  // Position anfahren
+static void McycleJogStateMachine(uint8_t ubSignal);   // Joggen
 
 /******************* Ende: MCYCLE.H *********************************************************/

@@ -50,9 +50,9 @@
 #define HS2_CMD_JOG_ON    10
 #define HS2_CMD_JOG_OFF   11
 
-int8 ubHS2MsgHandlerState;
-int8 ubMsgCounter;
+uint8_t ubHS2MsgHandlerState;
+uint8_t ubMsgCounter;
 
-int8 HS2MessageHandler(int8 ubSignal);
+static uint8_t Hs2MessageHandler(uint8_t ubSignal);
 
 //------------------------------ Ende:HS2FANUC.C -------------------------------------

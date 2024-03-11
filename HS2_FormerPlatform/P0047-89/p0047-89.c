@@ -10,20 +10,14 @@
 // Änderung :
 //
 //---------------------------------------------------------------------------
-#define 16F877
 
-#define full
+#include "../16F877.h"
 
-#ifdef 16F874
-#include "16F874.h"
-#endif
-
-#ifdef 16F877
-#include "16F877.h"
-#endif
+#define uint8_t  int8
+#define uint16_t int16
 
 #include "version.h"
-#include "asy232.h"
+#include "../asy232_hl.h"
 #include "timer.h"
 #include "mcycle.h"
 #include "hs2.h"
@@ -34,7 +28,7 @@
 #include "mcycle.c"
 #include "selftest.c"
 #include "init.c"
-#include "asy232.c"
+#include "../asy232_hl.c"
 
 #fuses HS, NOWDT, PROTECT, PUT, NOBROWNOUT, NOLVP
 #use delay(clock = 20000000) // Erlaubt Verwendung von delay()-Funktion
@@ -42,15 +36,15 @@
 #reserve 0xEB : 0xF0
 #zero_ram // Alle Variablen werden NULL gesetzt
 
-void main(void)
+void main()
 {
-    int8 ubSignal;
-
+    uint8_t ubSignal;
     ubSignal = 0;
+
 WarmStart:
     HwInitPic16f874();                 // Initialisierung Pic
-    HS2InitVariables();                // Vorbelegen
-    Asy232init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
+    Hs2InitVariables();                // Vorbelegen
+    Asy232Init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
     Hs2ReadDINs();                     // Dip-Switch lesen
     if (ubParm_MODE == 0x0F)           // Selbsttest ?
         Selftest();                    // Aufruf Selbsttest Funktion
@@ -72,8 +66,14 @@ WarmStart:
     }
 
     mHS2_SET_DOUT_NOERROR; // Bis jetzt kein Fehler ...
+
+    // 2024-02-21 Replace 2-line-macro
+    // mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED);
+    // to show that the if only guards the first statement!!!
     if (ubParm_MODE == 0x03)
-        mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED);
+        // mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED);
+        ubMcCycle = (MC_STATE_BASIC_UNLOCKED >> 8);
+    ubMcState = (MC_STATE_BASIC_UNLOCKED & 0x0FF);
 
     while (1) // Endlosschleife
     {

@@ -11,18 +11,18 @@
  */
 // Es folgen die globalen Variablen
 
-int8  ubParm_MODE;       // 01: Dil Switch
-int8  ubParm_DIN0;       // 02: Digitale Eingänge
-int8  ubParm_DOUT0;      // 03: Digitale Ausgänge (nur Rücklesen)
-int8  ubParm_BOOSTREQ;   // 04: BOOST Output
-int8  ubParm_PARM_BOOST; // 05: Boost Time in ms
-int16 uwParm_RAMPOS;     // 06: Ana0
-int8  ubDIN0_OLD;        // 08: Vorgänger für Flankenerkennung
-int8  ubHS2Flags;
+uint8_t  ubParm_MODE;       // 01: Dil Switch
+uint8_t  ubParm_DIN0;       // 02: Digitale Eingänge
+uint8_t  ubParm_DOUT0;      // 03: Digitale Ausgänge (nur Rücklesen)
+uint8_t  ubParm_BOOSTREQ;   // 04: BOOST Output
+uint8_t  ubParm_PARM_BOOST; // 05: Boost Time in ms
+uint16_t uwParm_RAMPOS;     // 06: Ana0
+uint8_t  ubDIN0_OLD;        // 08: Vorgänger für Flankenerkennung
+uint8_t  ubHS2Flags;
 
-int8 ubDilSwitch;
+uint8_t ubDilSwitch;
 
-int16 uwBoostAccu;
+uint16_t uwBoostAccu;
 #define BOOST_ACCU_FULL   30000
 #define BOOST_CHARGE_PUMP 5
 #define BOOST_ACCU_MIN    27500
@@ -156,22 +156,9 @@ int16 uwBoostAccu;
 
 // Port defines
 
-#ifdef P16F877
-
-#ifdef full
-
 #define DIN0 porte0
 #define DIN1 porte1
 #define DIN2 porte2
-
-#else
-
-#define DIN0 porte0 // porta0          Hardware alt
-#define DIN1 porte1 // porta1
-#define DIN2 porte2 // porta2
-
-#endif
-
 #define DIN3 porta4
 #define DIN4 porta5
 #define DIN5 portc0
@@ -195,28 +182,11 @@ int16 uwBoostAccu;
 #define SWITCH_BIT2 portc4
 #define SWITCH_BIT3 portc3
 #define SWITCH_BIT4 portc2
-#endif
 
-#ifdef P16F628
-#define DIN0 porta1
-#define DIN1 porta2
-
-#define DOUT0 portb5
-#define DOUT1 portb4
-#define DOUT4 portb2
-
-#define ENBOOST portb3
-#define BOOST0  portb0
-#define BOOST1  portb1
-
-#define SWITCH_BIT1 porta3
-#define SWITCH_BIT2 porta4
-#endif
-
-void Hs2InitVariables(void);
-void Hs2InitParameter(void);
-void Hs2GenerateBoosterSignal(void);
-void Hs2ReadDINs(void);
-void Hs2ReadAIN0(void);
-void Hs2WriteDOUTs(void);
-void Hs2ProcessDinDout(void);
+static void Hs2InitVariables();
+void        HS2InitParameters();
+static void Hs2GenerateBoosterSignal();
+static void Hs2ReadDINs();
+static void Hs2ReadAIN0(); // never called here!
+static void Hs2WriteDOUTs();
+void        Hs2ProcessDinDout();

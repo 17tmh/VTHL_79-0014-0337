@@ -31,8 +31,8 @@ void timer0_isr()
 {
     set_timer0(0x12);              // Reload Wert
     enable_interrupts(INT_TIMER0); // Und INT wieder freigeben
-    // Hs2ReadAIN0();                              // Analogwert lesen
-    Asy232comHandler(); // Zeichen aus Puffer empfangen / senden
+
+    Asy232ComHandler(); // Zeichen aus Puffer empfangen / senden
 
     if (mTIMER_GET_TMR0RUN) // 1. Kurzzeit-Timer
     {

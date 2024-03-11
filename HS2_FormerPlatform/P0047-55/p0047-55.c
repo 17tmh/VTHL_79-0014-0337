@@ -18,23 +18,13 @@
 //
 //---------------------------------------------------------------------------
 
-#define F877
-#define full
+#include "../16F877.h"
 
-#ifdef F877
-
-#include "16F877.h"
-
-#else
-
-#include "16F874.h"
-
-#endif
-
-// #DEVICE ICD=TRUE
+#define uint8_t  int8
+#define uint16_t int16
 
 #include "version.h"
-#include "asy232.h"
+#include "../asy232_hl.h"
 #include "timer.h"
 #include "mcycle.h"
 #include "hs2.h"
@@ -46,7 +36,7 @@
 #include "hs2.c"
 #include "mcycle.c"
 #include "init.c"
-#include "asy232.c"
+#include "../asy232_hl.c"
 #include "selftest.c"
 
 #fuses HS, NOWDT, PROTECT, PUT, NOBROWNOUT, NOLVP
@@ -55,24 +45,19 @@
 #reserve 0xEB : 0xF0
 #zero_ram // Alle Variablen werden NULL gesetzt
 
-void main(void)
+void main()
 {
-    int8 ubSignal;
-
+    uint8_t ubSignal;
     ubSignal = 0;
 
 WarmStart:
     HwInitPic16f877();                 // Initialisierung Pic
-    HS2InitVariables();                // Vorbelegen
-    Asy232init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
+    Hs2InitVariables();                // Vorbelegen
+    Asy232Init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
     Hs2ReadDINs();                     // Dip-Switch lesen
-
-#ifdef F877
 
     if (ubParm_MODE == 0x0F) // Selbsttest ?
         Selftest();          // Aufruf Selbsttest Funktion
-
-#endif
 
     HS2InitParameters();  // Für Parameter muß MODE schon eingelesen sein
     Hs2MessageHandler(1); // Messagehandler Initialisieren

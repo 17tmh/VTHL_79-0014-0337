@@ -30,11 +30,28 @@
 //            FUSE NOBROWNOUT
 //---------------------------------------------------------------------------
 
-// #define debug 1
-//
-//  Prozessor Auswahl -----------------------------------------------
-//
-#include "16F877.h"
+#include "../16F877.h"
+
+#define uint8_t  int8
+#define uint16_t int16
+
+#include "version.h"
+
+#include "asy232.h"
+#include "timer.h"
+#include "init.h"
+#include "hs2.h"
+#include "hs2fanuc.h"
+#include "mcycle.h"
+#include "selftest.h"
+
+#include "asy232.c"
+#include "timer.c"
+#include "init.c"
+#include "hs2.c"
+#include "hs2fanuc.c"
+#include "mcycle.c"
+#include "selftest.c"
 
 #fuses HS, NOWDT, PROTECT, NOBROWNOUT, PUT, NOLVP
 #use delay(clock = 20000000) // Erlaubt Verwendung von delay()-Funktion
@@ -49,43 +66,16 @@
 
 #ORG 0x0EDF, 0x0FFF {}
 
-//
-// RS-232 Protokoll
-//
-// Entweder RS232_HL     ( 4 Byte telegramme RX/TX)
-// oder     RS232_FANUC  ( 2 * 5 Byte telegramme nur RX + REQ/ACK)
-#define RS232_FANUC 1
-#define RS232_HL    0
-
-#include "version.h"
-
-#include "asy232.h"
-#include "timer.h"
-#include "init.h"
-#include "hs2.h"
-#include "hs2fanuc.h"
-#include "mcycle.h"
-#include "selftest.h"
-#include "p0047-44.h"
-
-#include "asy232.c"
-#include "timer.c"
-#include "init.c"
-#include "hs2.c"
-#include "hs2fanuc.c"
-#include "mcycle.c"
-#include "selftest.c"
-
-void main(void)
+void main()
 {
-    int8 ubSignal;
+    uint8_t ubSignal;
 
     ubSignal = 0;
 WarmStart:
     HwInitPic16f874();                      // Initialisierung Pic
-    HS2InitVariables();                     // Vorbelegen
+    Hs2InitVariables();                     // Vorbelegen
     Hs2MessageHandler(HS2_MSG_SIGNAL_INIT); // P0047-03: State Machine initialisieren
-    Asy232init(ASY_BAUD_9600_8_20MHZ);      // Schnittstelleninitialisierung
+    Asy232Init(ASY_BAUD_9600_8_20MHZ);      // Schnittstelleninitialisierung
     Hs2ReadDINs();                          // Dip-Switch lesen
     if (ubParm_MODE == 0x0F)                // Selbsttest ?
         Selftest();                         // Aufruf Selbsttest Funktion
@@ -106,15 +96,8 @@ WarmStart:
         }
     }
 
-    //    if( debug )
-    //    	mHS2_SET_FLAG0_HLTEST;
-
     while (1) // Endlosschleife
     {
-#if RS232_HL == 1
-        if (!mHS2_GET_DIN_RUN) // RUN von PLC ?
-            goto WarmStart;
-#endif
         ubDIN0_OLD = ubParm_DIN0; // Vorgeschichte für Flankenerkennung
         Hs2ReadDINs();            // Digitale Eingänge lesen
         Hs2ReadAIN0();            // Analogwert lesen

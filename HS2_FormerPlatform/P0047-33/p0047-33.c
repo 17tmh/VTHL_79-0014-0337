@@ -10,37 +10,22 @@
 // Änderung :
 //
 //---------------------------------------------------------------------------
-#define P16F877
 
-#define full
-#define selbsttest
+#include "../16F877.h"
 
-#ifdef P16F874
-#include "16F874.h"
-#endif
-
-#ifdef P16F877
-#include "16F877.h"
-#endif
+#define uint8_t  int8
+#define uint16_t int16
 
 #include "version.h"
-
 #include "timer.h"
 #include "mcycle.h"
 #include "hs2.h"
-
-#ifdef selbsttest
 #include "selftest.h"
-#endif
 
 #include "timer.c"
 #include "hs2.c"
 #include "mcycle.c"
-
-#ifdef selbsttest
 #include "selftest.c"
-#endif
-
 #include "init.c"
 
 #fuses HS, NOWDT, PROTECT, PUT, NOBROWNOUT, NOLVP
@@ -49,14 +34,14 @@
 #reserve 0xEB : 0xF0
 #zero_ram // Alle Variablen werden NULL gesetzt
 
-void main(void)
+void main()
 {
-    int8 ubSignal;
+    uint8_t ubSignal;
     ubSignal = 0;
 
 WarmStart:
     HwInitPic16f874();   // Initialisierung Pic
-    HS2InitVariables();  // Vorbelegen
+    Hs2InitVariables();  // Vorbelegen
     Hs2ReadDINs();       // Dip-Switch lesen
     HS2InitParameters(); // Für Parameter muß MODE schon eingelesen sein
 

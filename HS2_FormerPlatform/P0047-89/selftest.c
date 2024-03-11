@@ -10,10 +10,6 @@
  *********************************************************************
  */
 
-#define NO_SELFTEST_CODE                                                                           \
-    0 // 0 - keine Unterdrückung des Selftest code
-      // 1 - Untedrückung (CODE Größe für ICD Debug)
-
 //------------------------------------------------------------------
 //
 //  Funktion    : void Selftest( void )
@@ -24,13 +20,9 @@
 //
 //------------------------------------------------------------------
 
-#ifdef 16F877
-
 #ORG 0x1800
 
-#endif
-
-void Selftest(void)
+static void Selftest()
 {
     while (1)
     {
@@ -38,14 +30,13 @@ void Selftest(void)
             break;
         if (SelftestDout014())
             break;
-#if !defined P16F628
 
         if (SelftestBoost23())
             break;
 
         if (SelftestDout235())
             break;
-#ifdef full
+
         if (mHS2_GET_HS2_FULL)
         {
             if (SelftestDout67Ana0())
@@ -53,8 +44,6 @@ void Selftest(void)
             if (SelftestComRS232())
                 break;
         }
-#endif
-#endif
     }
     while (1)
     {
@@ -81,7 +70,7 @@ void Selftest(void)
                     ;
             }
             break;
-#if !defined P16F628
+
         case 3:
             if (SelftestBoost23())
             {
@@ -101,7 +90,7 @@ void Selftest(void)
                     ;
             }
             break;
-#ifdef full
+
         case 5:
             if (mHS2_GET_HS2_FULL)
             {
@@ -126,8 +115,6 @@ void Selftest(void)
                 }
             }
             break;
-#endif
-#endif
 
         default:
             break;
@@ -137,20 +124,17 @@ void Selftest(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestBoost01( void )
+//  Funktion    : uint8_t SelftestBoost01( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
 //
 //
 //------------------------------------------------------------------
-#ifdef 16F877
 
 #ORG 0x1800
 
-#endif
-
-int8 SelftestBoost01(void)
+static uint8_t SelftestBoost01()
 {
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
@@ -158,65 +142,6 @@ int8 SelftestBoost01(void)
     while (mTIMER_GET_TMR3RUN)
         ;
 
-#ifdef P16F628
-
-    if (DIN1)
-    {
-        mHS2_CLR_ENABLE_BOOSTER;
-        return 1;
-    }
-    BOOST0   = 1;
-    ubTimer1 = ubParm_PARM_BOOST;
-    mTIMER_SET_TMR1RUN;
-    ubTimer0 = 10;
-    mTIMER_SET_TMR0RUN;
-
-    while (mTIMER_GET_TMR0RUN)
-        ;
-
-    if (!DIN1)
-    {
-        BOOST0 = 0;
-        mHS2_CLR_ENABLE_BOOSTER;
-        return 1;
-    }
-
-    ubTimer0 = 50;
-    mTIMER_SET_TMR0RUN;
-    while (mTIMER_GET_TMR0RUN)
-        ;
-
-    if (DIN0)
-    {
-        mHS2_CLR_ENABLE_BOOSTER;
-        return 1;
-    }
-
-    BOOST1   = 1;
-    ubTimer1 = ubParm_PARM_BOOST;
-    mTIMER_SET_TMR1RUN;
-    ubTimer0 = 10;
-    mTIMER_SET_TMR0RUN;
-
-    while (mTIMER_GET_TMR0RUN)
-        ;
-
-    if (!DIN0)
-    {
-        BOOST1 = 0;
-        mHS2_CLR_ENABLE_BOOSTER;
-        return 1;
-    }
-
-    while (mTIMER_GET_TMR1RUN)
-        ;
-    mHS2_CLR_ENABLE_BOOSTER;
-    ubTimer0 = 10;
-    mTIMER_SET_TMR0RUN;
-    while (mTIMER_GET_TMR0RUN)
-        ;
-
-#else
     if (DIN5)
     {
         mHS2_CLR_ENABLE_BOOSTER;
@@ -272,28 +197,24 @@ int8 SelftestBoost01(void)
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-#endif
+
     return 0;
 }
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestBoost23( void )
+//  Funktion    : uint8_t SelftestBoost23( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
 //
 //
 //------------------------------------------------------------------
-#ifdef 16F877
 
 #ORG 0x1800
 
-#endif
-
-int8 SelftestBoost23(void)
+static uint8_t SelftestBoost23()
 {
-#if !defined P16F628
     mHS2_SET_ENABLE_BOOSTER;
     uwTimer3 = 100;
     mTIMER_SET_TMR3RUN;
@@ -355,53 +276,34 @@ int8 SelftestBoost23(void)
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-#endif
+
     return 0;
 }
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout014( void )
+//  Funktion    : uint8_t SelftestDout014( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
 //
 //
 //------------------------------------------------------------------
-#ifdef 16F877
 
 #ORG 0x1800
 
-#endif
-
-int8 SelftestDout014(void)
+static uint8_t SelftestDout014()
 {
-#ifdef P16F628
-    if (DIN0 || DIN1)
-    {
-        return 1;
-    }
-#else
     if (DIN0 || DIN1 || DIN4)
     {
         return 1;
     }
-#endif
+
     DOUT0    = 1;
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-
-#ifdef P16F628
-
-    if (!DIN0 || DIN1)
-    {
-        DOUT0 = 0;
-        return 1;
-    }
-
-#else
 
     if (!DIN0 || DIN1 || DIN4)
     {
@@ -409,7 +311,6 @@ int8 SelftestDout014(void)
         return 1;
     }
 
-#endif
     DOUT0    = 0;
     DOUT1    = 1;
     ubTimer0 = 250; // 50ms warten
@@ -417,23 +318,12 @@ int8 SelftestDout014(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-#ifdef P16F628
-
-    if (DIN0 || !DIN1)
-    {
-        DOUT1 = 0;
-        return 1;
-    }
-
-#else
-
     if (DIN0 || !DIN1 || DIN4)
     {
         DOUT1 = 0;
         return 1;
     }
 
-#endif
     DOUT1    = 0;
     DOUT4    = 1;
     ubTimer0 = 250; // 50ms warten
@@ -441,21 +331,12 @@ int8 SelftestDout014(void)
     while (mTIMER_GET_TMR0RUN)
         ;
 
-#ifdef P16F628
-
-    if (!DIN0 || DIN1)
-    {
-        DOUT4 = 0;
-        return 1;
-    }
-
-#else
     if (DIN0 || DIN1 || !DIN4)
     {
         DOUT4 = 0;
         return 1;
     }
-#endif
+
     DOUT4    = 0;
     ubTimer0 = 20; // 20ms warten
     mTIMER_SET_TMR0RUN;
@@ -467,22 +348,18 @@ int8 SelftestDout014(void)
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout235( void )
+//  Funktion    : uint8_t SelftestDout235( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
 //
 //
 //------------------------------------------------------------------
-#ifdef 16F877
 
 #ORG 0x1800
 
-#endif
-
-int8 SelftestDout235(void)
+static uint8_t SelftestDout235()
 {
-#if !defined P16F628
     if (DIN2 || DIN3 || DIN5)
     {
         return 1;
@@ -509,7 +386,7 @@ int8 SelftestDout235(void)
         return 1;
     }
     DOUT3 = 0;
-#ifdef full
+
     DOUT5    = 1;
     ubTimer0 = 250; // 50ms warten
     mTIMER_SET_TMR0RUN;
@@ -521,33 +398,29 @@ int8 SelftestDout235(void)
         return 1;
     }
     DOUT5 = 0;
-#endif
+
     ubTimer0 = 20; // 4ms warten
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-#endif
+
     return 0;
 }
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestDout67( void )
+//  Funktion    : uint8_t SelftestDout67( void )
 //  Parameter   : -
 //  Return      : 0 O.K , 1 ERR
 //
 //
 //
 //------------------------------------------------------------------
-#ifdef 16F877
 
 #ORG 0x1800
 
-#endif
-
-int8 SelftestDout67Ana0(void)
+static uint8_t SelftestDout67Ana0()
 {
-#if !defined P16F628
     DOUT6         = 0;
     DOUT7         = 0;
     uwParm_RAMPOS = 0;
@@ -611,13 +484,13 @@ int8 SelftestDout67Ana0(void)
     {
         return 1;
     }
-#endif
+
     return 0;
 }
 
 //------------------------------------------------------------------
 //
-//  Funktion    : int8 SelftestComRS232( void )
+//  Funktion    : uint8_t SelftestComRS232( void )
 //  Parameter   : -
 //  Return      :   0 O.K.
 //                  1 Fehler
@@ -625,15 +498,11 @@ int8 SelftestDout67Ana0(void)
 //  Überprüfung serielle Schnittstelle
 //
 //------------------------------------------------------------------
-#ifdef 16F877
 
 #ORG 0x1800
 
-#endif
-
-int8 SelftestComRS232(void)
+static uint8_t SelftestComRS232()
 {
-#if !defined P16F628
     // Beginn init
     trisc6 = 0;    // PORT C6 = TXD
     trisc7 = 1;    // PORT C7 = RXD
@@ -699,7 +568,7 @@ int8 SelftestComRS232(void)
 
     if (RCREG != 0xAA)
         return 1;
-#endif
+
     return 0;
 }
 

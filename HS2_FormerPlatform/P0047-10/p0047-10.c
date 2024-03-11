@@ -27,15 +27,14 @@
 //            FUSE NOBROWNOUT
 //---------------------------------------------------------------------------
 
-//
-// Prozessor Auswahl -----------------------------------------------
-//
+#include "../16F877.h"
 
-#include "16F877.h"
+#define uint8_t  int8
+#define uint16_t int16
 
 #include "version.h"
 
-#include "asy232.h"
+#include "../asy232_hl.h"
 #include "timer.h"
 #include "init.h"
 #include "hs2.h"
@@ -44,7 +43,7 @@
 
 #ORG 0x0EDF, 0x0FFF {}
 
-#include "asy232.c"
+#include "../asy232_hl.c"
 #include "timer.c"
 #include "init.c"
 #include "hs2.c"
@@ -62,17 +61,17 @@
 
 #zero_ram // Alle Variablen werden NULL gesetzt
 
-void main(void)
+void main()
 {
-    int8 ubSignal;
+    uint8_t ubSignal;
 
     ubSignal = 0;
 
 WarmStart:
     HwInitPic16f874();                 // Initialisierung Pic
-    HS2InitVariables();                // Vorbelegen
+    Hs2InitVariables();                // Vorbelegen
     Hs2MessageHandler(1);              // P0047-03: State Machine initialisieren
-    Asy232init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
+    Asy232Init(ASY_BAUD_9600_8_20MHZ); // Schnittstelleninitialisierung
     Hs2ReadDINs();                     // Dip-Switch lesen
     if (ubParm_MODE == 0x0F)           // Selbsttest ?
         Selftest();                    // Aufruf Selbsttest Funktion

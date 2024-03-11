@@ -18,7 +18,7 @@
 // Prozessor HW Init
 //
 //------------------------------------------------------------------
-void HwInitPic16f877(void)
+void HwInitPic16f877()
 {
     output_d(0x08);
     output_b(0x00);

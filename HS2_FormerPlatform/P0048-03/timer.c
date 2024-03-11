@@ -29,14 +29,8 @@
 #int_timer0
 void timer0_isr()
 {
-#ifdef P16F628
-    set_timer0(92); // Reload Wert
-#else
-    set_timer0(0x12); // Reload Wert
-#endif
+    set_timer0(92);                // Reload Wert
     enable_interrupts(INT_TIMER0); // Und INT wieder freigeben
-    // Hs2ReadAIN0();                              // Analogwert lesen
-    // Asy232comHandler();               // Zeichen aus Puffer empfangen / senden
 
     if (!mHS2_GET_SELFTEST)
     {
@@ -68,10 +62,6 @@ void timer0_isr()
             {
                 mHS2_CLR_BOOST_0;
                 mHS2_CLR_BOOST_1;
-#ifdef P16F877
-                mHS2_CLR_BOOST_2;
-                mHS2_CLR_BOOST_3;
-#endif
             }
         }
     }

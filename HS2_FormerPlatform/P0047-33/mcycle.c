@@ -10,7 +10,7 @@
  *********************************************************************
  */
 
-void McycleStateMachine(int8 ubSignal)
+static void McycleStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal) // Globale Signale
     {
@@ -80,7 +80,7 @@ void McycleStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McycleBasicStateMachine( int8 ubSignal )
+//  Funktion    : void McycleBasicStateMachine( uint8_t ubSignal )
 //  Parameter   : -
 //  Return      : -
 //
@@ -88,7 +88,7 @@ void McycleStateMachine(int8 ubSignal)
 // aktiv ist.
 //
 //*********************************************************************
-void McycleBasicStateMachine(int8 ubSignal)
+static void McycleBasicStateMachine(uint8_t ubSignal)
 {
     if (ubMcCycle != MC_CYCLE_BASIC) // Durch globales Signal geändert ?
         return;
@@ -240,14 +240,14 @@ void McycleBasicStateMachine(int8 ubSignal)
 
 //*********************************************************************
 //
-//  Funktion    : void McyclePunchStateMachine(  int8 ubSignal )
+//  Funktion    : void McyclePunchStateMachine(  uint8_t ubSignal )
 //  Parameter   : -
 //  Return      : -
 //
 // Diese State Machine läuft zur Bearbeitung eines PUNCH Zyklus.
 //
 //*********************************************************************
-void McyclePunchStateMachine(int8 ubSignal)
+static void McyclePunchStateMachine(uint8_t ubSignal)
 {
     switch (ubMcState)
     {
@@ -428,7 +428,7 @@ void McyclePunchStateMachine(int8 ubSignal)
 // Diese State Machine läuft zur Bearbeitung eines FORM Zyklus.
 //
 //*********************************************************************
-void McycleFormStateMachine(int8 ubSignal)
+static void McycleFormStateMachine(uint8_t ubSignal)
 {
     switch (ubMcState)
     {
@@ -569,14 +569,14 @@ void McycleFormStateMachine(int8 ubSignal)
 // Diese State Machine läuft zur Bearbeitung des Referenzfahrens
 //
 //*********************************************************************
-void McycleHomeStateMachine(int8 ubSignal)
+static void McycleHomeStateMachine(uint8_t ubSignal)
 {
     return;
 }
 
 //*********************************************************************
 //
-//  Funktion    : void McycleSeekStateMachine( int8 ubSignal )
+//  Funktion    : void McycleSeekStateMachine( uint8_t ubSignal )
 //  Parameter   : Signal
 //  Return      : -
 //  Aktion      : SEEK kommando ausführen
@@ -584,7 +584,7 @@ void McycleHomeStateMachine(int8 ubSignal)
 //  OT Controlle + Korrektur
 //
 //*********************************************************************
-void McycleSeekStateMachine(int8 ubSignal)
+static void McycleSeekStateMachine(uint8_t ubSignal)
 {
     return;
 }
@@ -597,7 +597,7 @@ void McycleSeekStateMachine(int8 ubSignal)
 // Diese State Machine läuft zum Joggen.
 //
 //*********************************************************************
-void McycleJogStateMachine(int8 ubSignal)
+static void McycleJogStateMachine(uint8_t ubSignal)
 {
     return;
 }
@@ -611,7 +611,7 @@ void McycleJogStateMachine(int8 ubSignal)
 // Diese State Machine läuft zur Bearbeitung eines Oszi1 Zyklus.
 //
 //*********************************************************************
-void McycleOszillate1Statemachine(int8 ubSignal)
+void McycleOszillate1Statemachine(uint8_t ubSignal)
 {
     if (ubSignal == MC_SIGNAL_OSC_STOP)
     {
@@ -757,7 +757,7 @@ void McycleOszillate1Statemachine(int8 ubSignal)
 // Es wird nur der DOWN Ausgang bedient DOUT_L1_DOWN
 //
 //*********************************************************************
-void McycleOszillate2Statemachine(int8 ubSignal)
+void McycleOszillate2Statemachine(uint8_t ubSignal)
 {
     if (ubSignal == MC_SIGNAL_OSC_STOP)
     {
@@ -895,7 +895,7 @@ void McycleOszillate2Statemachine(int8 ubSignal)
 // Es wird nur der UP Ausgang bedient DOUT_L2_UP
 //
 //*********************************************************************
-void McycleOszillate3Statemachine(int8 ubSignal)
+void McycleOszillate3Statemachine(uint8_t ubSignal)
 {
     if (ubSignal == MC_SIGNAL_OSC_STOP)
     {

@@ -18,7 +18,7 @@
 
 //----------------------------------------------------------------------
 //
-//  Funktion    : int8 Asy232Init( int8 ubBaudrate )
+//  Funktion    : uint8_t Asy232Init( uint8_t ubBaudrate )
 //  Parameter   : ubBaudrate 0 -  1200 Baud
 //                           1 -  9600 Baud
 //                           2 - 19200 Baud
@@ -29,9 +29,9 @@
 // Der UART des PIC wird initialisiert.
 //
 //----------------------------------------------------------------------
-int8 Asy232Init(int8 ubBaudrate)
+static uint8_t Asy232Init(uint8_t ubBaudrate)
 {
-    int8 ubRet;
+    uint8_t ubRet;
 
     trisc6 = 0;    // PORT C6 = TXD
     trisc7 = 1;    // PORT C7 = RXD
@@ -60,25 +60,7 @@ int8 Asy232Init(int8 ubBaudrate)
     }
     RCREG = 0; /*Empfangsregister löschen*/
 
-#ifdef NEVER
-Ursprünglich:
     if (ubRet == 0)
-        mASY232_AKTIVATE_RX;
-
-Aber:
-#define mASY232_AKTIVATE_RX spen = 1;
-    oerr                         = 0;
-    ferr                         = 0;
-    cren                         = 1;
-    txen                         = 0;
-    rcie                         = 0;
-    rcif = 0 das ergibt dann UNGEWOLLT und FEHLERHAFT : if (ubRet == 0) spen = 1;
-    oerr                                                                     = 0;
-    ... rcif                                                                 = 0;
-    Richtige  Lösung
-        : mit Klammerung !!!Das Macro mASY232_AKTIVATE_RX ist nicht nebenwirkungsfrei definiert !!!
-#endif
-          if (ubRet == 0)
     {
         mASY232_AKTIVATE_RX;
     }
@@ -87,7 +69,7 @@ Aber:
 
 //*********************************************************************
 //
-//  Funktion    : int8 Asy232comHandler( void )
+//  Funktion    : uint8_t Asy232ComHandler( void )
 //  Parameter   : -
 //  Return      : -
 //                 1 - Error
@@ -97,7 +79,7 @@ Aber:
 // Empfangs- bzw. Sende-Puffer bearbeiten.
 //
 //*********************************************************************
-int8 Asy232ComHandler(void)
+static uint8_t Asy232ComHandler()
 {
     if (oerr) // Overrun?
     {

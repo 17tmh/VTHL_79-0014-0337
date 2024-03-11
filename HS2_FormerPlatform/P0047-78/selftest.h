@@ -10,20 +10,12 @@
  *********************************************************************
  */
 
-// ERRORCODES BOOSTER
-
-// ERRORCODES NORMAL EA's
-
-// ERRORCODES ANALOG
-
-// ERRORCODES COM RS232
-
-void Selftest(void);
-int8 SelftestBoost01(void);
-int8 SelftestBoost23(void);
-int8 SelftestDout014(void);
-int8 SelftestDout235(void);
-int8 SelftestDout67Ana0(void);
-int8 SelftestComRS232(void);
+static void    Selftest();
+static uint8_t SelftestBoost01();
+static uint8_t SelftestBoost23();
+static uint8_t SelftestDout014();
+static uint8_t SelftestDout235();
+static uint8_t SelftestDout67Ana0();
+static uint8_t SelftestComRS232();
 
 /*------------------------------ Ende: SELFTEST.H -------------------------------------*/

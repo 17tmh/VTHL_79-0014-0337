@@ -15,50 +15,50 @@
 
 // Es folgen die Variablen, welche über die Datenleitung zugänglich sind
 
-int8 ubParm_CMD0;    /* 00: Kommando-Code */
-int8 ubParm_res01;   /* 01: reserviert   */
-int8 ubParm_PARM0;   /* 02: Optionaler Parameter für Kommando */
-int8 ubParm_res03;   /* 03: reserviert   */
-int8 ubParm_res04;   /* 04: reserviert   */
-int8 ubParm_SPC_DAT; /* 05: Special data */
-int8 ubParm_MODE;    /* 06: Dil Switch   */
-int8 ubParm_FLAG0;   /* 07: FLAG0 Flags */
-                     //     FLAG0.0 = Parameter gültig
-                     //     FLAG0.1 = HOME valid
-                     //		FLAG0.2 = OT Drift Kompensations Zyklus
-                     //		FLAG0.3 = H+L Test Mode (Reserved)
+uint8_t ubParm_CMD0;    /* 00: Kommando-Code */
+uint8_t ubParm_res01;   /* 01: reserviert   */
+uint8_t ubParm_PARM0;   /* 02: Optionaler Parameter für Kommando */
+uint8_t ubParm_res03;   /* 03: reserviert   */
+uint8_t ubParm_res04;   /* 04: reserviert   */
+uint8_t ubParm_SPC_DAT; /* 05: Special data */
+uint8_t ubParm_MODE;    /* 06: Dil Switch   */
+uint8_t ubParm_FLAG0;   /* 07: FLAG0 Flags */
+                        //     FLAG0.0 = Parameter gültig
+                        //     FLAG0.1 = HOME valid
+                        //		FLAG0.2 = OT Drift Kompensations Zyklus
+                        //		FLAG0.3 = H+L Test Mode (Reserved)
 
-int8  ubParm_STATUS0;    /* 08: Status Code während Zyklusbearbeitung */
-int8  ubParm_STATUS1;    /* 09: Erweiterter Statuscode (z.B.: bei Fehlersituation) */
-int16 uwParm_RAMPOS;     /* 0A: Aktuelle Stößelposition (=AIN0 gefiltert) */
-int8  ubParm_DIN0;       /* 0C: Digitale Eingänge */
-int8  ubParm_UTREACHED;  /* 0D: Schaltabstand: PUNCH UT reached */
-int8  ubParm_DOUT0;      /* 0E: Digitale Ausgänge (nur Rücklesen) */
-int8  ubParm_BOOSTREQ;   /* 0F: BOOST Output   */
-int16 uwParm_POS1;       /* 10: Position:    Werkzeugwechsel     Low-Byte */
-int16 uwParm_POS2;       /* 12: Position:    Startlage bzw. OT       Low-Byte */
-int16 uwParm_POS5;       /* 14: Position:    Endlage bzw. UT     Low-Byte */
-int16 uwParm_POS6;       /* 16: Position:    Lage für X/Y Freigabe (READY)   Low-Bye */
-int8  ubParm_TIME2;      /* 18: Zeit:    Verweilzeit in UT (für Umformung) */
-int8  ubParm_PARM_BOOST; /* 19: Boost Time in ms */
-int8  ubParm_PARM_OT1;   /* 1A: Schaltabstand (Incremente) für PUNCH (def.: 40) */
-int8  ubParm_PARM_UT1;   /* 1B: Schaltabstand (Incremente) für PUNCH (def.: 40) */
-int8  ubParm_PARM_OT2;   /* 1C: Schaltabstand (Incremente) für FORM  (def.:  4) */
-int8  ubParm_PARM_UT2;   /* 1D: Schaltabstand (Incremente) für FORM  (def.:  4) */
-int16 uwParm_POS_OT;     /* 1E: Wirksamer OT  */
+uint8_t  ubParm_STATUS0;    /* 08: Status Code während Zyklusbearbeitung */
+uint8_t  ubParm_STATUS1;    /* 09: Erweiterter Statuscode (z.B.: bei Fehlersituation) */
+uint16_t uwParm_RAMPOS;     /* 0A: Aktuelle Stößelposition (=AIN0 gefiltert) */
+uint8_t  ubParm_DIN0;       /* 0C: Digitale Eingänge */
+uint8_t  ubParm_UTREACHED;  /* 0D: Schaltabstand: PUNCH UT reached */
+uint8_t  ubParm_DOUT0;      /* 0E: Digitale Ausgänge (nur Rücklesen) */
+uint8_t  ubParm_BOOSTREQ;   /* 0F: BOOST Output   */
+uint16_t uwParm_POS1;       /* 10: Position:    Werkzeugwechsel     Low-Byte */
+uint16_t uwParm_POS2;       /* 12: Position:    Startlage bzw. OT       Low-Byte */
+uint16_t uwParm_POS5;       /* 14: Position:    Endlage bzw. UT     Low-Byte */
+uint16_t uwParm_POS6;       /* 16: Position:    Lage für X/Y Freigabe (READY)   Low-Bye */
+uint8_t  ubParm_TIME2;      /* 18: Zeit:    Verweilzeit in UT (für Umformung) */
+uint8_t  ubParm_PARM_BOOST; /* 19: Boost Time in ms */
+uint8_t  ubParm_PARM_OT1;   /* 1A: Schaltabstand (Incremente) für PUNCH (def.: 40) */
+uint8_t  ubParm_PARM_UT1;   /* 1B: Schaltabstand (Incremente) für PUNCH (def.: 40) */
+uint8_t  ubParm_PARM_OT2;   /* 1C: Schaltabstand (Incremente) für FORM  (def.:  4) */
+uint8_t  ubParm_PARM_UT2;   /* 1D: Schaltabstand (Incremente) für FORM  (def.:  4) */
+uint16_t uwParm_POS_OT;     /* 1E: Wirksamer OT  */
 
 // Ende der Variablen, welche über die Datenleitung zugänglich sind
 
-int8 ubDIN0_OLD;     // Vorgänger für Flankenerkennung
-int8 ubHS2Flags = 0; // HS2Flags.0 = ACK_BUSY
-                     // HS2Flags.1 = OTTIMER
-                     // HS2Flags.2 = PUNCHREQ
-                     // HS2Flags.3 = FORMREQ
-                     // HS2Flags.4 = SEEKFINISH
-                     // HS2Flags.5 = OTCORR
-                     // HS2Flags.6 = Niederhalter
+uint8_t ubDIN0_OLD;     // Vorgänger für Flankenerkennung
+uint8_t ubHS2Flags = 0; // HS2Flags.0 = ACK_BUSY
+                        // HS2Flags.1 = OTTIMER
+                        // HS2Flags.2 = PUNCHREQ
+                        // HS2Flags.3 = FORMREQ
+                        // HS2Flags.4 = SEEKFINISH
+                        // HS2Flags.5 = OTCORR
+                        // HS2Flags.6 = Niederhalter
 
-int8 ubDilSwitch = 0;
+uint8_t ubDilSwitch = 0;
 
 #define HS2_MSG_INIT           0 // 22.07.02/Bra
 #define HS2_MSG_WAIT_REC       1 // 22.07.02/Bra
@@ -275,16 +275,15 @@ int8 ubDilSwitch = 0;
 #define SWITCH_BIT3 portc3
 #define SWITCH_BIT4 portc2
 
-// void main( void);
-void HS2InitVariables(void);
-int8 Hs2MessageHandler(int8);
-int8 Hs2WriteData(void);
-int8 Hs2ReadData(void);
-void Hs2GenerateBoosterSignal(void);
-void Hs2ReadDINs(void);
-void Hs2WriteDOUTs(void);
-void Hs2ReadAIN0(void);
-int8 Hs2GetSignal(void);
-int8 HS2ParameterCheck(void);
-void HS2ParmSet1(void);
-void HS2ParmSet2(void);
+static void    Hs2InitVariables();
+uint8_t        Hs2MessageHandler(uint8_t);
+static uint8_t Hs2WriteData();
+static uint8_t Hs2ReadData();
+static void    Hs2GenerateBoosterSignal();
+static void    Hs2ReadDINs();
+static void    Hs2WriteDOUTs();
+static void    Hs2ReadAIN0();
+static uint8_t Hs2GetSignal();
+static uint8_t Hs2ParameterCheck();
+static void    Hs2ParmSet1();
+static void    Hs2ParmSet2();

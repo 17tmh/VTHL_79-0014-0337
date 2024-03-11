@@ -10,19 +10,6 @@
  *********************************************************************
  */
 
-// #fuses HS,NOWDT,PROTECT                   // Fuses o.k. ? Für Seriencode: PROTECT !
-// #use delay(clock=20000000)
-
-//
-
-// #ifdef  CCS_PIC_C
-// #define HLTYPE_LITTLE_ENDIAN 1              // Variablen: Low-High Byte Folge
-// #endif
-
-//
-
-//
-
 //*********************************************************************
 //
 //  Funktion    : void InitVariables( void)
@@ -32,10 +19,10 @@
 //  Initialisierung der Variablen.
 //
 //*********************************************************************
-void Hs2InitVariables()
+static void Hs2InitVariables()
 {
-    int8* ubPtr;
-    int8  ubCnt;
+    uint8_t* ubPtr;
+    uint8_t  ubCnt;
 
     ubTimer0      = 0; // TIMER Variablen Init
     ubTimer1      = 0;
@@ -154,7 +141,7 @@ void HS2InitParameters()
 //  Digitale Eingänge lesen und im Processabbild abspeichern
 //
 //*********************************************************************
-void Hs2ReadDINs(void)
+static void Hs2ReadDINs()
 {
     ubDIN0_OLD = ubParm_DIN0; // Vorgeschichte für Flankenerkennung
 
@@ -169,20 +156,6 @@ void Hs2ReadDINs(void)
     else
         (ubDilSwitch &= ~0x02);
 
-#if !defined P16F628
-
-    if (SWITCH_BIT3)
-        (ubDilSwitch |= 0x04);
-    else
-        (ubDilSwitch &= ~0x04);
-
-    if (SWITCH_BIT4)
-        (ubDilSwitch |= 0x08);
-    else
-        (ubDilSwitch &= ~0x08);
-
-#endif
-
     // DINs einlesen
 
     if (DIN0)
@@ -194,58 +167,6 @@ void Hs2ReadDINs(void)
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
-
-#if !defined P16F628
-
-    if (DIN2)
-        (ubParm_DIN0 |= 0x04);
-    else
-        (ubParm_DIN0 &= ~0x04);
-
-    if (DIN3)
-        (ubParm_DIN0 |= 0x08);
-    else
-        (ubParm_DIN0 &= ~0x08);
-
-    if (DIN4)
-        (ubParm_DIN0 |= 0x10);
-    else
-        (ubParm_DIN0 &= ~0x10);
-
-    if (DIN5)
-        (ubParm_DIN0 |= 0x20);
-    else
-        (ubParm_DIN0 &= ~0x20);
-
-#endif
-}
-
-//*********************************************************************
-//
-//  Funktion    : void Hs2ReadAIN0( void )
-//  Parameter   : -
-//  Return      : -
-//
-//  Analogeingang AIN0 lesen ( neuer Wert steht nach 4 Aufrufen
-//  zur Verfügung )
-//
-//*********************************************************************
-void Hs2ReadAIN0(void)
-{
-#if !defined P16F628
-    static int16 uwBuf[4];
-
-    if (!adgo) // Wandlung beendet ?
-    {
-        uwBuf[3] = uwBuf[2]; // FIFO buffer - the hard way
-        uwBuf[2] = uwBuf[1]; // ohne Pointer oder Zeiger
-        uwBuf[1] = uwBuf[0];
-        uwBuf[0] = ((int16)ADRESH) << 8;
-        uwBuf[0] += (int16)ADRESL;
-        adgo          = 1;                                         // Nächste Wandlung starten
-        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3]; // Gleitender Mittelwert
-    }
-#endif
 }
 
 //*********************************************************************
@@ -257,7 +178,7 @@ void Hs2ReadAIN0(void)
 //  Digitale Ausgange entsprechend Processabbild setzen
 //
 //*********************************************************************
-void Hs2WriteDOUTs(void)
+static void Hs2WriteDOUTs()
 {
     if (ubParm_DOUT0 & 0x01)
         DOUT0 = 1;
@@ -269,43 +190,10 @@ void Hs2WriteDOUTs(void)
     else
         DOUT1 = 0;
 
-#ifdef P16F877
-
-    if (ubParm_DOUT0 & 0x04)
-        DOUT2 = 1;
-    else
-        DOUT2 = 0;
-
-    if (ubParm_DOUT0 & 0x08)
-        DOUT3 = 1;
-    else
-        DOUT3 = 0;
-
-#endif
-
     if (ubParm_DOUT0 & 0x10)
         DOUT4 = 1;
     else
         DOUT4 = 0;
-
-#ifdef P16F877
-
-    if (ubParm_DOUT0 & 0x20)
-        DOUT5 = 1;
-    else
-        DOUT5 = 0;
-
-    if (ubParm_DOUT0 & 0x40)
-        DOUT6 = 1;
-    else
-        DOUT6 = 0;
-
-    if (ubParm_DOUT0 & 0x80)
-        DOUT7 = 1;
-    else
-        DOUT7 = 0;
-
-#endif
 }
 
 //*********************************************************************
@@ -318,7 +206,7 @@ void Hs2WriteDOUTs(void)
 //
 //
 //*********************************************************************
-void Hs2GenerateBoosterSignal(void)
+static void Hs2GenerateBoosterSignal()
 {
     // Boosttimer bearbeiten
     if (ubBoostTimer0) // Läuft ?
@@ -339,26 +227,6 @@ void Hs2GenerateBoosterSignal(void)
         }
     }
 
-#ifdef P16F877
-    if (ubBoostTimer2) // Läuft ?
-    {
-        --ubBoostTimer2; // Ja: zählen
-        if (ubBoostTimer2 == 0)
-        {
-            mHS2_CLR_BOOST_2; // Boostausgang 2 löschen
-        }
-    }
-
-    if (ubBoostTimer3) // Läuft ?
-    {
-        --ubBoostTimer3; // Ja: zählen
-        if (ubBoostTimer3 == 0)
-        {
-            mHS2_CLR_BOOST_3; // Boostausgang 3 löschen
-        }
-    }
-
-#endif
     //
     // Ladungspumpe akkumulieren
     //
@@ -389,29 +257,6 @@ void Hs2GenerateBoosterSignal(void)
         }
         mHS2_CLR_BOOSTREQ_1; // Anforderung wieder löschen
     }
-#ifdef P16F877
-    if (mHS2_GET_BOOSTREQ_2)
-    {
-        if (uwBoostAccu >= BOOST_ACCU_MIN) // Nur, wenn Kondens. geügend voll
-        {
-            mHS2_SET_BOOST_2;                  // Boostausgang 2 setzen
-            uwBoostAccu -= BOOST_ONE_CHANNEL;  // Entladung simulieren
-            ubBoostTimer2 = ubParm_PARM_BOOST; // Timer mit Standard Boostzeit setzen ( 4ms )
-        }
-        mHS2_CLR_BOOSTREQ_2; // Anforderung wieder löschen
-    }
-
-    if (mHS2_GET_BOOSTREQ_3)
-    {
-        if (uwBoostAccu >= BOOST_ACCU_MIN) // Nur, wenn Kondens. geügend voll
-        {
-            mHS2_SET_BOOST_3;                  // Boostausgang 3 setzen
-            uwBoostAccu -= BOOST_ONE_CHANNEL;  // Entladung simulieren
-            ubBoostTimer3 = ubParm_PARM_BOOST; // Timer mit Standard Boostzeit setzen ( 4ms )
-        }
-        mHS2_CLR_BOOSTREQ_3; // Anforderung wieder löschen
-    }
-#endif
 }
 
 //*********************************************************************
@@ -424,7 +269,7 @@ void Hs2GenerateBoosterSignal(void)
 //
 //
 //*********************************************************************
-void Hs2ProcessDinDout(void)
+void Hs2ProcessDinDout()
 {
     // Ausgang DOUT0 bearbeiten
     if (!mHS2_GET_DIN0_OLD && mHS2_GET_DIN0)
@@ -450,34 +295,6 @@ void Hs2ProcessDinDout(void)
         mHS2_CLR_DOUT1;
         mHS2_CLR_BOOST_1;
     }
-
-#ifdef P16F877
-    // Ausgang DOUT2 bearbeiten
-    if (!mHS2_GET_DIN2_OLD && mHS2_GET_DIN2)
-    {
-        mHS2_SET_BOOSTREQ_2;
-        mHS2_SET_DOUT2;
-    }
-
-    if (!mHS2_GET_DIN2)
-    {
-        mHS2_CLR_DOUT2;
-        mHS2_CLR_BOOST_2;
-    }
-    // Ausgang DOUT3 bearbeiten
-    if (!mHS2_GET_DIN3_OLD && mHS2_GET_DIN3)
-    {
-        mHS2_SET_BOOSTREQ_3;
-        mHS2_SET_DOUT3;
-    }
-
-    if (!mHS2_GET_DIN3)
-    {
-        mHS2_CLR_DOUT3;
-        mHS2_CLR_BOOST_3;
-    }
-
-#endif
 
     return;
 }
