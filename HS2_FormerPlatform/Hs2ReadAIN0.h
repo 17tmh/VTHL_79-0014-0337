@@ -1,1 +1,0 @@
-static void Hs2ReadAIN0();
