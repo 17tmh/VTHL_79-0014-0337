@@ -329,7 +329,7 @@ uint8_t  ubHomeCounter;
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
 static void    Hs2InitVariables();
-void           HS2InitParameters();
+static void    HS2InitParameters();
 static uint8_t Hs2MessageHandler(uint8_t);
 static void    Hs2GenerateBoosterSignal();
 static void    Hs2ReadDINs();

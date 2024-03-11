@@ -176,7 +176,7 @@ uint8_t ubDilSwitch;
 #define mHS2_CLR_BOOSTREQ_3 (ubParm_BOOSTREQ &= ~0x08)
 
 static void Hs2InitVariables();
-void        HS2InitParameters();
+static void HS2InitParameters();
 static void Hs2ReadDINs();
 static void Hs2ReadAIN0();
 

@@ -333,6 +333,7 @@ uint8_t ubHS2Flags2 = 0;
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
 static void    Hs2InitVariables();
+static void    HS2InitParameters();
 static uint8_t Hs2MessageHandler(uint8_t ubFlag);
 static uint8_t Hs2WriteData();
 static uint8_t Hs2ReadData();

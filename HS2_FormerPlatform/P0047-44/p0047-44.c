@@ -315,7 +315,7 @@ uint16_t uwRS232Checksum;
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
 static void    Hs2InitVariables();
-void           HS2InitParameters();
+static void    HS2InitParameters();
 static void    Hs2GenerateBoosterSignal();
 static void    Hs2ReadDINs();
 static void    Hs2WriteDOUTs();

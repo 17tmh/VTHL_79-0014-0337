@@ -482,6 +482,8 @@ uint8_t ubDilSwitch = 0;
 #ORG 0x0800
 static void Hs2InitVariables();
 #ORG 0x0800
+static void HS2InitParameters();
+#ORG 0x0800
 static uint8_t Hs2MessageHandler(uint8_t);
 #ORG 0x0800
 static uint8_t Hs2WriteData();
