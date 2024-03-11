@@ -1,0 +1,13 @@
+{
+    "terminal.integrated.env.windows": {
+        "LANG": "en_US.UTF-8",
+        "PATH": "${env:PORTABLEAPPS}/PIC_Compiler_CCS_3.179;${env:Path}"
+    },
+    "editor.formatOnSave": true,
+    "files.associations": {
+        "*.C": "c",
+        "*.H": "c",
+        "*.c": "c",
+        "*.h": "c"
+    }
+}

@@ -1,0 +1,1303 @@
+
+//---------------------------------------------------------------------------
+//
+// Modul        : MCYCLE.C
+// Autor        : Bert Brahmer, H+L hydraulic, D71277 Rutesheim
+// Inhalt       : State Machines für HS2
+//
+// Datum    : 26.02.02/Bra (in Arbeit)
+//            Version zum Test der PIC-C Compiler Eigenschaften
+//
+// Datum	: 24.02.04/Hai
+//---------------------------------------------------------------------------
+
+//------------------------------------------------------------------
+//
+//  Funktion    : McycleStateMachine( int8 ubSignal )
+//  Parameter   : -
+//  Return      : -
+//
+// HOME
+// SEEK
+// PUNCH
+// FORM
+//
+//------------------------------------------------------------------
+
+void McycleStateMachine(int8 ubSignal)
+{
+    if (ubSignal == MC_SIGNAL_HOME)
+    {
+        ubHomeCounter++; // Nur für DEBUG P0047-70
+    }
+
+    switch (ubSignal) // Globale Signale
+    {
+    case MC_SIGNAL_LOCK: // LOCK Signal
+
+        mHS2_CLR_DOUT0_ALL;
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED);
+        break;
+
+    case MC_SIGNAL_UNLOCK: // UNLOCK Signal
+
+        mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED);
+        break;
+    default:
+
+        break;
+    } // Ende der globalen Signalverarbeitung
+
+    switch (ubMcCycle) // Zustandsautomat
+    {
+    case MC_CYCLE_BASIC: // BASIC: kein Zyklus aktiv
+
+        McycleBasicStateMachine(ubSignal);
+        break;
+
+    case MC_CYCLE_HOME: // HOME: Referenzfahrt läuft
+
+        McycleHomeStateMachine(ubSignal);
+        break;
+
+    case MC_CYCLE_SEEK: // SEEK: POS1/2 wird angefahren
+
+        if (mHS2_GET_HS2_FLAG_ECO_POTI)
+        {
+            if (ubSignal == MC_SIGNAL_PUNCH) // Inzwischen Punch oder Form Anforderung?
+            {                                // P0047-74/Hai
+                mMC_SET_STATE(MC_STATE_PUNCH);
+            }
+            else if (ubSignal == MC_SIGNAL_FORM)
+            {
+                mMC_SET_STATE(MC_STATE_FORM);
+            }
+            else
+            {
+                McycleSeekStateMachine(ubSignal);
+            }
+        }
+        break;
+
+    case MC_CYCLE_PUNCH: // PUNCH: Stanzzyklus läuft
+
+        McyclePunchStateMachine(ubSignal);
+        break;
+
+    case MC_CYCLE_FORM: // FORM: Prägezyklus läuft
+
+        McycleFormStateMachine(ubSignal);
+        break;
+
+    case MC_CYCLE_HOVER: // HOVER: Hoverzyklus läuft
+
+        McycleHoverStatemachine(ubSignal);
+        break;
+
+    case MC_CYCLE_JOG:
+
+        McycleJogStateMachine(ubSignal);
+
+        break;
+
+    default:
+
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED);
+        break;
+    } // Ende des Zustandsautomaten
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McycleBasicStateMachine( int8 ubSignal )
+//  Parameter   : -
+//  Return      : -
+//
+// Diese State Machine läuft, wenn kein Maschinenzyklus (PUNCH, FORM, etc)
+// aktiv ist.
+//
+//*********************************************************************
+void McycleBasicStateMachine(int8 ubSignal)
+{
+    int8 ubTmp1, ubTmp2;
+
+    switch (ubSignal) // Globale Signale
+    {
+    case MC_SIGNAL_HOME: // HOME geht immer
+
+        mMC_SET_STATE(MC_STATE_HOME);
+        break;
+
+    default:
+
+        break;
+    } // Ende der globalen Signalverarbeitung
+
+    if (ubMcCycle != MC_CYCLE_BASIC) // Durch globales Signal geändert ?
+        return;
+
+    switch (ubMcState) // Zustands-Automat
+    {
+    case MC_CYCLE_BASIC_LOCKED: // Alles aus
+
+        mHS2_CLR_DOUT0_VALVES; // P0047-70: ACK stehen lassen
+        BOOST0 = 0;
+        BOOST1 = 0;
+        BOOST2 = 0;
+        BOOST3 = 0;
+        break;
+
+    case MC_CYCLE_BASIC_UNLOCKED: // Alles aus
+
+        mHS2_CLR_DOUT0_VALVES;
+        BOOST0 = 0;
+        BOOST1 = 0;
+        BOOST2 = 0;
+        BOOST3 = 0;
+
+        if (mHS2_GET_FLAG0_PARMOK && mHS2_GET_FLAG0_HOMEOK) // Unlocked = HOME hat stattgefunden
+        {
+            mMC_SET_STATE(MC_STATE_BASIC_READY); // Dann bei guten parameter auch READY
+        }
+        else
+        {
+            if (mHS2_GET_HS2_FLAG_ECO_BERO) // wenn Bero => Home
+            {
+                mMC_SET_STATE(MC_STATE_HOME); // und Home
+            }
+        }
+
+        switch (ubSignal)
+        {
+        case MC_SIGNAL_HOME:
+
+            mMC_SET_STATE(MC_STATE_HOME);
+            break;
+
+        case MC_SIGNAL_SEEK_UD_POS1:
+
+            if (mHS2_GET_HS2_FLAG_ECO_POTI)
+            {
+                uwParm_POS_OT = uwParm_POS1;  // Position 1 als OT
+                mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
+            }
+            break;
+
+        case MC_SIGNAL_SEEK_UD_POS2:
+
+            if (mHS2_GET_HS2_FLAG_ECO_POTI)
+            {
+                uwParm_POS_OT = uwParm_POS2;  // Position 2 als OT
+                mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
+            }
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case MC_CYCLE_BASIC_READY: // Signalauswertung wenn ready
+
+        switch (ubSignal)
+        {
+        case MC_SIGNAL_HOME:
+
+            mMC_SET_STATE(MC_STATE_HOME);
+            break;
+
+        case MC_SIGNAL_PUNCH:
+
+            mMC_SET_STATE(MC_STATE_PUNCH); // PUNCH starten
+            break;
+
+        case MC_SIGNAL_FORM:
+
+            mMC_SET_STATE(MC_STATE_FORM); // FORM starten
+            break;
+
+        case MC_SIGNAL_HOVER:
+
+            mMC_SET_STATE(MC_STATE_HOVER); // FORM starten
+            break;
+
+        case MC_SIGNAL_SEEK_UD_POS1:
+
+            if (mHS2_GET_HS2_FLAG_ECO_POTI)
+            {
+                uwParm_POS_OT = uwParm_POS1;  // Position 1 als OT
+                mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
+            }
+            break;
+
+        case MC_SIGNAL_SEEK_UD_POS2:
+
+            if (mHS2_GET_HS2_FLAG_ECO_POTI)
+            {
+                uwParm_POS_OT = uwParm_POS2;  // Position 2 als OT
+                mMC_SET_STATE(MC_STATE_SEEK); // SEEK starten
+            }
+            break;
+
+        case MC_SIGNAL_JOG_START:
+
+            mMC_SET_STATE(MC_STATE_JOG); // JOG starten
+            break;
+
+        default:
+
+            break;
+        }
+
+        // READY erzeugen: ------------------------------------------------
+        //
+        //  - HOME muß stattgefunden haben ( = implizit in diesem Zustand )
+        //  - Parameter müssen gut sein
+        //
+        if (mHS2_GET_FLAG0_PARMOK && mHS2_GET_FLAG0_HOMEOK) // Wenn parameter gültig ?
+        {
+            if (!uwParm_POS_OT)
+            {
+                uwParm_POS_OT = uwParm_POS1;
+            }
+
+            if (uwParm_RAMPOS <= uwParm_POS6) // Oberhalb POS6 genuegt, P0047-72
+            {
+                mHS2_SET_DOUT_READY;
+            }
+            else
+            {
+                mHS2_CLR_DOUT_READY; // P0047-72
+            }
+
+            // Entschaerfte Fenster fuer Auto-Start des SEEK
+            ubTmp1 = ubParm_PARM_OT2 + (ubParm_PARM_OT2 >> 1);
+            ubTmp2 = ubParm_PARM_UT2 + (ubParm_PARM_UT2 >> 1);
+            if ((uwParm_RAMPOS < (uwParm_POS_OT - (int16)ubTmp2)) ||
+                (uwParm_RAMPOS > (uwParm_POS_OT + (int16)ubTmp1)))
+            {
+                // mHS2_CLR_DOUT_READY;                 // P0047-72
+                mMC_SET_STATE(MC_STATE_SEEK); // Auto-SEEK starten
+            }
+        }
+        break;
+
+    default: // Ungültiger Zustand !!!
+
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Im Zweifel alles Aus
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        break;
+    } // Ende des Zustands-Automat
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McyclePunchStateMachine(  int8 ubSignal )
+//  Parameter   : -
+//  Return      : -
+//
+// Diese State Machine läuft zur Bearbeitung eines PUNCH Zyklus.
+//
+//*********************************************************************
+void McyclePunchStateMachine(int8 ubSignal)
+{
+    static int8 ubBoostTimeOld = 0;
+
+    switch (ubMcState)
+    {
+    case MC_CYCLE_PUNCH_START0:
+
+        mHS2_CLR_HS2_FLAG_PUNCHREQ;               // Request Flag löschen
+        mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_BUSY); // Status
+
+        if (!mHS2_GET_FLAG0_PARMOK) // Parameter o.k. ?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PARMERR); // Status: keine guten Parameter
+            mMC_SET_STATE(MC_STATE_BASIC_LOCKED);  // Befehl abweisen !
+            mHS2_CLR_DOUT_READY;                   // Fehler !
+            return;
+        }
+
+        mHS2_CLR_DOUT0_VALVES;
+        mHS2_SET_HS2_FLAG_ACK_BUSY;                // Busy Flag setzen
+        mHS2_SET_STATUS0(MC_CYCLE_PUNCH);          // Neuer Status
+        mHS2_CLR_DOUT_READY;                       // Zyklus aktiv
+        mHS2_CLR_DOUT_F_UP;                        // Spule Fast Up stromlos
+        mHS2_SET_DOUT_F_DOWN;                      // Spule Fast Down bestromen
+        mHS2_SET_BOOSTREQ_0;                       // und Schnellerregen
+        uwTimer2 = 10;                             // Zeitverzögerung für Vorerregung 10 ms
+        mTIMER_SET_TMR2RUN;                        // Timer starten
+        uwTimer3 = 5000;                           // Timeoutcounter vorbelegen 5000 ms
+        mTIMER_SET_TMR3RUN;                        // Timer starten
+        mMC_SET_STATE(MC_STATE_PUNCH_START1_WAIT); // Nächster Zustand
+        break;
+
+    case MC_CYCLE_PUNCH_START1_WAIT:
+
+        if (!mTIMER_GET_TMR2RUN) // Wartezeit abgelaufen?
+        {
+            mMC_SET_STATE(MC_STATE_PUNCH_START1); // Ja => weiter
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_START1:
+
+        if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_OT1) // OT verlassen ?
+        {
+            mHS2_SET_DOUT_F_UP;                 // Spule Fast Up vorerregen
+            mMC_SET_STATE(MC_STATE_PUNCH_DOWN); // Ja => weiter
+        }
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_TMOUT_UT); // Status
+            mMC_SET_STATE(MC_STATE_PUNCH_TIMEOUT);        // Ja => Timeout Behandlung
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_DOWN:
+
+        // Signal setzen
+
+        if (uwParm_RAMPOS > uwParm_POS5 - (int16)ubParm_PARM_UT1) // UT erreicht ?
+        {
+            mHS2_SET_DOUT_UT;                 // Signal setzen
+            mHS2_CLR_DOUT_F_DOWN;             // Spule Fast Down stromlos
+            mHS2_SET_BOOSTREQ_1;              // Spule Fast Up schnellerregen
+            uwTimer2 = 3;                     // Zeitverzögerung für UT verlassen
+            mTIMER_SET_TMR2RUN;               // Timer starten
+            mMC_SET_STATE(MC_STATE_PUNCH_UT); // Nächster Zustand
+        }
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_TMOUT_UT); // Status
+            mMC_SET_STATE(MC_STATE_PUNCH_TIMEOUT);        // Ja => Timeout Behandlung
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_UT:
+
+        if (!mTIMER_GET_TMR2RUN)
+        {
+            if (uwParm_RAMPOS < uwParm_POS5 - (int16)ubParm_PARM_UT1) // UT verlassen ?
+            {
+                mMC_SET_STATE(MC_STATE_PUNCH_UP); // Nächster Zustand
+            }
+            if (!mTIMER_GET_TMR3RUN) // Timeout?
+            {
+                mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_TMOUT_OT); // Status
+                mMC_SET_STATE(MC_STATE_PUNCH_TIMEOUT);        // Ja => Timeout Behandlung
+            }
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_UP:
+
+        if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
+        {
+            mHS2_CLR_HS2_FLAG_PUNCHREQ;          // Request Flag löschen
+            mHS2_SET_DOUT_READY;                 // Ready ausgeben
+            mHS2_CLR_DOUT_UT;                    // UT Signal rücksetzen
+            mMC_SET_STATE(MC_STATE_PUNCH_READY); // Nächster Zustand
+        }
+        if (uwParm_RAMPOS < uwParm_POS_OT + ubParm_PARM_OT1) // OT Fenster erreicht ?
+        {
+            mHS2_CLR_DOUT_F_UP;                 // Spule Fast Up stromlos
+            ubBoostTimeOld = ubParm_PARM_BOOST; // Alte Boostzeit sichern
+            mHS2_SET_BOOST_TIME_3_5;            // Boostzeit 3.5 sek.
+            mHS2_SET_BOOSTREQ_0;                // L Down Schnellerregen
+            mMC_SET_STATE(MC_STATE_PUNCH_UP_1); // Nächster Zustand
+        }
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_PUNCH_TIMEOUT);        // Ja => Timeout Behandlung
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_UP_1:
+
+        if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
+        {
+            mHS2_CLR_HS2_FLAG_PUNCHREQ;       // Request Flag löschen
+            mHS2_SET_DOUT_READY;              // Ready ausgeben
+            mHS2_CLR_DOUT_UT;                 // UT Signal rücksetzen
+            uwTimer2 = 15;                    // TIMEOUT COUNTER vorbelegen 4ms
+            mTIMER_SET_TMR2RUN;               // TIMEOUT COUNTER starten
+            mMC_SET_STATE(MC_STATE_PUNCH_OT); // Nächster Zustand
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_PUNCH_TIMEOUT);        // Ja => Timeout Behandlung
+        }
+
+        break;
+
+    case MC_CYCLE_PUNCH_READY:
+
+        if (uwParm_RAMPOS < uwParm_POS_OT + ubParm_PARM_OT1) // OT erreicht ?
+        {
+            mHS2_CLR_DOUT_F_UP;                 // Spule Fast Up stromlos
+            ubBoostTimeOld = ubParm_PARM_BOOST; // Alte Boostzeit sichern
+            mHS2_SET_BOOST_TIME_3_5;            // Boostzeit 3.5 sek.
+            mHS2_SET_BOOSTREQ_0;                // L Down Schnellerregen  zum Stop
+            uwTimer2 = 15;                      // TIMEOUT COUNTER vorbelegen 4ms
+            mTIMER_SET_TMR2RUN;                 // TIMEOUT COUNTER starten
+            mMC_SET_STATE(MC_STATE_PUNCH_OT);
+        }
+
+        if (ubSignal == MC_SIGNAL_PUNCH) // Signal für Neustart?
+        {
+            ubParm_PARM_BOOST = ubBoostTimeOld; // Alte Boostzeit Zurück
+            mMC_SET_STATE(MC_STATE_PUNCH);      // Gleich wieder starten
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_PUNCH_TIMEOUT);        // Ja => Timeout Behandlung
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_OT:
+
+        if (ubSignal == MC_SIGNAL_PUNCH) // Signal für Neustart?
+        {
+            ubParm_PARM_BOOST = ubBoostTimeOld; // Alte Boostzeit Zurück
+            mMC_SET_STATE(MC_STATE_PUNCH);      // Gleich wieder starten
+        }
+        else
+        {
+            if (!mTIMER_GET_TMR2RUN)
+            {
+                ubParm_PARM_BOOST = ubBoostTimeOld;     // Alte Boostzeit Zurück
+                mHS2_SET_STATUS1(HS2_STATUS1_PUNCH_OK); // Status
+                mHS2_CLR_HS2_FLAG_ACK_BUSY;             // Nicht mehr Busy
+                mHS2_SET_STATUS0(MC_CYCLE_BASIC);       // Neuer Status
+                mTIMER_CLR_TMR3RUN;                     // TIMER wieder freigeben
+                mMC_SET_STATE(MC_STATE_BASIC_READY);
+            }
+        }
+        break;
+
+    case MC_CYCLE_PUNCH_TIMEOUT:
+
+        // STATUS1 wurde bereits gesetzt, je nach Ursache !
+        ubParm_PARM_BOOST = ubBoostTimeOld; // Alte Boostzeit Zurück
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC); // Neuer Status
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED);
+        mHS2_CLR_DOUT_READY;   // Fehler !
+        mHS2_CLR_FLAG0_HOMEOK; // Schief gegangen
+        break;
+
+    default:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC); // Neuer Status
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED);
+        mHS2_CLR_DOUT_READY;   // Fehler !
+        mHS2_CLR_FLAG0_HOMEOK; // Schief gegangen
+        break;
+    }
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McycleFormStateMachine( ubSignal);
+//  Parameter   : -
+//  Return      : -
+//
+// Diese State Machine läuft zur Bearbeitung eines FORM Zyklus.
+//
+//*********************************************************************
+void McycleFormStateMachine(int8 ubSignal)
+{
+    static int8 ubBoostTimeOld = 0;
+
+    switch (ubMcState)
+    {
+    case MC_CYCLE_FORM_START0:
+
+        mHS2_CLR_HS2_FLAG_FORMREQ; // Request Flag löschen
+
+        if (!mHS2_GET_FLAG0_PARMOK) // Parameter o.k. ?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PARMERR); // Status: keine guten Parameter
+            mMC_SET_STATE(MC_STATE_BASIC_LOCKED);  // Befehl abweisen !
+            mHS2_CLR_DOUT_READY;                   // Fehler !
+            return;
+        }
+
+        mHS2_SET_STATUS1(HS2_STATUS1_FORM_BUSY); // Status
+        mHS2_SET_HS2_FLAG_ACK_BUSY;              // Zyklus aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_FORM);         // Status = Prägen
+        mHS2_CLR_DOUT0_VALVES;                   // Alle Ventile aus
+        mHS2_CLR_DOUT_READY;                     // Zyklus aktiv
+        mHS2_SET_DOUT_F_DOWN;                    // Spule schnell nach unten
+        mMC_SET_STATE(MC_STATE_FORM_DOWN);       // nächster Zustand
+        uwTimer3 = 2000;                         // Timeout-Timer aufziehen
+        mTIMER_SET_TMR3RUN;                      // Timer starten
+
+        if (ubSignal == MC_SIGNAL_FORM_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_FORM_UP0); // Nach OT fahren
+        }
+
+        break;
+
+    case MC_CYCLE_FORM_DOWN:
+
+        if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_UT1) // OT verlassen
+        {
+            mMC_SET_STATE(MC_STATE_FORM_UT); // In UT warten
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // OT nicht verlassen - Timeout !
+        {
+            mHS2_SET_STATUS1(100);                // Status = Prägen HS2_STATUS1_FORM_TMOUT_UT
+            mMC_SET_STATE(MC_STATE_FORM_TIMEOUT); // nächster Zustand
+        }
+
+        if (ubSignal == MC_SIGNAL_FORM_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_FORM_UP0); // Nach OT fahren
+        }
+
+        break;
+
+    case MC_CYCLE_FORM_UT:
+
+        if (ubSignal == MC_SIGNAL_FORM_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_FORM_UP0); // Nach OT fahren
+        }
+
+        break;
+
+    case MC_CYCLE_FORM_UP0: // Ventile schalten für: fahre nach OT
+
+        mHS2_CLR_DOUT_F_DOWN; // Ja, Spule L1 stromlos
+        mHS2_SET_DOUT_F_UP;
+        uwTimer3 = 2000;                 // Timeout-Timer aufziehen
+        mTIMER_SET_TMR3RUN;              // Timer starten
+        mMC_SET_STATE(MC_STATE_FORM_UP); // Nächster Zustand
+
+        break;
+
+    case MC_CYCLE_FORM_UP:
+
+        if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
+        {
+            mHS2_SET_DOUT_READY;                // Ready ausgeben
+            mHS2_CLR_DOUT_UT;                   // Signal rücksetzen
+            mHS2_CLR_HS2_FLAG_FORMREQ;          // Request Flag löschen
+            mHS2_SET_STATUS0(MC_CYCLE_FORM);    // Status = Ready
+            mMC_SET_STATE(MC_STATE_FORM_READY); // Nächster Zustand
+        }
+
+        if (uwParm_RAMPOS < uwParm_POS_OT + ubParm_PARM_OT1) // OT Fenster erreicht ?
+        {
+            mHS2_CLR_DOUT_F_UP;                 // Spule schnell Up abschalten
+            ubBoostTimeOld = ubParm_PARM_BOOST; // Alte Boostzeit sichern
+            mHS2_SET_BOOST_TIME_3_5;            // Boostzeit 3.5 sek.
+            mHS2_SET_BOOSTREQ_0;                // L Down Schnellerregen  zum
+            mMC_SET_STATE(MC_STATE_FORM_UP_1);  // Nächster Zustand
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_FORM_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_FORM_TIMEOUT);        // Nächster Zustand
+        }
+        break;
+
+    case MC_CYCLE_FORM_UP_1: // Auf Ready warten
+
+        if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
+        {
+            mHS2_SET_DOUT_READY;             // Ready ausgeben
+            mHS2_CLR_DOUT_UT;                // Signal rücksetzen
+            mHS2_CLR_HS2_FLAG_FORMREQ;       // Request Flag löschen
+            mHS2_SET_STATUS0(MC_CYCLE_FORM); // Status = Ready
+            mMC_SET_STATE(MC_STATE_FORM_OT); // Nächster Zustand
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_FORM_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_FORM_TIMEOUT);        // Nächster Zustand
+        }
+
+        break;
+
+    case MC_CYCLE_FORM_READY:
+
+        ubParm_PARM_BOOST = ubBoostTimeOld;
+        if (uwParm_RAMPOS < uwParm_POS_OT + ubParm_PARM_OT1) // OT erreicht ?
+        {
+            mHS2_CLR_DOUT_F_UP;                 // Spule schnell Up abschalten
+            ubBoostTimeOld = ubParm_PARM_BOOST; // Alte Boostzeit sichern
+            mHS2_SET_BOOST_TIME_3_5;            // Boostzeit 3.5 sek.
+            mHS2_SET_BOOSTREQ_0;                // L Down Schnellerregen  zum Stop
+            uwTimer2 = 15;                      // TIMER vorbelegen 15ms
+            mTIMER_SET_TMR2RUN;                 // TIMER starten
+            mMC_SET_STATE(MC_STATE_FORM_OT);    // Nächster Zustand
+        }
+
+        if (ubSignal == MC_SIGNAL_FORM) // Neustart?
+        {
+            mMC_SET_STATE(MC_STATE_FORM); // Gleich wieder starten
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_FORM_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_FORM_TIMEOUT);        // Fehler
+        }
+        break;
+
+    case MC_CYCLE_FORM_OT:
+
+        ubParm_PARM_BOOST = ubBoostTimeOld;
+        if (ubSignal == MC_SIGNAL_FORM) // Neustart?
+        {
+            mMC_SET_STATE(MC_STATE_FORM); // Gleich wieder starten
+        }
+        else
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_FORM_OK); // Neuer Status 1
+            mHS2_SET_STATUS0(MC_CYCLE_BASIC);      // Neuer Status 0
+            mHS2_CLR_HS2_FLAG_ACK_BUSY;            // Nein, Zyklus nicht mehr aktiv
+            mTIMER_CLR_TMR3RUN;                    // TIMER wieder freigeben
+            mMC_SET_STATE(MC_STATE_BASIC_READY);   // Zurück
+        }
+        break;
+
+    case MC_CYCLE_FORM_TIMEOUT: // Timeout Behandlung
+
+        // STATUS1 wurde bereits je nach Ursache gesetzt
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;
+        ubParm_PARM_BOOST = ubBoostTimeOld;
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Neuer Status
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        mHS2_CLR_FLAG0_HOMEOK;                // Schief gegangen
+        mHS2_CLR_DOUT0_VALVES;                // Ventile aus
+        break;
+
+    default:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Neuer Status
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        mHS2_CLR_FLAG0_HOMEOK;                // Schief gegangen
+        break;
+    }
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McycleHoverStateMachine( ubSignal);
+//  Parameter   : ubSignal
+//  Return      : -
+//
+// Diese State Machine läuft zur Bearbeitung eines HOVER Zyklus.
+//
+//*********************************************************************
+void McycleHoverStateMachine(int8 ubSignal)
+{
+    static int8 ubBoostTimeOld = 0;
+    int8        ubTmp;
+
+    switch (ubMcState)
+    {
+    case MC_CYCLE_HOVER_START0:
+
+        mHS2_CLR_HS2_FLAG_HOVERREQ; // Request Flag löschen
+
+        if (!mHS2_GET_FLAG0_PARMOK) // Parameter o.k. ?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_PARMERR); // Status: keine guten Parameter
+            mMC_SET_STATE(MC_STATE_BASIC_LOCKED);  // Befehl abweisen !
+            mHS2_CLR_DOUT_READY;                   // Fehler !
+            return;
+        }
+
+        mHS2_SET_STATUS1(HS2_STATUS1_HOVER_BUSY); // Status
+        mHS2_SET_HS2_FLAG_ACK_BUSY;               // Zyklus aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_HOVER);         // Status = Prägen
+        mHS2_CLR_DOUT0_VALVES;                    // Alle Ventile aus
+        mHS2_CLR_DOUT_READY;                      // Zyklus aktiv
+        mHS2_SET_DOUT_F_DOWN;                     // Spule schnell nach unten
+        mMC_SET_STATE(MC_STATE_HOVER_DOWN);       // nächster Zustand
+        uwTimer3 = 2000;                          // Timeout-Timer aufziehen
+        mTIMER_SET_TMR3RUN;                       // Timer starten
+
+        if (ubSignal == MC_SIGNAL_HOVER_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_HOVER_UP0); // Nach OT fahren
+        }
+
+        break;
+
+    case MC_CYCLE_HOVER_DOWN:
+
+        if (uwParm_RAMPOS > uwParm_POS_OT + (int16)ubParm_PARM_UT1) // OT verlassen
+        {
+            mHS2_SET_DOUT_F_UP;                    // Spule Fast Up vorerregen.
+            mMC_SET_STATE(MC_STATE_HOVER_SEEK_UT); // Nach UT fahren
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // OT nicht verlassen - Timeout !
+        {
+            mHS2_SET_STATUS1(100);                 // Status = Prägen HS2_STATUS1_HOVER_TMOUT_UT
+            mMC_SET_STATE(MC_STATE_HOVER_TIMEOUT); // nächster Zustand
+        }
+
+        if (ubSignal == MC_SIGNAL_HOVER_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_HOVER_UP0); // Nach OT fahren
+        }
+
+        break;
+
+    case MC_CYCLE_HOVER_SEEK_UT:
+
+        ubTmp = ubParm_PARM_UT2 - (ubParm_PARM_UT2 >> 2);
+        if (uwParm_RAMPOS > (uwParm_POS5 - (int16)ubTmp)) // Stössel unterhalb oberer
+        {                                                 // Grenze?
+            mHS2_CLR_DOUT_F_DOWN;                         // Spule Slow Down Stromlos
+            mHS2_CLR_DOUT_F_UP;                           // Spule Slow Up war bereits voreeregt
+            mHS2_SET_BOOSTREQ_1;                          // Boost Puls auf Fast-UP
+            uwTimer2 = 4;                                 // TIMER vorbelegen 4 ms
+            mTIMER_SET_TMR2RUN;                           // TIMER starten
+            mMC_SET_STATE(MC_STATE_HOVER_UT);             // Fertig ! P0047-01/Bra
+        }
+
+        if (ubSignal == MC_SIGNAL_HOVER_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_HOVER_UP0); // Nach OT fahren
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // OT nicht verlassen - Timeout !
+        {
+            mHS2_SET_STATUS1(
+                HS2_STATUS1_HOVER_TMOUT_UT);       // Status = Prägen HS2_STATUS1_HOVER_TMOUT_UT
+            mMC_SET_STATE(MC_STATE_HOVER_TIMEOUT); // nächster Zustand
+        }
+        break;
+
+    case MC_CYCLE_HOVER_UT:
+
+        if ((uwParm_RAMPOS > uwParm_POS5 - (int16)ubParm_PARM_UT1) && // UT erreicht ?
+            (uwParm_RAMPOS < uwParm_POS5 + (int16)ubParm_PARM_UT1))
+        {
+            mHS2_SET_DOUT_UT; // Signal setzen
+        }
+        else
+        {
+            mHS2_CLR_DOUT_UT; // Signal löschen
+        }
+
+        if (ubSignal == MC_SIGNAL_HOVER_END) // Signal = Ende ?
+        {
+            mMC_SET_STATE(MC_STATE_HOVER_UP0); // Nach OT fahren
+        }
+
+        break;
+
+    case MC_CYCLE_HOVER_UP0: // Ventile schalten für: fahre nach OT
+
+        mHS2_CLR_DOUT_F_DOWN; // Ja, Spule L1 stromlos
+        mHS2_SET_DOUT_F_UP;
+        uwTimer3 = 2000;                  // Timeout-Timer aufziehen
+        mTIMER_SET_TMR3RUN;               // Timer starten
+        mMC_SET_STATE(MC_STATE_HOVER_UP); // Nächster Zustand
+
+        break;
+
+    case MC_CYCLE_HOVER_UP:
+
+        if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
+        {
+            mHS2_SET_DOUT_READY;                 // Ready ausgeben
+            mHS2_CLR_DOUT_UT;                    // Signal rücksetzen
+            mHS2_CLR_HS2_FLAG_HOVERREQ;          // Request Flag löschen
+            mHS2_SET_STATUS0(MC_CYCLE_HOVER);    // Status = Ready
+            mMC_SET_STATE(MC_STATE_HOVER_READY); // Nächster Zustand
+        }
+
+        if (uwParm_RAMPOS < uwParm_POS_OT + ubParm_PARM_OT1) // OT Fenster erreicht ?
+        {
+            mHS2_CLR_DOUT_F_UP;                 // Spule schnell Up abschalten
+            ubBoostTimeOld = ubParm_PARM_BOOST; // Alte Boostzeit sichern
+            mHS2_SET_BOOST_TIME_3_5;            // Boostzeit 3.5 sek.
+            mHS2_SET_BOOSTREQ_0;                // L Down Schnellerregen  zum
+            mMC_SET_STATE(MC_STATE_HOVER_UP_1); // Nächster Zustand
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_HOVER_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_HOVER_TIMEOUT);        // Nächster Zustand
+        }
+        break;
+
+    case MC_CYCLE_HOVER_UP_1: // Auf Ready warten
+
+        if (uwParm_RAMPOS < uwParm_POS6) // Ready Fenster erreicht ?
+        {
+            mHS2_SET_DOUT_READY;              // Ready ausgeben
+            mHS2_CLR_DOUT_UT;                 // Signal rücksetzen
+            mHS2_CLR_HS2_FLAG_FORMREQ;        // Request Flag löschen
+            mHS2_SET_STATUS0(MC_CYCLE_HOVER); // Status = Ready
+            mMC_SET_STATE(MC_STATE_HOVER_OT); // Nächster Zustand
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_HOVER_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_HOVER_TIMEOUT);        // Nächster Zustand
+        }
+
+        break;
+
+    case MC_CYCLE_HOVER_READY:
+
+        ubParm_PARM_BOOST = ubBoostTimeOld;
+        if (uwParm_RAMPOS < uwParm_POS_OT + ubParm_PARM_OT1) // OT erreicht ?
+        {
+            mHS2_CLR_DOUT_F_UP;                 // Spule schnell Up abschalten
+            ubBoostTimeOld = ubParm_PARM_BOOST; // Alte Boostzeit sichern
+            mHS2_SET_BOOST_TIME_3_5;            // Boostzeit 3.5 sek.
+            mHS2_SET_BOOSTREQ_0;                // L Down Schnellerregen  zum Stop
+            uwTimer2 = 15;                      // TIMER vorbelegen 15ms
+            mTIMER_SET_TMR2RUN;                 // TIMER starten
+            mMC_SET_STATE(MC_STATE_HOVER_OT);   // Nächster Zustand
+        }
+
+        if (ubSignal == MC_SIGNAL_HOVER) // Neustart?
+        {
+            mMC_SET_STATE(MC_STATE_HOVER); // Gleich wieder starten
+        }
+
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_HOVER_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_HOVER_TIMEOUT);        // Fehler
+        }
+        break;
+
+    case MC_CYCLE_HOVER_OT:
+
+        ubParm_PARM_BOOST = ubBoostTimeOld;
+        if (ubSignal == MC_SIGNAL_HOVER) // Neustart?
+        {
+            mMC_SET_STATE(MC_STATE_HOVER); // Gleich wieder starten
+        }
+        else
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_HOVER_OK); // Neuer Status 1
+            mHS2_SET_STATUS0(MC_CYCLE_BASIC);       // Neuer Status 0
+            mHS2_CLR_HS2_FLAG_ACK_BUSY;             // Nein, Zyklus nicht mehr aktiv
+            mTIMER_CLR_TMR3RUN;                     // TIMER wieder freigeben
+            mMC_SET_STATE(MC_STATE_BASIC_READY);    // Zurück
+        }
+        break;
+
+    case MC_CYCLE_HOVER_TIMEOUT: // Timeout Behandlung
+
+        // STATUS1 wurde bereits je nach Ursache gesetzt
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;
+        ubParm_PARM_BOOST = ubBoostTimeOld;
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Neuer Status
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        mHS2_CLR_FLAG0_HOMEOK;                // Schief gegangen
+        mHS2_CLR_DOUT0_VALVES;                // Ventile aus
+        break;
+
+    default:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Neuer Status
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        mHS2_CLR_FLAG0_HOMEOK;                // Schief gegangen
+        break;
+    }
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McycleHomeStateMachine( ubSignal );
+//  Parameter   : Signal von Ausen
+//  Return      : -
+//
+// Diese State Machine läuft zur Bearbeitung des Referenzfahrens
+//
+//*********************************************************************
+void McycleHomeStateMachine(int8 ubSignal)
+{
+    switch (ubMcState)
+    {
+    case MC_CYCLE_HOME_START:
+
+        mHS2_SET_STATUS1(HS2_STATUS1_HOME_BUSY); // Status
+        mHS2_CLR_FLAG0_HOMEOK;                   // Neuer Versuch
+        mHS2_SET_HS2_FLAG_ACK_BUSY;              // Zyklus aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_HOME);         // Neuer Status
+        mHS2_CLR_DOUT_READY;                     // Kein Ready
+        mHS2_CLR_DOUT0_VALVES;                   // Alle Ventile aus
+        mMC_SET_STATE(MC_STATE_HOME_F_UP);       // Nächster Zustand
+        uwParm_POS_OT = 0;
+        break;
+
+    case MC_CYCLE_HOME_F_UP:
+
+        mHS2_SET_DOUT_F_UP; // Spule Fast Up bestromen
+        uwTimer3 = 5000;    // TIMEOUT COUNTER vorbelegen 5000 ms dezimal P0047-02/Bra
+        mTIMER_SET_TMR3RUN; // TIMEOUT COUNTER starten
+        mMC_SET_STATE(MC_STATE_HOME_SEEK_1); // Nächster Zustand
+        break;
+
+    case MC_CYCLE_HOME_SEEK_1:
+
+        if (uwParm_RAMPOS < HS2_REFPOS1) // Stössel oberhalb Parameter 1?
+        {
+            mHS2_CLR_DOUT_F_UP;   // Spule Fast Up stromlos
+            mHS2_SET_DOUT_F_DOWN; // Spule Fast Down bestromen
+            uwTimer3 = 500;       // TIMEOUT COUNTER vorbelegen 500 ms dezimal P0047-01/Bra
+            mTIMER_SET_TMR3RUN;   // TIMEOUT COUNTER starten
+            mMC_SET_STATE(MC_STATE_HOME_SEEK_2); // Nächster Zustand
+        }
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_HOME_TMOUT_OT); // Status
+            mMC_SET_STATE(MC_STATE_HOME_TIMEOUT);        // Ja !
+        }
+        break;
+
+    case MC_CYCLE_HOME_SEEK_2:
+
+        if (uwParm_RAMPOS > HS2_REFPOS2) // Stössel unterhalb Parameter 2?
+        {
+            mHS2_CLR_DOUT_F_DOWN; // Spule Slow Down stromlos
+            // mHS2_SET_BOOSTREQ_1;                    // F_UP schnellerregen DEBUG P0047-70
+            mMC_SET_STATE(MC_STATE_HOME_READY); // Nächster Zustand
+        }
+        if (!mTIMER_GET_TMR3RUN) // Timeout?
+        {
+            mHS2_SET_STATUS1(HS2_STATUS1_HOME_TMOUT_UT); // Status
+            mMC_SET_STATE(MC_STATE_HOME_TIMEOUT);        // Ja !
+        }
+        break;
+
+    case MC_CYCLE_HOME_READY:
+
+        mHS2_SET_STATUS1(HS2_STATUS1_HOME_OK);  // Status
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;             // Zyklus nicht mehr aktiv
+        mMC_SET_STATE(MC_STATE_BASIC_UNLOCKED); // Zurück
+        // mHS2_SET_DOUT_NOERROR;                  // Fehlerbit löschen ! P0047-70: ist jetzt ACK
+        mHS2_SET_FLAG0_HOMEOK; // Erfolg merken
+        break;
+
+    case MC_CYCLE_HOME_TIMEOUT:
+
+        // STATUS0 wurde bereits je nach Ursache gesetzt !
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;           // Zyklus nicht mehr aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Status gesperrt
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        break;
+
+    default:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;           // Zyklus nicht mehr aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Status gesperrt
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        break;
+    }
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McycleSeekStateMachine( int8 ubSignal )
+//  Parameter   : Signal
+//  Return      : -
+//  Aktion      : SEEK kommando ausführen
+//
+//  OT Controlle + Korrektur
+//
+//*********************************************************************
+void McycleSeekStateMachine(int8 ubSignal)
+{
+    static int8 ubCounter = 0;
+    int8        ubTmp;
+
+    ubTmp = 0;
+
+    if (!mHS2_GET_FLAG0_PARMOK) // Parameter o.k. ?
+    {
+        mMC_SET_STATE(MC_CYCLE_BASIC_LOCKED); // Befehl abweisen !
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        return;
+    }
+
+    switch (ubSignal)
+    {
+    case MC_SIGNAL_SEEK_UD_POS1: // Position 1 ?
+
+        uwParm_POS_OT = uwParm_POS1;
+        mHS2_CLR_HS2_FLAG_SEEKPOS1REQ;
+        mMC_SET_STATE(MC_STATE_SEEK);
+        break;
+
+    case MC_SIGNAL_SEEK_UD_POS2: // Position 2 ?
+
+        uwParm_POS_OT = uwParm_POS2;
+        mHS2_CLR_HS2_FLAG_SEEKPOS2REQ;
+        mMC_SET_STATE(MC_STATE_SEEK);
+        break;
+
+    default:
+
+        break;
+    }
+
+    switch (ubMcState)
+    {
+    case MC_CYCLE_SEEK_START:
+
+        ubCounter++;
+        mHS2_CLR_DOUT0_VALVES;                   // Alle Ventile aus
+        mHS2_SET_STATUS1(HS2_STATUS1_SEEK_BUSY); // Status
+        mHS2_SET_HS2_FLAG_ACK_BUSY;              // Zyklus aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_SEEK);         // Status seek
+        uwTimer3 = 5000;    // TIMEOUT COUNTER vorbelegen 5000ms P0047-01/Bra Dezimal !
+        mTIMER_SET_TMR3RUN; // TIMEOUT COUNTER starten
+        uwTimer2 = 15;      // TIMER vorbelegen 15 ms
+        mTIMER_SET_TMR2RUN; // TIMER starten
+        // mHS2_CLR_DOUT_READY;            		    // P0047-72: READY bleibt High
+
+        if (uwParm_RAMPOS < uwParm_POS_OT) // Stössel oberhalb?
+        {
+            mHS2_SET_DOUT_F_DOWN;              // Spule Slow Down bestromen
+            mHS2_CLR_DOUT_F_UP;                // Andere Spule AUS P0047-01/Bra
+            mMC_SET_STATE(MC_STATE_SEEK_DOWN); // Nächster Zustand: auf Position warten
+            break;
+        }
+        else if (uwParm_RAMPOS > uwParm_POS_OT) // Stössel unterhalb?
+        {
+            mHS2_SET_DOUT_F_UP;              // Spule Slow Up bestromen
+            mHS2_CLR_DOUT_F_DOWN;            // Andere Spule AUS P0047-01/Bra
+            mMC_SET_STATE(MC_STATE_SEEK_UP); // Nächster Zustand: auf Position warten
+            break;
+        }
+        else
+        {
+            mMC_SET_STATE(MC_STATE_SEEK_END); // Stössel im Fenster => Ende
+            break;
+        }
+
+        break;
+
+    case MC_CYCLE_SEEK_DOWN:
+
+        if (!mTIMER_GET_TMR2RUN) // hat F_DN sicher angezogen ?
+        {
+            mHS2_SET_DOUT_F_UP; // Spule Slow Up vor-bestromen
+        }
+
+        if (1) // ! mTIMER_GET_TMR2RUN )
+        {
+            ubTmp = ubParm_PARM_UT2 - (ubParm_PARM_UT2 >> 2);
+            if (uwParm_RAMPOS > (uwParm_POS_OT - (int16)ubTmp)) // Stössel unterhalb oberer
+            {                                                   // Grenze?
+                mHS2_CLR_DOUT_F_DOWN;                           // Spule Slow Down Stromlos
+                mHS2_CLR_DOUT_F_UP;               // Spule Slow Up war bereits voreeregt
+                mHS2_SET_BOOSTREQ_1;              // Boost Puls auf Fast-UP
+                uwTimer2 = 4;                     // TIMER vorbelegen 4 ms
+                mTIMER_SET_TMR2RUN;               // TIMER starten
+                mMC_SET_STATE(MC_STATE_SEEK_END); // Fertig ! P0047-01/Bra
+            }
+            if (!mTIMER_GET_TMR3RUN) // Timeout?
+            {
+                mHS2_SET_STATUS1(HS2_STATUS1_SEEK_TMOUT_UT); // Status
+                mMC_SET_STATE(MC_STATE_SEEK_TIMEOUT);        // Timeout Behandlung
+            }
+        }
+        break;
+
+    case MC_CYCLE_SEEK_UP:
+
+        if (!mTIMER_GET_TMR2RUN) // hat F_UP sicher angezogen ?
+        {
+            mHS2_SET_DOUT_F_DOWN; // Spule Slow Up vor-bestromen
+        }
+
+        if (1) // ! mTIMER_GET_TMR2RUN )
+        {
+            ubTmp = ubParm_PARM_OT2 - (ubParm_PARM_OT2 >> 2);
+            if (uwParm_RAMPOS < (uwParm_POS_OT + (int16)ubTmp)) // Stössel oberhalb unterer
+            {                                                   // Grenze?
+                mHS2_CLR_DOUT_F_UP;                             // Spule Fast Up Stromlos
+                mHS2_CLR_DOUT_F_DOWN;             // Spule Fast Dn war bereits voreeregt
+                mHS2_SET_BOOSTREQ_0;              // Boost Puls auf Fast-DOWN
+                uwTimer2 = 4;                     // TIMER vorbelegen 4 ms
+                mTIMER_SET_TMR2RUN;               // TIMER starten
+                mMC_SET_STATE(MC_STATE_SEEK_END); // Fertig ! P0047-01/Bra
+            }
+            if (!mTIMER_GET_TMR3RUN) // Timeout?
+            {
+                mHS2_SET_STATUS1(HS2_STATUS1_SEEK_TMOUT_OT); // Status
+                mMC_SET_STATE(MC_STATE_SEEK_TIMEOUT);        // Timeout Behandlung
+            }
+        }
+        break;
+
+    case MC_CYCLE_SEEK_END:
+
+        ubCounter = 0;
+        mHS2_SET_STATUS1(HS2_STATUS1_SEEK_OK); // Status
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);      // Status Ready
+        mHS2_CLR_DOUT_F_UP;                    // Spule Slow Up Stromlos
+        mHS2_CLR_DOUT_F_DOWN;                  // Spule Slow Down Stromlos
+        mHS2_SET_DOUT_READY;                   // Ready ausgeben
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;            // Zyklus nicht mehr aktiv
+        mMC_SET_STATE(MC_STATE_BASIC_READY);   // Zurück
+        mHS2_SET_HS2_FLAG_SEEKFINISH;          // Beendigung signalisieren
+        break;
+
+        if (!mTIMER_GET_TMR2RUN)
+        {
+            if ((uwParm_RAMPOS > (uwParm_POS_OT - (int16)ubParm_PARM_OT2)) &&
+                (uwParm_RAMPOS < (uwParm_POS_OT + (int16)ubParm_PARM_UT2)))
+            {
+                ubCounter = 0;
+                mHS2_SET_STATUS1(HS2_STATUS1_SEEK_OK); // Status
+                mHS2_SET_STATUS0(MC_CYCLE_BASIC);      // Status Ready
+                mHS2_CLR_DOUT_F_UP;                    // Spule Slow Up Stromlos
+                mHS2_CLR_DOUT_F_DOWN;                  // Spule Slow Down Stromlos
+                // mHS2_SET_DOUT_READY;                        // Ready ausgeben 47-74/Hai ist schon
+                // an
+                mHS2_CLR_HS2_FLAG_ACK_BUSY;          // Zyklus nicht mehr aktiv
+                mMC_SET_STATE(MC_STATE_BASIC_READY); // Zurück
+                mHS2_SET_HS2_FLAG_SEEKFINISH;        // Beendigung signalisieren
+            }
+            else
+            {
+                if (ubCounter > 5)
+                {
+                    mHS2_SET_STATUS1(HS2_STATUS1_SEEK_ERR);
+                    mMC_SET_STATE(MC_STATE_SEEK_TIMEOUT); // Timeout Behandlung
+                }
+                mMC_SET_STATE(MC_STATE_SEEK); // Zurück zum Start
+            }
+        }
+        break;
+
+    case MC_CYCLE_SEEK_TIMEOUT:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;           // Zyklus nicht mehr aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Status gesperrt
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        break;
+
+    default:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;           // Zyklus nicht mehr aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Status gesperrt
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        break;
+    }
+
+    return;
+}
+
+//*********************************************************************
+//
+//  Funktion    : void McycleJogStateMachine( ubSignal );
+//  Parameter   : Externe Signale
+//  Return      : -
+//
+// Diese State Machine läuft zum Joggen.
+//
+//*********************************************************************
+void McycleJogStateMachine(int8 ubSignal)
+{
+    switch (ubSignal) // Globale Signale
+    {
+    case MC_SIGNAL_JOG_STOP: // JOG Ende
+
+        mMC_SET_STATE(MC_STATE_BASIC_READY);
+        break;
+
+    default:
+
+        break;
+    }
+
+    if (ubMcCycle != MC_CYCLE_JOG) // Durch globales Signal geändert ?
+        return;
+
+    switch (ubMcState)
+    {
+    case MC_CYCLE_JOG_START:
+
+        uwParm_POS_OT = 0;                // Bei Rückkehr zu NORMAL kein OT-Seek !
+        mHS2_SET_STATUS0(MC_CYCLE_JOG);   // Status: JOG
+        mHS2_CLR_DOUT0_VALVES;            // Alle Ventuile aus
+        mHS2_CLR_DOUT_READY;              // Zyklus aktiv
+        mMC_SET_STATE(MC_STATE_JOG_WAIT); // Nächster Zustand: warten auf Signal
+        break;
+
+    case MC_CYCLE_JOG_WAIT:
+
+        if (mHS2_GET_DIN_START1 && !mHS2_GET_DIN_START2)
+        {
+            mHS2_CLR_DOUT_F_UP;   // Spule Fast Up aus
+            mHS2_SET_DOUT_F_DOWN; // Spule Fast Down bestromen
+        }
+        else if (!mHS2_GET_DIN_START1 && mHS2_GET_DIN_START2)
+        {
+            mHS2_CLR_DOUT_F_DOWN; // Spule Fast Down aus
+            mHS2_SET_DOUT_F_UP;   // Spule Fast Up bestromen
+        }
+        else
+        {
+            mHS2_CLR_DOUT_F_DOWN; // Spule Fast Down aus
+            mHS2_CLR_DOUT_F_UP;   // Spule Fast Up aus
+        }
+        break;
+
+    default:
+
+        mHS2_CLR_HS2_FLAG_ACK_BUSY;           // Zyklus nicht mehr aktiv
+        mHS2_SET_STATUS0(MC_CYCLE_BASIC);     // Status gesperrt
+        mMC_SET_STATE(MC_STATE_BASIC_LOCKED); // Zurück
+        mHS2_CLR_DOUT_READY;                  // Fehler !
+        break;
+    }
+    return;
+}
+
+//---------- Ende: MCYCLE.C --------------------------------------------------

@@ -1,0 +1,10 @@
+*.$$$
+*.err
+*.cof
+*.cod
+*.LST
+*.SYM
+*.tre
+*.HEX
+*.PJT
+*.mc*
