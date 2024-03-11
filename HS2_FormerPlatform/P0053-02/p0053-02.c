@@ -176,7 +176,7 @@ uint8_t ubDilSwitch;
 #define mHS2_CLR_BOOSTREQ_3 (ubParm_BOOSTREQ &= ~0x08)
 
 static void Hs2InitVariables();
-static void HS2InitParameters();
+static void Hs2InitParameters();
 static void Hs2ReadDINs();
 static void Hs2ReadAIN0();
 
@@ -266,7 +266,7 @@ static void Hs2InitVariables()
     return;
 }
 
-static void HS2InitParameters()
+static void Hs2InitParameters()
 {
     switch (ubParm_MODE)
     {
@@ -882,7 +882,7 @@ void main()
     InitCpu();
     Hs2InitVariables();
     Hs2ReadDINs();
-    HS2InitParameters();
+    Hs2InitParameters();
 
     if (ubDilSwitch == 0x0F)
     {

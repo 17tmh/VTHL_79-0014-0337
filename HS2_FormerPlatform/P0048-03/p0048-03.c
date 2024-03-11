@@ -186,7 +186,7 @@ uint16_t uwBoostAccu;
 #define mHS2_CLR_BOOST_1 (Hs2_BOOST1_TMP = 0)
 
 static void Hs2InitVariables();
-static void HS2InitParameters();
+static void Hs2InitParameters();
 static void Hs2GenerateBoosterSignal();
 static void Hs2ReadDINs();
 static void Hs2WriteDOUTs();
@@ -294,7 +294,7 @@ static void Hs2InitVariables()
     return;
 }
 
-static void HS2InitParameters()
+static void Hs2InitParameters()
 {
     ubParm_MODE = ubDilSwitch;
 
@@ -660,7 +660,7 @@ void main()
     InitCpu();
     Hs2InitVariables();
     Hs2ReadDINs();
-    HS2InitParameters();
+    Hs2InitParameters();
 
     for (ubCount = 0; ubCount < 3; ubCount++)
     {

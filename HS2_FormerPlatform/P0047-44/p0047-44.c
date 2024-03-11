@@ -315,7 +315,7 @@ uint16_t uwRS232Checksum;
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
 static void    Hs2InitVariables();
-static void    HS2InitParameters();
+static void    Hs2InitParameters();
 static void    Hs2GenerateBoosterSignal();
 static void    Hs2ReadDINs();
 static void    Hs2WriteDOUTs();
@@ -755,7 +755,7 @@ static void Hs2InitVariables()
     return;
 }
 
-static void HS2InitParameters()
+static void Hs2InitParameters()
 {
     mHS2_CLR_ENABLE_BOOSTER;
     ubParm_PARM_BOOST = 4 * 5;
@@ -2584,7 +2584,7 @@ WarmStart:
     Hs2ReadDINs();
     if (ubParm_MODE == 0x0F)
         Selftest();
-    HS2InitParameters();
+    Hs2InitParameters();
 
     if (!ubSignal)
     {

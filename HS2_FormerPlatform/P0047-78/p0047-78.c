@@ -329,7 +329,7 @@ uint8_t  ubHomeCounter;
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
 static void    Hs2InitVariables();
-static void    HS2InitParameters();
+static void    Hs2InitParameters();
 static uint8_t Hs2MessageHandler(uint8_t);
 static void    Hs2GenerateBoosterSignal();
 static void    Hs2ReadDINs();
@@ -747,7 +747,7 @@ static void Hs2InitVariables()
     return;
 }
 
-static void HS2InitParameters()
+static void Hs2InitParameters()
 {
     mHS2_CLR_ENABLE_BOOSTER;
     ubParm_PARM_BOOST = 4 * 5;
@@ -2687,7 +2687,7 @@ WarmStart:
     if (ubParm_MODE == 0x0F)
         Selftest();
 
-    HS2InitParameters();
+    Hs2InitParameters();
     Hs2MessageHandler(HS2_MSG_SIGNAL_INIT);
 
     if (!ubSignal)
