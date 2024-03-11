@@ -1,5 +1,3 @@
-
-
 #include "../16F877.h"
 
 #define uint8_t  int8
@@ -83,12 +81,6 @@
     ASY_FLAGS, 1;                                                                                  \
     Transmit active
 
-uint8_t ubComBuffer[4];
-uint8_t ubComCtrl;
-
-static uint8_t Asy232Init(uint8_t ubBaudrate);
-static void    Asy232ComHandler();
-
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
 #define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
 #define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)
@@ -103,15 +95,6 @@ static void    Asy232ComHandler();
 #define mTIMER_CLR_TMR1RUN (ubTimerFlag &= ~0x02)
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
-
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-uint8_t  ubMcCycle;
-uint8_t  ubMcState;
 
 #define MC_STATE_BASIC_UNLOCKED ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_UNLOCKED)
 #define MC_STATE_BASIC_LOCKED   ((MC_CYCLE_BASIC << 8) | MC_CYCLE_BASIC_LOCKED)
@@ -231,66 +214,6 @@ uint8_t  ubMcState;
 #define MC_SIGNAL_JOG_STOP  31
 #define MC_SIGNAL_JOG_S_UP  32
 #define MC_SIGNAL_JOG_S_DN  33
-
-#ORG 0x1000
-void McycleStateMachine(uint8_t ubSignal);
-
-#ORG 0x1000
-void McycleBasicStateMachine(uint8_t ubSignal);
-
-#ORG 0x1000
-void McyclePunchStateMachine(uint8_t ubSignal);
-
-#ORG 0x1000
-void McycleFormStateMachine(uint8_t ubSignal);
-
-#ORG 0x1000
-#SEPARATE
-void McycleHomeStateMachine(uint8_t ubSignal);
-
-#ORG 0x1000
-#SEPARATE
-void McycleSeekStateMachine(uint8_t ubSignal);
-
-#ORG 0x1000
-#SEPARATE
-void McycleJogStateMachine(uint8_t ubSignal);
-
-// ObjDir Start
-uint8_t  ubParm_CMD0;
-uint8_t  ubParm_res01;
-uint8_t  ubParm_PARM0;
-uint8_t  ubParm_res03;
-uint8_t  ubParm_res04;
-uint8_t  ubParm_SPC_DAT;
-uint8_t  ubParm_MODE;
-uint8_t  ubParm_FLAG0;
-uint8_t  ubParm_STATUS0;
-uint8_t  ubParm_STATUS1;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_UTREACHED;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint16_t uwParm_POS1;
-uint16_t uwParm_POS2;
-uint16_t uwParm_POS5;
-uint16_t uwParm_POS6;
-uint8_t  ubParm_TIME2;
-uint8_t  ubParm_PARM_BOOST;
-uint8_t  ubParm_PARM_OT1;
-uint8_t  ubParm_PARM_UT1;
-uint8_t  ubParm_PARM_OT2;
-uint8_t  ubParm_PARM_UT2;
-uint16_t uwParm_POS_OT;
-// ObjDir End
-
-uint8_t ubDIN0_OLD = 0;
-uint8_t ubHS2Flags = 0;
-
-uint8_t ubHS2Flags2 = 0;
-
-uint8_t ubDilSwitch = 0;
 
 #define HS2_MSG_INIT           0
 #define HS2_MSG_WAIT_REC       1
@@ -478,6 +401,78 @@ uint8_t ubDilSwitch = 0;
 #define mHS2_GET_STATUS0    (ubParm_STATUS0)
 #define mHS2_SET_STATUS1(x) (ubParm_STATUS1 = x)
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
+
+uint8_t  ubComBuffer[4];
+uint8_t  ubComCtrl;
+uint8_t  ubTimer0 = 0;
+uint8_t  ubTimer1;
+uint16_t uwTimer2;
+uint16_t uwTimer3;
+uint16_t ubTimer1msPrescale;
+uint8_t  ubTimerFlag;
+uint8_t  ubMcCycle;
+uint8_t  ubMcState;
+
+// ObjDir Start
+uint8_t  ubParm_CMD0;
+uint8_t  ubParm_res01;
+uint8_t  ubParm_PARM0;
+uint8_t  ubParm_res03;
+uint8_t  ubParm_res04;
+uint8_t  ubParm_SPC_DAT;
+uint8_t  ubParm_MODE;
+uint8_t  ubParm_FLAG0;
+uint8_t  ubParm_STATUS0;
+uint8_t  ubParm_STATUS1;
+uint16_t uwParm_RAMPOS;
+uint8_t  ubParm_DIN0;
+uint8_t  ubParm_UTREACHED;
+uint8_t  ubParm_DOUT0;
+uint8_t  ubParm_BOOSTREQ;
+uint16_t uwParm_POS1;
+uint16_t uwParm_POS2;
+uint16_t uwParm_POS5;
+uint16_t uwParm_POS6;
+uint8_t  ubParm_TIME2;
+uint8_t  ubParm_PARM_BOOST;
+uint8_t  ubParm_PARM_OT1;
+uint8_t  ubParm_PARM_UT1;
+uint8_t  ubParm_PARM_OT2;
+uint8_t  ubParm_PARM_UT2;
+uint16_t uwParm_POS_OT;
+// ObjDir End
+
+uint8_t ubDIN0_OLD = 0;
+uint8_t ubHS2Flags = 0;
+uint8_t ubHS2Flags2 = 0;
+uint8_t ubDilSwitch = 0;
+
+static uint8_t Asy232Init(uint8_t ubBaudrate);
+static void    Asy232ComHandler();
+
+#ORG 0x1000
+void McycleStateMachine(uint8_t ubSignal);
+
+#ORG 0x1000
+void McycleBasicStateMachine(uint8_t ubSignal);
+
+#ORG 0x1000
+void McyclePunchStateMachine(uint8_t ubSignal);
+
+#ORG 0x1000
+void McycleFormStateMachine(uint8_t ubSignal);
+
+#ORG 0x1000
+#SEPARATE
+void McycleHomeStateMachine(uint8_t ubSignal);
+
+#ORG 0x1000
+#SEPARATE
+void McycleSeekStateMachine(uint8_t ubSignal);
+
+#ORG 0x1000
+#SEPARATE
+void McycleJogStateMachine(uint8_t ubSignal);
 
 #ORG 0x0800
 static void Hs2InitVariables();
