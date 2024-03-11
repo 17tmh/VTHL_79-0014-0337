@@ -6,6 +6,7 @@
 #include "Hs2DipSwitsch.h"
 #include "Adc.h"
 #include "Rs232.h"
+#include "Hs2TaskHelper.h"
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -29,4 +30,3 @@ uint8_t P0047_44_GetMinorVersion()
 void P0047_44_main()
 {
 }
-
