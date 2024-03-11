@@ -47,24 +47,6 @@
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
 
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-
-uint8_t  ubParm_MODE;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint8_t  ubParm_PARM_BOOST;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubDIN0_OLD;
-uint8_t  ubHS2Flags;
-
-uint8_t ubDilSwitch;
-
 #define mHS2_GET_HS2_FULL (ubHS2Flags & 0x01)
 #define mHS2_SET_HS2_FULL (ubHS2Flags |= 0x01)
 #define mHS2_CLR_HS2_FULL (ubHS2Flags &= ~0x01)
@@ -174,6 +156,22 @@ uint8_t ubDilSwitch;
 #define mHS2_GET_BOOSTREQ_3 (ubParm_BOOSTREQ & 0x08)
 #define mHS2_SET_BOOSTREQ_3 (ubParm_BOOSTREQ |= 0x08)
 #define mHS2_CLR_BOOSTREQ_3 (ubParm_BOOSTREQ &= ~0x08)
+
+uint8_t  ubTimer0 = 0;
+uint8_t  ubTimer1;
+uint16_t uwTimer2;
+uint16_t uwTimer3;
+uint16_t ubTimer1msPrescale;
+uint8_t  ubTimerFlag;
+uint8_t  ubParm_MODE;
+uint8_t  ubParm_DIN0;
+uint8_t  ubParm_DOUT0;
+uint8_t  ubParm_BOOSTREQ;
+uint8_t  ubParm_PARM_BOOST;
+uint16_t uwParm_RAMPOS;
+uint8_t  ubDIN0_OLD;
+uint8_t  ubHS2Flags;
+uint8_t  ubDilSwitch;
 
 static void Hs2InitVariables();
 static void Hs2InitParameters();
