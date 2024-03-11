@@ -35,29 +35,6 @@
 #define mTIMER_CLR_TMR2RUN (ubTimerFlag &= ~0x04)
 #define mTIMER_CLR_TMR3RUN (ubTimerFlag &= ~0x08)
 
-uint8_t  ubTimer0;
-uint8_t  ubTimer1;
-uint8_t  ubBoostTimer0;
-uint8_t  ubBoostTimer1;
-uint8_t  ubBoostTimer2;
-uint8_t  ubBoostTimer3;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-
-uint8_t  ubParm_MODE;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint8_t  ubParm_PARM_BOOST;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubDIN0_OLD;
-uint8_t  ubHS2Flags;
-
-uint8_t ubDilSwitch;
-
-uint16_t uwBoostAccu;
 #define BOOST_ACCU_FULL   30000
 #define BOOST_CHARGE_PUMP 5
 #define BOOST_ACCU_MIN    27500
@@ -184,6 +161,27 @@ uint16_t uwBoostAccu;
 #define mHS2_CLR_BOOST_0 (Hs2_BOOST0_TMP = 0)
 #define mHS2_SET_BOOST_1 (Hs2_BOOST1_TMP = 1)
 #define mHS2_CLR_BOOST_1 (Hs2_BOOST1_TMP = 0)
+
+uint8_t  ubTimer0;
+uint8_t  ubTimer1;
+uint8_t  ubBoostTimer0;
+uint8_t  ubBoostTimer1;
+uint8_t  ubBoostTimer2;
+uint8_t  ubBoostTimer3;
+uint16_t uwTimer2;
+uint16_t uwTimer3;
+uint16_t ubTimer1msPrescale;
+uint8_t  ubTimerFlag;
+uint8_t  ubParm_MODE;
+uint8_t  ubParm_DIN0;
+uint8_t  ubParm_DOUT0;
+uint8_t  ubParm_BOOSTREQ;
+uint8_t  ubParm_PARM_BOOST;
+uint16_t uwParm_RAMPOS;
+uint8_t  ubDIN0_OLD;
+uint8_t  ubHS2Flags;
+uint8_t  ubDilSwitch;
+uint16_t uwBoostAccu;
 
 static void Hs2InitVariables();
 static void Hs2InitParameters();
