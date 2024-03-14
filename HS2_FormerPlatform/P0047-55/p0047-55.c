@@ -1055,7 +1055,6 @@ static void Hs2WriteDOUTs()
 
 #ORG 0x0800
 
-static void Hs2ReadAIN0();
 static void Hs2ReadAIN0()
 {
     static uint16_t uwBuf[4];

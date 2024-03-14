@@ -932,7 +932,6 @@ static void Hs2WriteDOUTs()
     enable_interrupts(GLOBAL);
 }
 
-static void Hs2ReadAIN0();
 static void Hs2ReadAIN0()
 {
     static uint16_t uwBuf[4];

@@ -436,7 +436,6 @@ static void Hs2ReadDINs()
         (ubParm_DIN0 &= ~0x20);
 }
 
-static void Hs2ReadAIN0();
 static void Hs2ReadAIN0()
 {
     static uint16_t uwBuf[4];
