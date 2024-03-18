@@ -52,7 +52,7 @@ void Hs2Rs232_DeInit(void)
 {
     if (IsInitialized)
     {
-        HAL_UART_MspDeInit(&huart1);
+        HAL_UART_DeInit(&huart1);
     }
     IsInitialized = false;
 }

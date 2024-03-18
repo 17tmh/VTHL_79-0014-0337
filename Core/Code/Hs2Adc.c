@@ -81,7 +81,8 @@ void Hs2Adc_DeInit()
 {
     if (IsInitialized)
     {
-        HAL_ADC_MspDeInit(&hadc1);
+        HAL_ADC_Stop(&hadc1);
+        HAL_ADC_DeInit(&hadc1);
         IsInitialized = false;
     }
 }
