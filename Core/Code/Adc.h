@@ -1,5 +1,5 @@
-#ifndef CODE_ADC_H_
-#define CODE_ADC_H_
+#ifndef RS2ADC_H_
+#define RS2ADC_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -15,4 +15,4 @@ bool Hs2Adc_Ain0IsNew();
 bool Hs2Adc_Ain1IsNew();
 bool Hs2Adc_Ain2IsNew();
 
-#endif /* CODE_ADC_H_ */
+#endif /* RS2ADC_H_ */

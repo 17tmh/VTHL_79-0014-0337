@@ -1,5 +1,5 @@
-#ifndef RS232_H_h
-#define RS232_H_h
+#ifndef HS2RS232_H_
+#define HS2RS232_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -45,4 +45,4 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2Rs232_RxClearOverrun()
     huart1.Instance->ISR |= (1 << 3);
 }
 
-#endif /* RS232_H_h */
+#endif /* HS2RS232_H_ */
