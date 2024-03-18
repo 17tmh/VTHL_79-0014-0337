@@ -320,15 +320,12 @@ static void Hs2ReadAIN0()
 {
     static uint16_t uwBuf[4];
 
-    if (Adc_Ain0IsNew())
-    {
-        uwBuf[3] = uwBuf[2];
-        uwBuf[2] = uwBuf[1];
-        uwBuf[1] = uwBuf[0];
-        uwBuf[0] = (uint16_t)Adc_GetAin0();
+    uwBuf[3] = uwBuf[2];
+    uwBuf[2] = uwBuf[1];
+    uwBuf[1] = uwBuf[0];
+    uwBuf[0] = (uint16_t)Hs2Adc_GetAin0();
         
-        uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3];
-    }
+    uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3];
 }
 "@
 
