@@ -5,6 +5,7 @@
 #include "stm32g0xx_hal.h"
 #include "main.h"
 
+static bool IsInitialized;
 static bool IsRunning;
 
 static TIM_HandleTypeDef htim14;
@@ -14,7 +15,11 @@ static void Init_Timer14_Task1_200us();
 
 void Hs2TaskHelper_Init()
 {
-    Init_Timer14_Task1_200us();
+	if(!IsInitialized)
+	{
+	    Init_Timer14_Task1_200us();
+	}
+	IsInitialized = true;
 }
 
 void Hs2TaskHelper_Start(void (*callback)())
