@@ -8,6 +8,8 @@
 
 static uint8_t boost;
 
+static void Reset_BoostEnable();
+static void Reset_Boost();
 static void Init_BoostEnable();
 static void Init_Boost();
 static void Init_BoostIsReady();
@@ -29,7 +31,7 @@ bool Hs2Boost100V_IsReady()
     return (bool)HAL_GPIO_ReadPin(PGOOD_GPIO_Port, PGOOD_Pin);
 }
 
-void Hs2Boost100V_Set(uint8_t boostNumber, Level_t level)
+void Hs2Boost100V_Write(uint8_t boostNumber, Level_t level)
 {
     assert(boostNumber <= BOOSTNUMBER_MAX);
     uint8_t mask = 1 << boostNumber;
@@ -67,13 +69,36 @@ void Hs2Boost100V_Update()
         Hs2_BOOST3_Reset();
 }
 
+void Hs2Boost100V_Reset()
+{
+    Hs2_BOOST_Disable();
+
+    Hs2_BOOST0_Reset();
+    Hs2_BOOST1_Reset();
+    Hs2_BOOST2_Reset();
+    Hs2_BOOST3_Reset();
+}
+
+static void Reset_BoostEnable()
+{
+    Hs2_BOOST_Disable();
+}
+
+static void Reset_Boost()
+{
+    Hs2_BOOST0_Reset();
+    Hs2_BOOST1_Reset();
+    Hs2_BOOST2_Reset();
+    Hs2_BOOST3_Reset();
+}
+
 static void Init_BoostEnable()
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
 
-    Hs2_BOOST_Disable();
+    Reset_BoostEnable();
 
     GPIO_InitStruct.Pin   = N_ENABLEBOOST_Pin;
     GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
@@ -88,10 +113,7 @@ static void Init_Boost()
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
 
-    Hs2_BOOST0_Reset();
-    Hs2_BOOST1_Reset();
-    Hs2_BOOST2_Reset();
-    Hs2_BOOST3_Reset();
+    Reset_Boost();
 
     GPIO_InitStruct.Pin   = BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin;
     GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;

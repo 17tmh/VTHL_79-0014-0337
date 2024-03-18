@@ -76,12 +76,8 @@ void Hs2DOut_Write(uint8_t outputNumber, Level_t level)
     }
 }
 
-static void Init()
+void Hs2DOut_Reset()
 {
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-
     Hs2_DOUT0_Reset();
     Hs2_DOUT1_Reset();
     Hs2_DOUT2_Reset();
@@ -90,6 +86,15 @@ static void Init()
     Hs2_DOUT5_Reset();
     Hs2_DOUT6_Reset();
     Hs2_DOUT7_Reset();
+}
+
+static void Init()
+{
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+
+    Hs2DOut_Reset();
 
     GPIO_InitStruct.Pin = DOUT0_Pin | DOUT1_Pin | DOUT2_Pin | DOUT3_Pin | DOUT4_Pin | DOUT5_Pin |
                           DOUT6_Pin | DOUT7_Pin;

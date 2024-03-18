@@ -28,6 +28,7 @@
 void Hs2DOut_Init();
 void Hs2DOut_Write(uint8_t outputNumber, Level_t level);
 void Hs2DOut_Update();
+void Hs2DOut_Reset();
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT0_Set()
 {
