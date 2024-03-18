@@ -5,6 +5,8 @@
 #include "stm32g0xx_hal.h"
 #include "main.h"
 
+static bool IsRunning;
+
 static TIM_HandleTypeDef htim14;
 static void (*CallbackTask1)();
 
@@ -17,8 +19,20 @@ void Hs2TaskHelper_Init()
 
 void Hs2TaskHelper_Start(void (*callback)())
 {
+    IsRunning     = true;
     CallbackTask1 = callback;
     HAL_TIM_Base_Start_IT(&htim14);
+}
+
+void Hs2TaskHelper_Stop()
+{
+    HAL_TIM_Base_Stop_IT(&htim14);
+    IsRunning = false;
+}
+
+bool Hs2TaskIsRunning()
+{
+    return IsRunning;
 }
 
 void TIM14_IRQHandler()
