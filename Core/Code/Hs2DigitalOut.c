@@ -6,9 +6,7 @@
 
 static uint8_t dOut;
 
-static void init();
-static void init_dout();
-static void write_dOut();
+static void Init();
 
 void Hs2DOut_Init()
 {
@@ -16,16 +14,11 @@ void Hs2DOut_Init()
     if (!IsInitialized)
     {
         IsInitialized = true;
-        init();
+        Init();
     }
 }
 
 void Hs2DOut_Update()
-{
-    write_dOut();
-}
-
-static void write_dOut()
 {
     if (dOut & BITMASK_00)
         Hs2_DOUT0_Set();
@@ -68,7 +61,7 @@ static void write_dOut()
         Hs2_DOUT7_Reset();
 }
 
-void Hs2DOut_Set(uint8_t outputNumber, Level_t level)
+void Hs2DOut_Write(uint8_t outputNumber, Level_t level)
 {
     assert(outputNumber <= OUTPUTNUMBER_MAX);
     uint8_t mask = 1 << outputNumber;
@@ -83,21 +76,20 @@ void Hs2DOut_Set(uint8_t outputNumber, Level_t level)
     }
 }
 
-static void init()
-{
-    init_dout();
-}
-
-static void init_dout()
+static void Init()
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
 
-    HAL_GPIO_WritePin(GPIOB,
-                      DOUT0_Pin | DOUT1_Pin | DOUT2_Pin | DOUT3_Pin | DOUT4_Pin | DOUT5_Pin |
-                          DOUT6_Pin | DOUT7_Pin,
-                      GPIO_PIN_RESET);
+    Hs2_DOUT0_Reset();
+    Hs2_DOUT1_Reset();
+    Hs2_DOUT2_Reset();
+    Hs2_DOUT3_Reset();
+    Hs2_DOUT4_Reset();
+    Hs2_DOUT5_Reset();
+    Hs2_DOUT6_Reset();
+    Hs2_DOUT7_Reset();
 
     GPIO_InitStruct.Pin = DOUT0_Pin | DOUT1_Pin | DOUT2_Pin | DOUT3_Pin | DOUT4_Pin | DOUT5_Pin |
                           DOUT6_Pin | DOUT7_Pin;

@@ -133,15 +133,15 @@ static void SetBoosterThreeWays(uint8_t boostNumber, BoosterLevel_t level)
     switch (level)
     {
     case BOOSTER_LOW:
-        Hs2DOut_Set(boostNumber, LEVEL_LOW);
+        Hs2DOut_Write(boostNumber, LEVEL_LOW);
         Hs2Boost100V_Set(boostNumber, LEVEL_LOW);
         break;
     case BOOSTER_BASE:
-        Hs2DOut_Set(boostNumber, LEVEL_HIGH);
+        Hs2DOut_Write(boostNumber, LEVEL_HIGH);
         Hs2Boost100V_Set(boostNumber, LEVEL_LOW);
         break;
     case BOOSTER_BOOST:
-        Hs2DOut_Set(boostNumber, LEVEL_HIGH);
+        Hs2DOut_Write(boostNumber, LEVEL_HIGH);
         Hs2Boost100V_Set(boostNumber, LEVEL_HIGH);
         break;
     default:
