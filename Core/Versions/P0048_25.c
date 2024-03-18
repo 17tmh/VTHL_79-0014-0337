@@ -4,8 +4,8 @@
 #include "Hs2DigitalOut.h"
 #include "Hs2Boost100V.h"
 #include "Hs2DipSwitsch.h"
-#include "Adc.h"
-#include "Rs232.h"
+#include "Hs2Adc.h"
+#include "Hs2Rs232.h"
 #include "Hs2TaskHelper.h"
 
 #include <stdint.h>

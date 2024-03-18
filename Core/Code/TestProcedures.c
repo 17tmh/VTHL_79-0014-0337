@@ -3,8 +3,8 @@
 #include "Hs2DigitalIn.h"
 #include "Hs2DipSwitsch.h"
 #include "stm32g0xx_hal.h"
-#include "Rs232.h"
-#include "Adc.h"
+#include "Hs2Rs232.h"
+#include "Hs2Adc.h"
 
 static void TestProcedures_DOUT_main();
 static void TestProcedures_DIN_main();
