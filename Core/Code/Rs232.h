@@ -8,39 +8,39 @@
 extern UART_HandleTypeDef huart1;
 
 void Hs2Rs232_Init(void);
-void Rs232_Transmit(uint8_t buffer[]);
+void Hs2Rs232_Transmit(uint8_t buffer[]);
 
-__attribute__((always_inline)) __STATIC_INLINE bool Rs232_TxHasByteToSend()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2Rs232_TxHasByteToSend()
 {
     return !(huart1.Instance->ISR & USART_ISR_TXE_TXFNF);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Rs232_TxIsCompleted()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2Rs232_TxIsCompleted()
 {
     return (huart1.Instance->ISR & USART_ISR_TC);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Rs232_TxWriteDataRegister(uint8_t data)
+__attribute__((always_inline)) __STATIC_INLINE void Hs2Rs232_TxWriteDataRegister(uint8_t data)
 {
     huart1.Instance->TDR = data;
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Rs232_RxHasByteToRead()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2Rs232_RxHasByteToRead()
 {
     return (huart1.Instance->ISR & USART_ISR_RXNE_RXFNE);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE uint8_t Rs232_RxReadDataRegister()
+__attribute__((always_inline)) __STATIC_INLINE uint8_t Hs2Rs232_RxReadDataRegister()
 {
     return huart1.Instance->RDR;
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Rs232_RxGotOverrun()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2Rs232_RxGotOverrun()
 {
     return (huart1.Instance->ISR & USART_ISR_ORE);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Rs232_RxClearOverrun()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2Rs232_RxClearOverrun()
 {
     huart1.Instance->ISR |= (1 << 3);
 }

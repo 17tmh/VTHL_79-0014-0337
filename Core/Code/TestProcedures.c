@@ -182,25 +182,25 @@ static void TestProcedures_RS232_main()
 {
     for (uint8_t data = 0;; data++)
     {
-        if (Rs232_TxHasByteToSend())
+        if (Hs2Rs232_TxHasByteToSend())
             break;
 
-        Rs232_TxWriteDataRegister(data);
+        Hs2Rs232_TxWriteDataRegister(data);
 
         HAL_Delay(2);
 
-        if (!Rs232_TxIsCompleted())
+        if (!Hs2Rs232_TxIsCompleted())
             break;
 
         HAL_Delay(2);
 
-        if (Rs232_RxGotOverrun())
+        if (Hs2Rs232_RxGotOverrun())
             break;
 
-        if (!Rs232_RxHasByteToRead())
+        if (!Hs2Rs232_RxHasByteToRead())
             break;
 
-        if (Rs232_RxReadDataRegister() != data)
+        if (Hs2Rs232_RxReadDataRegister() != data)
             break;
 
         Hs2_DOUT0_Toggle();

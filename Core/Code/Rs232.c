@@ -41,7 +41,7 @@ void Hs2Rs232_Init(void)
     }
 }
 
-void Rs232_Transmit(uint8_t buffer[])
+void Hs2Rs232_Transmit(uint8_t buffer[])
 {
     HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
 }
