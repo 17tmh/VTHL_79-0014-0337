@@ -4,8 +4,10 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-void     Hs2Adc_Init();
-void     Hs2Adc_Update();
+void Hs2Adc_Init();
+void Hs2Adc_DeInit();
+bool Hs2Adc_IsInitialized();
+void Hs2Adc_Update();
 
 uint32_t Hs2Adc_GetAin0();
 uint32_t Hs2Adc_GetAin1();
