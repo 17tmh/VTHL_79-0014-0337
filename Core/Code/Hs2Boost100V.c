@@ -8,22 +8,20 @@
 
 static uint8_t boost;
 
-static void init_boostenable();
-static void init_boost();
+static void Init_BoostEnable();
+static void Init_Boost();
+static void Init_BoostIsReady();
 
 void Hs2Boost100V_Init()
 {
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-
-    GPIO_InitStruct.Pin  = PGOOD_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-    init_boostenable();
-    init_boost();
+    static bool IsInitialized;
+    if (!IsInitialized)
+    {
+        IsInitialized = true;
+        Init_BoostEnable();
+        Init_Boost();
+        Init_BoostIsReady();
+    }
 }
 
 bool Hs2Boost100V_IsReady()
@@ -69,11 +67,13 @@ void Hs2Boost100V_Update()
         Hs2_BOOST3_Reset();
 }
 
-static void init_boostenable()
+static void Init_BoostEnable()
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    HAL_GPIO_WritePin(GPIOB, N_ENABLEBOOST_Pin, GPIO_PIN_SET); // inverted!
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+
+    Hs2_BOOST_Disable();
 
     GPIO_InitStruct.Pin   = N_ENABLEBOOST_Pin;
     GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
@@ -82,17 +82,32 @@ static void init_boostenable()
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
 
-static void init_boost()
+static void Init_Boost()
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
 
-    HAL_GPIO_WritePin(GPIOB, BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin, GPIO_PIN_RESET);
+    Hs2_BOOST0_Reset();
+    Hs2_BOOST1_Reset();
+    Hs2_BOOST2_Reset();
+    Hs2_BOOST3_Reset();
 
     GPIO_InitStruct.Pin   = BOOST0_Pin | BOOST1_Pin | BOOST2_Pin | BOOST3_Pin;
     GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
     GPIO_InitStruct.Pull  = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+}
+
+static void Init_BoostIsReady()
+{
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitStruct.Pin  = PGOOD_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 }

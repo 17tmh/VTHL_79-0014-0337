@@ -27,12 +27,12 @@ bool Hs2Boost100V_IsReady();
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST_Enable()
 {
-    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET);
+    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET); // Inverted logic!
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST_Disable()
 {
-    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET);
+    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET); // Inverted logic!
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST0_Set()
