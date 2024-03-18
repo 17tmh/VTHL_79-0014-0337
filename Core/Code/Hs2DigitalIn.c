@@ -9,10 +9,9 @@
 static uint8_t dIn;
 static uint8_t dInOld;
 
-static bool DInOld_IsHigh(uint8_t inputNumber);
-
-static void    init();
+static bool    DInOld_IsHigh(uint8_t inputNumber);
 static uint8_t ReadInput();
+static void    Init();
 
 void Hs2DIn_Init()
 {
@@ -20,7 +19,7 @@ void Hs2DIn_Init()
     if (!IsInitialized)
     {
         IsInitialized = true;
-        init();
+        Init();
     }
 }
 
@@ -52,20 +51,6 @@ static bool DInOld_IsHigh(uint8_t inputNumber)
 {
     assert(inputNumber <= INPUTNUMBER_MAX);
     return dInOld & (1 << inputNumber);
-}
-
-static void init()
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-
-    /*Configure GPIO pins : DIN0_Pin DIN1_Pin DIN2_Pin DIN3_Pin
-                             DIN4_Pin DIN5_Pin  */
-    GPIO_InitStruct.Pin  = DIN0_Pin | DIN1_Pin | DIN2_Pin | DIN3_Pin | DIN4_Pin | DIN5_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 }
 
 static uint8_t ReadInput()
@@ -103,4 +88,16 @@ static uint8_t ReadInput()
         result &= ~BITMASK_05;
 
     return result;
+}
+
+static void Init()
+{
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitStruct.Pin  = DIN0_Pin | DIN1_Pin | DIN2_Pin | DIN3_Pin | DIN4_Pin | DIN5_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 }
