@@ -422,17 +422,17 @@ static uint8_t SelftestComRS232(void)
 
 static uint8_t SendAndReceiveByte(uint8_t data)
 {
-    if(Rs232_TxHasByteToSend())
+    if(Hs2Rs232_TxHasByteToSend())
     {
         Error_Handler();
         return 1;
     }
-    Rs232_TxWriteDataRegister(data);
+    Hs2Rs232_TxWriteDataRegister(data);
 
     uwTimer3 = 25; // 25ms warten
     mTIMER_SET_TMR3RUN;
 
-    while (!Rs232_TxIsCompleted())
+    while (!Hs2Rs232_TxIsCompleted())
     {
         if (!mTIMER_GET_TMR3RUN)
         {
@@ -443,7 +443,7 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     uwTimer3 = 25; // 25ms warten
     mTIMER_SET_TMR3RUN;
 
-    while (!Rs232_RxHasByteToRead())
+    while (!Hs2Rs232_RxHasByteToRead())
     {
         if (!mTIMER_GET_TMR3RUN)
         {
@@ -451,7 +451,7 @@ static uint8_t SendAndReceiveByte(uint8_t data)
         }
     }
 
-    if (Rs232_RxReadDataRegister() != data)
+    if (Hs2Rs232_RxReadDataRegister() != data)
     {
         return 1;
     }
@@ -638,17 +638,17 @@ static void Asy232ComHandler()
 $replacement = @"
 static void Asy232ComHandler()
 {
-    if (Rs232_RxGotOverrun())
+    if (Hs2Rs232_RxGotOverrun())
     {
-        Rs232_RxClearOverrun();
+        Hs2Rs232_RxClearOverrun();
         Error_Handler();
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
 
-    if (Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG)
+    if (Hs2Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG)
     {
-        ubComBuffer[mASY232_GET_INDEX_COM] = Rs232_RxReadDataRegister();
+        ubComBuffer[mASY232_GET_INDEX_COM] = Hs2Rs232_RxReadDataRegister();
 
         ubTimer0 = 250;
         mTIMER_SET_TMR0RUN;
@@ -670,12 +670,12 @@ static void Asy232ComHandler()
 
     if (mASY232_GET_TX_FLAG)
     {
-        if (!Rs232_TxHasByteToSend() && (mASY232_GET_INDEX_COM))
+        if (!Hs2Rs232_TxHasByteToSend() && (mASY232_GET_INDEX_COM))
         {
-            Rs232_TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]);
+            Hs2Rs232_TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]);
             mASY232_SET_INDEX_COM(mASY232_GET_INDEX_COM - 1);
         }
-        if (Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM)
+        if (Hs2Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM)
         {
             mASY232_CLR_TX_FLAG;
             mASY232_SET_RX_FLAG;
@@ -746,17 +746,17 @@ static void Asy232ComHandler()
 $replacement = @"
 static void Asy232ComHandler()
 {
-    if (Rs232_RxGotOverrun())
+    if (Hs2Rs232_RxGotOverrun())
     {
-        Rs232_RxClearOverrun();
+        Hs2Rs232_RxClearOverrun();
         Error_Handler();
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
 
-    if (Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG)
+    if (Hs2Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG)
     {
-        ubComBuffer[mASY232_GET_INDEX_COM] = Rs232_RxReadDataRegister();
+        ubComBuffer[mASY232_GET_INDEX_COM] = Hs2Rs232_RxReadDataRegister();
 
         ubTimer0 = 250;
         mTIMER_SET_TMR0RUN;
@@ -778,12 +778,12 @@ static void Asy232ComHandler()
 
     if (mASY232_GET_TX_FLAG)
     {
-        if (!Rs232_TxHasByteToSend() && (mASY232_GET_INDEX_COM))
+        if (!Hs2Rs232_TxHasByteToSend() && (mASY232_GET_INDEX_COM))
         {
-        	Rs232_TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]);
+        	Hs2Rs232_TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]);
             mASY232_SET_INDEX_COM(mASY232_GET_INDEX_COM - 1);
         }
-        if (Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM)
+        if (Hs2Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM)
         {
             mASY232_CLR_TX_FLAG;
             mASY232_SET_RX_FLAG;
@@ -865,20 +865,20 @@ static void Asy232ComHandler()
 {
     uint8_t ubDummy2;
 
-    if (Rs232_RxGotOverrun())
+    if (Hs2Rs232_RxGotOverrun())
     {
-        Rs232_RxClearOverrun();
+        Hs2Rs232_RxClearOverrun();
         Error_Handler();
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
 
-    if (Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG)
+    if (Hs2Rs232_RxHasByteToRead() && mASY232_GET_RX_FLAG)
     {
         if ((ubParm_MODE & 0x8))
             mHS2_CLR_DOUT_ACK;
 
-        ubComBuffer[mASY232_GET_INDEX_COM] = Rs232_RxReadDataRegister();
+        ubComBuffer[mASY232_GET_INDEX_COM] = Hs2Rs232_RxReadDataRegister();
 
         ubTimer0 = 50;
         mTIMER_SET_TMR0RUN;
@@ -889,7 +889,7 @@ static void Asy232ComHandler()
             mASY232_CLR_RX_FLAG;
         }
     }
-    else if (Rs232_RxHasByteToRead())
+    else if (Hs2Rs232_RxHasByteToRead())
     {
         mASY232_CLR_REC_INT_FLAG(ubDummy2);
     }
@@ -904,12 +904,12 @@ static void Asy232ComHandler()
 
     if (mASY232_GET_TX_FLAG)
     {
-        if (!Rs232_TxHasByteToSend() && (mASY232_GET_INDEX_COM))
+        if (!Hs2Rs232_TxHasByteToSend() && (mASY232_GET_INDEX_COM))
         {
-        	Rs232_TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]);
+        	Hs2Rs232_TxWriteDataRegister(ubComBuffer[ASY232_PROT_LENGTH - mASY232_GET_INDEX_COM]);
             mASY232_SET_INDEX_COM(mASY232_GET_INDEX_COM - 1);
         }
-        if (Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM)
+        if (Hs2Rs232_TxIsCompleted() && !mASY232_GET_INDEX_COM)
         {
             mASY232_CLR_TX_FLAG;
             mASY232_SET_RX_FLAG;
