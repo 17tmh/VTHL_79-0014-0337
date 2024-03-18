@@ -30,7 +30,7 @@ void Hs2TaskHelper_Stop()
     IsRunning = false;
 }
 
-bool Hs2TaskIsRunning()
+bool Hs2TaskHelper_IsRunning()
 {
     return IsRunning;
 }

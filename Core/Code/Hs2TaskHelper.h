@@ -5,7 +5,7 @@
 
 void Hs2TaskHelper_Init();
 
-bool Hs2TaskIsRunning();
+bool Hs2TaskHelper_IsRunning();
 void Hs2TaskHelper_Start(void (*callback)());
 void Hs2TaskHelper_Stop();
 
