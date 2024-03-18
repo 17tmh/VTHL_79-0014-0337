@@ -33,7 +33,7 @@ void TestProcedures_main()
     Hs2DIn_Init();
     Hs2DipSwitch_Init();
     Hs2Rs232_Init();
-    Adc_Init();
+    Hs2Adc_Init();
 
     uint8_t testNumber = Hs2DipSwitch_GetValueXBit(4);
 
@@ -228,24 +228,24 @@ static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
 
     while (true)
     {
-        Adc_Run();
+        Hs2Adc_Update();
 
         if (errorWhenIsGreater)
         {
-            if (Adc_GetAin0() > threshold)
+            if (Hs2Adc_GetAin0() > threshold)
                 break;
-            if (Adc_GetAin1() > threshold)
+            if (Hs2Adc_GetAin1() > threshold)
                 break;
-            if (Adc_GetAin2() > threshold)
+            if (Hs2Adc_GetAin2() > threshold)
                 break;
         }
         else
         {
-            if (Adc_GetAin0() < threshold)
+            if (Hs2Adc_GetAin0() < threshold)
                 break;
-            if (Adc_GetAin1() < threshold)
+            if (Hs2Adc_GetAin1() < threshold)
                 break;
-            if (Adc_GetAin2() < threshold)
+            if (Hs2Adc_GetAin2() < threshold)
                 break;
         }
 

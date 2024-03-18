@@ -4,13 +4,15 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-void     Adc_Init();
-void     Adc_Run();
-uint32_t Adc_GetAin0();
-uint32_t Adc_GetAin1();
-uint32_t Adc_GetAin2();
-bool Adc_Ain0IsNew();
-bool Adc_Ain1IsNew();
-bool Adc_Ain2IsNew();
+void     Hs2Adc_Init();
+void     Hs2Adc_Update();
+
+uint32_t Hs2Adc_GetAin0();
+uint32_t Hs2Adc_GetAin1();
+uint32_t Hs2Adc_GetAin2();
+
+bool Hs2Adc_Ain0IsNew();
+bool Hs2Adc_Ain1IsNew();
+bool Hs2Adc_Ain2IsNew();
 
 #endif /* CODE_ADC_H_ */
