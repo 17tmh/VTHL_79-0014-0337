@@ -109,10 +109,10 @@ static void Task(v_t version)
     switch (version)
     {
     case V25:
-        Hs2BoosterRun(BOOSTERS_FOUR);
+        Hs2Booster_Run(BOOSTERS_FOUR);
         break;
     case V03:
-        Hs2BoosterRun(BOOSTERS_TWO);
+        Hs2Booster_Run(BOOSTERS_TWO);
         break;
     default:
         assert(0);
@@ -129,11 +129,11 @@ static void InitFirmware(v_t version)
     {
     case V25:
         boostTicks = GetBoostTicks(4);
-        Hs2BoosterInit(BOOSTERS_FOUR, boostTicks);
+        Hs2Booster_Init(BOOSTERS_FOUR, boostTicks);
         break;
     case V03:
         boostTicks = GetBoostTicks(2);
-        Hs2BoosterInit(BOOSTERS_TWO, boostTicks);
+        Hs2Booster_Init(BOOSTERS_TWO, boostTicks);
         break;
     default:
         assert(0);

@@ -10,7 +10,7 @@
 
 UART_HandleTypeDef huart1;
 
-void Rs232_Init(void)
+void Hs2Rs232_Init(void)
 {
     huart1.Instance                    = USART1;
     huart1.Init.BaudRate               = 9600;

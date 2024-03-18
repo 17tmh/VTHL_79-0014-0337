@@ -7,7 +7,7 @@
 
 extern UART_HandleTypeDef huart1;
 
-void Rs232_Init(void);
+void Hs2Rs232_Init(void);
 void Rs232_Transmit(uint8_t buffer[]);
 
 __attribute__((always_inline)) __STATIC_INLINE bool Rs232_TxHasByteToSend()
