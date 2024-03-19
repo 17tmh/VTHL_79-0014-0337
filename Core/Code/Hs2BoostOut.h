@@ -24,8 +24,6 @@ void Hs2Boost100V_Write(uint8_t boostNumber, Level_t level);
 void Hs2Boost100V_Update();
 void Hs2Boost100V_Reset();
 
-bool Hs2Boost100V_IsReady();
-
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST_Enable()
 {
     HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET); // Inverted logic!

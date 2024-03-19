@@ -3,14 +3,10 @@
 #include "bitmask.h"
 #include <assert.h>
 
-#define PGOOD_Pin       GPIO_PIN_12
-#define PGOOD_GPIO_Port GPIOA
-
 static uint8_t boost;
 
 static void Init_BoostEnable();
 static void Init_Boost();
-static void Init_BoostIsReady();
 static void Reset_BoostEnable();
 static void Reset_Boost();
 
@@ -22,13 +18,7 @@ void Hs2Boost100V_Init()
         IsInitialized = true;
         Init_BoostEnable();
         Init_Boost();
-        Init_BoostIsReady();
     }
-}
-
-bool Hs2Boost100V_IsReady()
-{
-    return (bool)HAL_GPIO_ReadPin(PGOOD_GPIO_Port, PGOOD_Pin);
 }
 
 void Hs2Boost100V_Write(uint8_t boostNumber, Level_t level)
@@ -107,18 +97,6 @@ static void Init_Boost()
     GPIO_InitStruct.Pull  = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-}
-
-static void Init_BoostIsReady()
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-
-    GPIO_InitStruct.Pin  = PGOOD_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 }
 
 static void Reset_BoostEnable()
