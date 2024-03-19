@@ -1,5 +1,5 @@
-#ifndef HS2DIGITALOUT_H_
-#define HS2DIGITALOUT_H_
+#ifndef HS2DOUT_H_
+#define HS2DOUT_H_
 
 #include <stdint.h>
 #include <stdbool.h>

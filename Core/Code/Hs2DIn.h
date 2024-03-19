@@ -1,5 +1,5 @@
-#ifndef HS2DIGITALIN_H_
-#define HS2DIGITALIN_H_
+#ifndef HS2DIN_H_
+#define HS2DIN_H_
 
 #include <inttypes.h>
 #include <stdbool.h>
@@ -56,4 +56,4 @@ __attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN5_Get()
     return (bool)HAL_GPIO_ReadPin(DIN5_GPIO_Port, DIN5_Pin);
 }
 
-#endif /* ROTARYSWITCH4BIT_H_ */
+#endif /* HS2DIN_H_ */
