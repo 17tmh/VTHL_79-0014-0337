@@ -289,6 +289,18 @@ $replacements = @(
 ReplaceStringsInFiles -Files $files -StringsToFind $stringsToFind -Replacements $replacements
 
 $patterns = @(
+    "(?s)static void InitCpu\(\)\s*{.*?}"
+    "(?s)void InitCpu\(\)\s*{.*?}"
+)
+
+$replacements = @(
+    "static void InitCpu(){}"
+    "void InitCpu(){}"
+)
+
+ReplaceRegexInFiles_Raw -Files $files -Patterns $patterns -Replacements $replacements
+
+$patterns = @(
     "^#ORG.*$"
     "^#fuses.*$"
     "^#use delay.*$"
