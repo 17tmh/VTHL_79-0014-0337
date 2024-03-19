@@ -61,17 +61,17 @@ void Hs2DOut_Update()
         Hs2_DOUT7_Reset();
 }
 
-void Hs2DOut_Write(uint8_t outputNumber, bool level)
+void Hs2DOut_Write(uint8_t outputNumber, bool value)
 {
     assert(outputNumber <= OUTPUTNUMBER_MAX);
     uint8_t mask = 1 << outputNumber;
-    if (level == true)
+    if (value == true)
     {
         dOut |= mask;
     }
     else
     {
-        assert(level == false);
+        assert(value == false);
         dOut &= ~mask;
     }
 }

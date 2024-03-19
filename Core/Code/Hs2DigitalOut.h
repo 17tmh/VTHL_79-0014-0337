@@ -25,7 +25,7 @@
 #define DOUT7_GPIO_Port GPIOB
 
 void Hs2DOut_Init();
-void Hs2DOut_Write(uint8_t outputNumber, bool level);
+void Hs2DOut_Write(uint8_t outputNumber, bool value);
 void Hs2DOut_Update();
 void Hs2DOut_Reset();
 

@@ -21,17 +21,17 @@ void Hs2Boost100V_Init()
     }
 }
 
-void Hs2Boost100V_Write(uint8_t boostNumber, bool level)
+void Hs2Boost100V_Write(uint8_t boostNumber, bool value)
 {
     assert(boostNumber <= BOOSTNUMBER_MAX);
     uint8_t mask = 1 << boostNumber;
-    if (level == true)
+    if (value == true)
     {
         boost |= mask;
     }
     else
     {
-        assert(level == false);
+        assert(value == false);
         boost &= ~mask;
     }
 }
