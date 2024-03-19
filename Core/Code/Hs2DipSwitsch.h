@@ -17,22 +17,22 @@
 void     Hs2DipSwitch_Init();
 uint16_t Hs2DipSwitch_GetValueXBit(uint8_t x);
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL1_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DipSwitch_DIPVAL1_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIP_VAL1_GPIO_Port, DIP_VAL1_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL2_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DipSwitch_DIPVAL2_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIP_VAL2_GPIO_Port, DIP_VAL2_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL4_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DipSwitch_DIPVAL4_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIP_VAL4_GPIO_Port, DIP_VAL4_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIP_VAL8_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DipSwitch_DIPVAL8_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIP_VAL8_GPIO_Port, DIP_VAL8_Pin);
 }

@@ -15,7 +15,7 @@ void Hs2DipSwitch_Init()
     static bool IsInitialized;
     if (IsInitialized)
     {
-    	return;
+        return;
     }
 
     Init();
@@ -57,22 +57,22 @@ static uint16_t Read()
 {
     uint16_t result = 0;
 
-    if (Hs2_DIP_VAL1_Get())
+    if (Hs2DipSwitch_DIPVAL1_GET())
         result |= BITMASK_00;
     else
         result &= ~BITMASK_00;
 
-    if (Hs2_DIP_VAL2_Get())
+    if (Hs2DipSwitch_DIPVAL2_GET())
         result |= BITMASK_01;
     else
         result &= ~BITMASK_01;
 
-    if (Hs2_DIP_VAL4_Get())
+    if (Hs2DipSwitch_DIPVAL4_GET())
         result |= BITMASK_02;
     else
         result &= ~BITMASK_02;
 
-    if (Hs2_DIP_VAL8_Get())
+    if (Hs2DipSwitch_DIPVAL8_GET())
         result |= BITMASK_03;
     else
         result &= ~BITMASK_03;

@@ -163,22 +163,22 @@ static void TestProcedures_DIP_main()
 {
     while (true)
     {
-        if (Hs2_DIP_VAL1_Get())
+        if (Hs2DipSwitch_DIPVAL1_GET())
             Hs2DOut_DOUT2_SET();
         else
             Hs2DOut_DOUT2_RESET();
 
-        if (Hs2_DIP_VAL2_Get())
+        if (Hs2DipSwitch_DIPVAL2_GET())
             Hs2DOut_DOUT3_SET();
         else
             Hs2DOut_DOUT3_RESET();
 
-        if (Hs2_DIP_VAL4_Get())
+        if (Hs2DipSwitch_DIPVAL4_GET())
             Hs2DOut_DOUT4_SET();
         else
             Hs2DOut_DOUT4_RESET();
 
-        if (Hs2_DIP_VAL8_Get())
+        if (Hs2DipSwitch_DIPVAL8_GET())
             Hs2DOut_DOUT5_SET();
         else
             Hs2DOut_DOUT5_RESET();
