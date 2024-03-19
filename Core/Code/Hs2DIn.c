@@ -18,7 +18,7 @@ void Hs2DIn_Init()
     static bool IsInitialized;
     if (IsInitialized)
     {
-    	return;
+        return;
     }
 
     Init();
@@ -59,32 +59,32 @@ static uint8_t ReadInput()
 {
     uint8_t result = 0;
 
-    if (Hs2_DIN0_Get())
+    if (Hs2DIn_DIN0_GET())
         result |= BITMASK_00;
     else
         result &= ~BITMASK_00;
 
-    if (Hs2_DIN1_Get())
+    if (Hs2DIn_DIN1_GET())
         result |= BITMASK_01;
     else
         result &= ~BITMASK_01;
 
-    if (Hs2_DIN2_Get())
+    if (Hs2DIn_DIN2_GET())
         result |= BITMASK_02;
     else
         result &= ~BITMASK_02;
 
-    if (Hs2_DIN3_Get())
+    if (Hs2DIn_DIN3_GET())
         result |= BITMASK_03;
     else
         result &= ~BITMASK_03;
 
-    if (Hs2_DIN4_Get())
+    if (Hs2DIn_DIN4_GET())
         result |= BITMASK_04;
     else
         result &= ~BITMASK_04;
 
-    if (Hs2_DIN5_Get())
+    if (Hs2DIn_DIN5_GET())
         result |= BITMASK_05;
     else
         result &= ~BITMASK_05;

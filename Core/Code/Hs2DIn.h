@@ -26,32 +26,32 @@ bool Hs2DIn_IsHigh(uint8_t inputNumber);
 bool Hs2DIn_RisingEdgeDetected(uint8_t inputNumber);
 bool Hs2DIn_FallingEdgeDetected(uint8_t inputNumber);
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN0_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DIn_DIN0_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIN0_GPIO_Port, DIN0_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN1_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DIn_DIN1_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIN1_GPIO_Port, DIN1_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN2_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DIn_DIN2_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIN2_GPIO_Port, DIN2_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN3_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DIn_DIN3_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIN3_GPIO_Port, DIN3_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN4_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DIn_DIN4_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIN4_GPIO_Port, DIN4_Pin);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE bool Hs2_DIN5_Get()
+__attribute__((always_inline)) __STATIC_INLINE bool Hs2DIn_DIN5_GET()
 {
     return (bool)HAL_GPIO_ReadPin(DIN5_GPIO_Port, DIN5_Pin);
 }

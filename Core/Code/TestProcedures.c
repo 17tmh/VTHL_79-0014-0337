@@ -127,32 +127,32 @@ static void TestProcedures_DIN_main()
 {
     while (true)
     {
-        if (Hs2_DIN0_Get())
+        if (Hs2DIn_DIN0_GET())
             Hs2DOut_DOUT0_SET();
         else
             Hs2DOut_DOUT0_RESET();
 
-        if (Hs2_DIN1_Get())
+        if (Hs2DIn_DIN1_GET())
             Hs2DOut_DOUT1_SET();
         else
             Hs2DOut_DOUT1_RESET();
 
-        if (Hs2_DIN2_Get())
+        if (Hs2DIn_DIN2_GET())
             Hs2DOut_DOUT2_SET();
         else
             Hs2DOut_DOUT2_RESET();
 
-        if (Hs2_DIN3_Get())
+        if (Hs2DIn_DIN3_GET())
             Hs2DOut_DOUT3_SET();
         else
             Hs2DOut_DOUT3_RESET();
 
-        if (Hs2_DIN4_Get())
+        if (Hs2DIn_DIN4_GET())
             Hs2DOut_DOUT4_SET();
         else
             Hs2DOut_DOUT4_RESET();
 
-        if (Hs2_DIN5_Get())
+        if (Hs2DIn_DIN5_GET())
             Hs2DOut_DOUT5_SET();
         else
             Hs2DOut_DOUT5_RESET();

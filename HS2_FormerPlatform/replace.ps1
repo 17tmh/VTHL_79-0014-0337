@@ -187,12 +187,12 @@ $stringsToFind = @(
 )
 
 $replacements = @(
-    "Hs2_DIN0_Get()"
-    "Hs2_DIN1_Get()"
-    "Hs2_DIN2_Get()"
-    "Hs2_DIN3_Get()"
-    "Hs2_DIN4_Get()"
-    "Hs2_DIN5_Get()"
+    "Hs2DIn_DIN0_GET()"
+    "Hs2DIn_DIN1_GET()"
+    "Hs2DIn_DIN2_GET()"
+    "Hs2DIn_DIN3_GET()"
+    "Hs2DIn_DIN4_GET()"
+    "Hs2DIn_DIN5_GET()"
     "Hs2_DIP_VAL1_Get()"
     "Hs2_DIP_VAL2_Get()"
     "Hs2_DIP_VAL4_Get()"
