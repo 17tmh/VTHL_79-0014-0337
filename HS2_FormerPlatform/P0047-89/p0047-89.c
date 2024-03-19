@@ -22,11 +22,11 @@
 #define DOUT6_TMP portd0
 #define DOUT7_TMP portd1
 
-#define ENBOOST        portd3
-#define Hs2_BOOST0_TMP portb2
-#define Hs2_BOOST1_TMP portb3
-#define Hs2_BOOST2_TMP portb1
-#define Hs2_BOOST3_TMP portb0
+#define ENBOOST    portd3
+#define BOOST0_TMP portb2
+#define BOOST1_TMP portb3
+#define BOOST2_TMP portb1
+#define BOOST3_TMP portb0
 
 #define DIP_VAL1_TMP portc5
 #define DIP_VAL2_TMP portc4
@@ -506,10 +506,10 @@ void timer0_isr()
         if (ubTimer1 == 0)
         {
             mTIMER_CLR_TMR1RUN;
-            Hs2_BOOST0_TMP = 0;
-            Hs2_BOOST1_TMP = 0;
-            Hs2_BOOST2_TMP = 0;
-            Hs2_BOOST3_TMP = 0;
+            BOOST0_TMP = 0;
+            BOOST1_TMP = 0;
+            BOOST2_TMP = 0;
+            BOOST3_TMP = 0;
         }
     }
 
@@ -1061,25 +1061,25 @@ static void Hs2GenerateBoosterSignal()
         case HS2_BOOST_REQ0:
 
             mHS2_CLR_BOOSTREQ_0;
-            Hs2_BOOST0_TMP = 1;
+            BOOST0_TMP = 1;
             break;
 
         case HS2_BOOST_REQ1:
 
             mHS2_CLR_BOOSTREQ_1;
-            Hs2_BOOST1_TMP = 1;
+            BOOST1_TMP = 1;
             break;
 
         case HS2_BOOST_REQ2:
 
             mHS2_CLR_BOOSTREQ_2;
-            Hs2_BOOST2_TMP = 1;
+            BOOST2_TMP = 1;
             break;
 
         case HS2_BOOST_REQ3:
 
             mHS2_CLR_BOOSTREQ_3;
-            Hs2_BOOST3_TMP = 1;
+            BOOST3_TMP = 1;
             break;
 
         default:
@@ -1183,10 +1183,10 @@ static void McycleBasicStateMachine(uint8_t ubSignal)
     case MC_CYCLE_BASIC_LOCKED:
 
         mHS2_CLR_DOUT0_ALL;
-        Hs2_BOOST0_TMP = 0;
-        Hs2_BOOST1_TMP = 0;
-        Hs2_BOOST2_TMP = 0;
-        Hs2_BOOST3_TMP = 0;
+        BOOST0_TMP = 0;
+        BOOST1_TMP = 0;
+        BOOST2_TMP = 0;
+        BOOST3_TMP = 0;
         switch (ubParm_STATUS1)
         {
         case 11:
@@ -1209,10 +1209,10 @@ static void McycleBasicStateMachine(uint8_t ubSignal)
     case MC_CYCLE_BASIC_UNLOCKED:
 
         mHS2_CLR_DOUT0_VALVES;
-        Hs2_BOOST0_TMP = 0;
-        Hs2_BOOST1_TMP = 0;
-        Hs2_BOOST2_TMP = 0;
-        Hs2_BOOST3_TMP = 0;
+        BOOST0_TMP = 0;
+        BOOST1_TMP = 0;
+        BOOST2_TMP = 0;
+        BOOST3_TMP = 0;
         mHS2_CLR_DOUT_SCODE_0;
         mHS2_CLR_DOUT_SCODE_1;
         if (mHS2_GET_FLAG0_PARMOK)
@@ -1753,7 +1753,7 @@ static uint8_t SelftestBoost01()
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
-    Hs2_BOOST0_TMP = 1;
+    BOOST0_TMP = 1;
     ubTimer1 = ubParm_PARM_BOOST;
     mTIMER_SET_TMR1RUN;
     ubTimer0 = 10;
@@ -1764,7 +1764,7 @@ static uint8_t SelftestBoost01()
 
     if (!DIN5_TMP)
     {
-        Hs2_BOOST0_TMP = 0;
+        BOOST0_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
@@ -1780,7 +1780,7 @@ static uint8_t SelftestBoost01()
         return 1;
     }
 
-    Hs2_BOOST1_TMP = 1;
+    BOOST1_TMP = 1;
     ubTimer1 = ubParm_PARM_BOOST;
     mTIMER_SET_TMR1RUN;
     ubTimer0 = 10;
@@ -1791,7 +1791,7 @@ static uint8_t SelftestBoost01()
 
     if (!DIN5_TMP)
     {
-        Hs2_BOOST1_TMP = 0;
+        BOOST1_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
@@ -1822,7 +1822,7 @@ static uint8_t SelftestBoost23()
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
-    Hs2_BOOST2_TMP = 1;
+    BOOST2_TMP = 1;
     ubTimer1 = ubParm_PARM_BOOST;
     mTIMER_SET_TMR1RUN;
     ubTimer0 = 10;
@@ -1833,7 +1833,7 @@ static uint8_t SelftestBoost23()
 
     if (!DIN5_TMP)
     {
-        Hs2_BOOST2_TMP = 0;
+        BOOST2_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
@@ -1849,7 +1849,7 @@ static uint8_t SelftestBoost23()
         return 1;
     }
 
-    Hs2_BOOST3_TMP = 1;
+    BOOST3_TMP = 1;
     ubTimer1 = ubParm_PARM_BOOST;
     mTIMER_SET_TMR1RUN;
     ubTimer0 = 10;
@@ -1860,7 +1860,7 @@ static uint8_t SelftestBoost23()
 
     if (!DIN5_TMP)
     {
-        Hs2_BOOST3_TMP = 0;
+        BOOST3_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }

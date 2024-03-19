@@ -97,10 +97,10 @@
 #define BOOST2  portb1
 #define BOOST3  portb0
 
-#define Hs2_BOOST0_TMP portb2
-#define Hs2_BOOST1_TMP portb3
-#define Hs2_BOOST2_TMP portb1
-#define Hs2_BOOST3_TMP portb0
+#define BOOST0_TMP portb2
+#define BOOST1_TMP portb3
+#define BOOST2_TMP portb1
+#define BOOST3_TMP portb0
 
 ========================
 
@@ -114,12 +114,12 @@
 #define mHS2_SET_BOOST_3 (BOOST3 = 1)
 #define mHS2_CLR_BOOST_3 (BOOST3 = 0)
 
-#define mHS2_SET_BOOST_0 (Hs2_BOOST0_TMP = 1)
-#define mHS2_CLR_BOOST_0 (Hs2_BOOST0_TMP = 0)
-#define mHS2_SET_BOOST_1 (Hs2_BOOST1_TMP = 1)
-#define mHS2_CLR_BOOST_1 (Hs2_BOOST1_TMP = 0)
-#define mHS2_SET_BOOST_2 (Hs2_BOOST2_TMP = 1)
-#define mHS2_CLR_BOOST_2 (Hs2_BOOST2_TMP = 0)
-#define mHS2_SET_BOOST_3 (Hs2_BOOST3_TMP = 1)
-#define mHS2_CLR_BOOST_3 (Hs2_BOOST3_TMP = 0)
+#define mHS2_SET_BOOST_0 (BOOST0_TMP = 1)
+#define mHS2_CLR_BOOST_0 (BOOST0_TMP = 0)
+#define mHS2_SET_BOOST_1 (BOOST1_TMP = 1)
+#define mHS2_CLR_BOOST_1 (BOOST1_TMP = 0)
+#define mHS2_SET_BOOST_2 (BOOST2_TMP = 1)
+#define mHS2_CLR_BOOST_2 (BOOST2_TMP = 0)
+#define mHS2_SET_BOOST_3 (BOOST3_TMP = 1)
+#define mHS2_CLR_BOOST_3 (BOOST3_TMP = 0)
 ```

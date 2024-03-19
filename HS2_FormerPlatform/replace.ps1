@@ -112,10 +112,10 @@ $stringToFind = @"
 #define DOUT7_TMP portd1
 
 #define ENBOOST        portd3
-#define Hs2_BOOST0_TMP portb2
-#define Hs2_BOOST1_TMP portb3
-#define Hs2_BOOST2_TMP portb1
-#define Hs2_BOOST3_TMP portb0
+#define BOOST0_TMP portb2
+#define BOOST1_TMP portb3
+#define BOOST2_TMP portb1
+#define BOOST3_TMP portb0
 
 #define DIP_VAL1_TMP portc5
 #define DIP_VAL2_TMP portc4
@@ -136,8 +136,8 @@ $stringToFind = @"
 #define DOUT4_TMP portb2
 
 #define ENBOOST        portb3
-#define Hs2_BOOST0_TMP portb0
-#define Hs2_BOOST1_TMP portb1
+#define BOOST0_TMP portb0
+#define BOOST1_TMP portb1
 
 #define DIP_VAL1_TMP porta3
 #define DIP_VAL2_TMP porta4
@@ -174,14 +174,14 @@ $stringsToFind = @(
     "DOUT5_TMP = 0"
     "DOUT6_TMP = 0"
     "DOUT7_TMP = 0"
-    "Hs2_BOOST0_TMP = 1"
-    "Hs2_BOOST1_TMP = 1"
-    "Hs2_BOOST2_TMP = 1"
-    "Hs2_BOOST3_TMP = 1"
-    "Hs2_BOOST0_TMP = 0"
-    "Hs2_BOOST1_TMP = 0"
-    "Hs2_BOOST2_TMP = 0"
-    "Hs2_BOOST3_TMP = 0"
+    "BOOST0_TMP = 1"
+    "BOOST1_TMP = 1"
+    "BOOST2_TMP = 1"
+    "BOOST3_TMP = 1"
+    "BOOST0_TMP = 0"
+    "BOOST1_TMP = 0"
+    "BOOST2_TMP = 0"
+    "BOOST3_TMP = 0"
     "ENBOOST = 1"
     "ENBOOST = 0"
 )

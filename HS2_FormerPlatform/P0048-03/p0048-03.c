@@ -13,9 +13,9 @@
 #define DOUT1_TMP portb4
 #define DOUT4_TMP portb2
 
-#define ENBOOST        portb3
-#define Hs2_BOOST0_TMP portb0
-#define Hs2_BOOST1_TMP portb1
+#define ENBOOST    portb3
+#define BOOST0_TMP portb0
+#define BOOST1_TMP portb1
 
 #define DIP_VAL1_TMP porta3
 #define DIP_VAL2_TMP porta4
@@ -157,10 +157,10 @@
 #define mHS2_SET_BOOSTREQ_3 (ubParm_BOOSTREQ |= 0x08)
 #define mHS2_CLR_BOOSTREQ_3 (ubParm_BOOSTREQ &= ~0x08)
 
-#define mHS2_SET_BOOST_0 (Hs2_BOOST0_TMP = 1)
-#define mHS2_CLR_BOOST_0 (Hs2_BOOST0_TMP = 0)
-#define mHS2_SET_BOOST_1 (Hs2_BOOST1_TMP = 1)
-#define mHS2_CLR_BOOST_1 (Hs2_BOOST1_TMP = 0)
+#define mHS2_SET_BOOST_0 (BOOST0_TMP = 1)
+#define mHS2_CLR_BOOST_0 (BOOST0_TMP = 0)
+#define mHS2_SET_BOOST_1 (BOOST1_TMP = 1)
+#define mHS2_CLR_BOOST_1 (BOOST1_TMP = 0)
 
 uint8_t  ubTimer0;
 uint8_t  ubTimer1;
@@ -533,7 +533,7 @@ static uint8_t SelftestBoost01()
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
-    Hs2_BOOST0_TMP = 1;
+    BOOST0_TMP = 1;
     ubTimer1 = ubParm_PARM_BOOST;
     mTIMER_SET_TMR1RUN;
     ubTimer0 = 10;
@@ -544,7 +544,7 @@ static uint8_t SelftestBoost01()
 
     if (!DIN1_TMP)
     {
-        Hs2_BOOST0_TMP = 0;
+        BOOST0_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
@@ -560,7 +560,7 @@ static uint8_t SelftestBoost01()
         return 1;
     }
 
-    Hs2_BOOST1_TMP = 1;
+    BOOST1_TMP = 1;
     ubTimer1 = ubParm_PARM_BOOST;
     mTIMER_SET_TMR1RUN;
     ubTimer0 = 10;
@@ -571,7 +571,7 @@ static uint8_t SelftestBoost01()
 
     if (!DIN0_TMP)
     {
-        Hs2_BOOST1_TMP = 0;
+        BOOST1_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
     }
