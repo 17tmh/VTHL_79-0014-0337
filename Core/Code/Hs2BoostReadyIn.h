@@ -1,0 +1,6 @@
+#ifndef HS2BOOSTREADYIN_H_
+#define HS2BOOSTREADYIN_H_
+
+
+
+#endif /* HS2BOOSTREADYIN_H_ */
