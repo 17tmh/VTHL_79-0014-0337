@@ -272,6 +272,8 @@ $stringsToFind = @(
     "void timer0_isr()"
     "void main()"
     "DELAY_MS(250);"
+    "disable_interrupts(GLOBAL);"
+    "enable_interrupts(GLOBAL);"
 )
 
 $replacements = @(
@@ -284,6 +286,8 @@ $replacements = @(
     "static void timer0_isr()"
     "void main_old()"
     "HAL_Delay(250);"
+    "__disable_irq();"
+    "__enable_irq();"
 )
 
 ReplaceStringsInFiles -Files $files -StringsToFind $stringsToFind -Replacements $replacements
