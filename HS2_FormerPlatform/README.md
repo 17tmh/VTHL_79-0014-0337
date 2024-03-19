@@ -81,14 +81,14 @@
 #define DOUT7 portd1
 
 
-#define Hs2_DOUT0_TMP portd5
-#define Hs2_DOUT1_TMP portd4
-#define Hs2_DOUT2_TMP portd7
-#define Hs2_DOUT3_TMP portd6
-#define Hs2_DOUT4_TMP portb4
-#define Hs2_DOUT5_TMP portb5
-#define Hs2_DOUT6_TMP portd0
-#define Hs2_DOUT7_TMP portd1
+#define DOUT0_TMP portd5
+#define DOUT1_TMP portd4
+#define DOUT2_TMP portd7
+#define DOUT3_TMP portd6
+#define DOUT4_TMP portb4
+#define DOUT5_TMP portb5
+#define DOUT6_TMP portd0
+#define DOUT7_TMP portd1
 
 ==========================================
 

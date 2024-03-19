@@ -9,9 +9,9 @@
 #define DIN0_TMP porta1
 #define DIN1_TMP porta2
 
-#define Hs2_DOUT0_TMP portb5
-#define Hs2_DOUT1_TMP portb4
-#define Hs2_DOUT4_TMP portb2
+#define DOUT0_TMP portb5
+#define DOUT1_TMP portb4
+#define DOUT4_TMP portb2
 
 #define ENBOOST        portb3
 #define Hs2_BOOST0_TMP portb0
@@ -389,19 +389,19 @@ static void Hs2ReadDINs()
 static void Hs2WriteDOUTs()
 {
     if (ubParm_DOUT0 & 0x01)
-        Hs2_DOUT0_TMP = 1;
+        DOUT0_TMP = 1;
     else
-        Hs2_DOUT0_TMP = 0;
+        DOUT0_TMP = 0;
 
     if (ubParm_DOUT0 & 0x02)
-        Hs2_DOUT1_TMP = 1;
+        DOUT1_TMP = 1;
     else
-        Hs2_DOUT1_TMP = 0;
+        DOUT1_TMP = 0;
 
     if (ubParm_DOUT0 & 0x10)
-        Hs2_DOUT4_TMP = 1;
+        DOUT4_TMP = 1;
     else
-        Hs2_DOUT4_TMP = 0;
+        DOUT4_TMP = 0;
 }
 
 static void Hs2GenerateBoosterSignal()
@@ -594,7 +594,7 @@ static uint8_t SelftestDout014()
         return 1;
     }
 
-    Hs2_DOUT0_TMP = 1;
+    DOUT0_TMP = 1;
     ubTimer0 = 250;
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -602,12 +602,12 @@ static uint8_t SelftestDout014()
 
     if (!DIN0_TMP || DIN1_TMP)
     {
-        Hs2_DOUT0_TMP = 0;
+        DOUT0_TMP = 0;
         return 1;
     }
 
-    Hs2_DOUT0_TMP = 0;
-    Hs2_DOUT1_TMP = 1;
+    DOUT0_TMP = 0;
+    DOUT1_TMP = 1;
     ubTimer0 = 250;
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
@@ -615,11 +615,11 @@ static uint8_t SelftestDout014()
 
     if (DIN0_TMP || !DIN1_TMP)
     {
-        Hs2_DOUT1_TMP = 0;
+        DOUT1_TMP = 0;
         return 1;
     }
 
-    Hs2_DOUT1_TMP = 0;
+    DOUT1_TMP = 0;
 
     ubTimer0 = 20;
     mTIMER_SET_TMR0RUN;
