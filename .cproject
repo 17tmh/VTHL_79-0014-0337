@@ -42,7 +42,7 @@
 									<listOptionValue builtIn="false" value="STM32G030xx"/>
 								</option>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1395544900" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
-									<listOptionValue builtIn="false" value="../Core/Inc"/>
+									<listOptionValue builtIn="false" value="../Core"/>
 									<listOptionValue builtIn="false" value="../Core/Code"/>
 									<listOptionValue builtIn="false" value="../Core/Versions"/>
 									<listOptionValue builtIn="false" value="../Core/HS2_A3"/>
