@@ -6,8 +6,8 @@
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 03
 
-#define Hs2_DIN0_Get_TMP porta1
-#define Hs2_DIN1_Get_TMP porta2
+#define DIN0_TMP porta1
+#define DIN1_TMP porta2
 
 #define Hs2_DOUT0_TMP portb5
 #define Hs2_DOUT1_TMP portb4
@@ -375,12 +375,12 @@ static void Hs2ReadDINs()
     else
         (ubDilSwitch &= ~0x02);
 
-    if (Hs2_DIN0_Get_TMP)
+    if (DIN0_TMP)
         (ubParm_DIN0 |= 0x01);
     else
         (ubParm_DIN0 &= ~0x01);
 
-    if (Hs2_DIN1_Get_TMP)
+    if (DIN1_TMP)
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
@@ -528,7 +528,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR3RUN)
         ;
 
-    if (Hs2_DIN1_Get_TMP)
+    if (DIN1_TMP)
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -542,7 +542,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN1_Get_TMP)
+    if (!DIN1_TMP)
     {
         Hs2_BOOST0_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -554,7 +554,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (Hs2_DIN0_Get_TMP)
+    if (DIN0_TMP)
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -569,7 +569,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN0_Get_TMP)
+    if (!DIN0_TMP)
     {
         Hs2_BOOST1_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -589,7 +589,7 @@ static uint8_t SelftestBoost01()
 
 static uint8_t SelftestDout014()
 {
-    if (Hs2_DIN0_Get_TMP || Hs2_DIN1_Get_TMP)
+    if (DIN0_TMP || DIN1_TMP)
     {
         return 1;
     }
@@ -600,7 +600,7 @@ static uint8_t SelftestDout014()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN0_Get_TMP || Hs2_DIN1_Get_TMP)
+    if (!DIN0_TMP || DIN1_TMP)
     {
         Hs2_DOUT0_TMP = 0;
         return 1;
@@ -613,7 +613,7 @@ static uint8_t SelftestDout014()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (Hs2_DIN0_Get_TMP || !Hs2_DIN1_Get_TMP)
+    if (DIN0_TMP || !DIN1_TMP)
     {
         Hs2_DOUT1_TMP = 0;
         return 1;

@@ -6,12 +6,12 @@
 #define HS2_FW_VERSION_MAJOR 48
 #define HS2_FW_VERSION_MINOR 25
 
-#define Hs2_DIN0_Get_TMP porte0
-#define Hs2_DIN1_Get_TMP porte1
-#define Hs2_DIN2_Get_TMP porte2
-#define Hs2_DIN3_Get_TMP porta4
-#define Hs2_DIN4_Get_TMP porta5
-#define Hs2_DIN5_Get_TMP portc0
+#define DIN0_TMP porte0
+#define DIN1_TMP porte1
+#define DIN2_TMP porte2
+#define DIN3_TMP porta4
+#define DIN4_TMP porta5
+#define DIN5_TMP portc0
 
 #define Hs2_DOUT0_TMP portd5
 #define Hs2_DOUT1_TMP portd4
@@ -405,32 +405,32 @@ static void Hs2ReadDINs()
     else
         (ubDilSwitch &= ~0x08);
 
-    if (Hs2_DIN0_Get_TMP)
+    if (DIN0_TMP)
         (ubParm_DIN0 |= 0x01);
     else
         (ubParm_DIN0 &= ~0x01);
 
-    if (Hs2_DIN1_Get_TMP)
+    if (DIN1_TMP)
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
 
-    if (Hs2_DIN2_Get_TMP)
+    if (DIN2_TMP)
         (ubParm_DIN0 |= 0x04);
     else
         (ubParm_DIN0 &= ~0x04);
 
-    if (Hs2_DIN3_Get_TMP)
+    if (DIN3_TMP)
         (ubParm_DIN0 |= 0x08);
     else
         (ubParm_DIN0 &= ~0x08);
 
-    if (Hs2_DIN4_Get_TMP)
+    if (DIN4_TMP)
         (ubParm_DIN0 |= 0x10);
     else
         (ubParm_DIN0 &= ~0x10);
 
-    if (Hs2_DIN5_Get_TMP)
+    if (DIN5_TMP)
         (ubParm_DIN0 |= 0x20);
     else
         (ubParm_DIN0 &= ~0x20);
@@ -709,7 +709,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR3RUN)
         ;
 
-    if (Hs2_DIN5_Get_TMP)
+    if (DIN5_TMP)
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -723,7 +723,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN5_Get_TMP)
+    if (!DIN5_TMP)
     {
         Hs2_BOOST0_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -735,7 +735,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (Hs2_DIN5_Get_TMP)
+    if (DIN5_TMP)
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -750,7 +750,7 @@ static uint8_t SelftestBoost01()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN5_Get_TMP)
+    if (!DIN5_TMP)
     {
         Hs2_BOOST1_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -776,7 +776,7 @@ static uint8_t SelftestBoost23()
     while (mTIMER_GET_TMR3RUN)
         ;
 
-    if (Hs2_DIN5_Get_TMP)
+    if (DIN5_TMP)
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -790,7 +790,7 @@ static uint8_t SelftestBoost23()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN5_Get_TMP)
+    if (!DIN5_TMP)
     {
         Hs2_BOOST2_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -802,7 +802,7 @@ static uint8_t SelftestBoost23()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (Hs2_DIN5_Get_TMP)
+    if (DIN5_TMP)
     {
         mHS2_CLR_ENABLE_BOOSTER;
         return 1;
@@ -817,7 +817,7 @@ static uint8_t SelftestBoost23()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN5_Get_TMP)
+    if (!DIN5_TMP)
     {
         Hs2_BOOST3_TMP = 0;
         mHS2_CLR_ENABLE_BOOSTER;
@@ -837,7 +837,7 @@ static uint8_t SelftestBoost23()
 
 static uint8_t SelftestDout014()
 {
-    if (Hs2_DIN0_Get_TMP || Hs2_DIN1_Get_TMP || Hs2_DIN4_Get_TMP)
+    if (DIN0_TMP || DIN1_TMP || DIN4_TMP)
     {
         return 1;
     }
@@ -848,7 +848,7 @@ static uint8_t SelftestDout014()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (!Hs2_DIN0_Get_TMP || Hs2_DIN1_Get_TMP || Hs2_DIN4_Get_TMP)
+    if (!DIN0_TMP || DIN1_TMP || DIN4_TMP)
     {
         Hs2_DOUT0_TMP = 0;
         return 1;
@@ -861,7 +861,7 @@ static uint8_t SelftestDout014()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (Hs2_DIN0_Get_TMP || !Hs2_DIN1_Get_TMP || Hs2_DIN4_Get_TMP)
+    if (DIN0_TMP || !DIN1_TMP || DIN4_TMP)
     {
         Hs2_DOUT1_TMP = 0;
         return 1;
@@ -875,7 +875,7 @@ static uint8_t SelftestDout014()
     while (mTIMER_GET_TMR0RUN)
         ;
 
-    if (Hs2_DIN0_Get_TMP || Hs2_DIN1_Get_TMP || !Hs2_DIN4_Get_TMP)
+    if (DIN0_TMP || DIN1_TMP || !DIN4_TMP)
     {
         Hs2_DOUT4_TMP = 0;
         return 1;
@@ -893,7 +893,7 @@ static uint8_t SelftestDout014()
 
 static uint8_t SelftestDout235()
 {
-    if (Hs2_DIN2_Get_TMP || Hs2_DIN3_Get_TMP || Hs2_DIN5_Get_TMP)
+    if (DIN2_TMP || DIN3_TMP || DIN5_TMP)
     {
         return 1;
     }
@@ -902,7 +902,7 @@ static uint8_t SelftestDout235()
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-    if (!Hs2_DIN2_Get_TMP || Hs2_DIN3_Get_TMP || Hs2_DIN5_Get_TMP)
+    if (!DIN2_TMP || DIN3_TMP || DIN5_TMP)
     {
         Hs2_DOUT2_TMP = 0;
         return 1;
@@ -913,7 +913,7 @@ static uint8_t SelftestDout235()
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
         ;
-    if (Hs2_DIN2_Get_TMP || !Hs2_DIN3_Get_TMP || Hs2_DIN5_Get_TMP)
+    if (DIN2_TMP || !DIN3_TMP || DIN5_TMP)
     {
         Hs2_DOUT3_TMP = 0;
         return 1;

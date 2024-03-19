@@ -6,12 +6,12 @@
 #define HS2_FW_VERSION_MAJOR 47
 #define HS2_FW_VERSION_MINOR 78
 
-#define Hs2_DIN0_Get_TMP porte0
-#define Hs2_DIN1_Get_TMP porte1
-#define Hs2_DIN2_Get_TMP porte2
-#define Hs2_DIN3_Get_TMP porta4
-#define Hs2_DIN4_Get_TMP porta5
-#define Hs2_DIN5_Get_TMP portc0
+#define DIN0_TMP porte0
+#define DIN1_TMP porte1
+#define DIN2_TMP porte2
+#define DIN3_TMP porta4
+#define DIN4_TMP porta5
+#define DIN5_TMP portc0
 
 #define Hs2_DOUT0_TMP portd5
 #define Hs2_DOUT1_TMP portd4
@@ -866,32 +866,32 @@ static void Hs2ReadDINs()
 
     ubDilSwitch = ubParm_MODE;
 
-    if (Hs2_DIN0_Get_TMP)
+    if (DIN0_TMP)
         (ubParm_DIN0 |= 0x01);
     else
         (ubParm_DIN0 &= ~0x01);
 
-    if (Hs2_DIN1_Get_TMP)
+    if (DIN1_TMP)
         (ubParm_DIN0 |= 0x02);
     else
         (ubParm_DIN0 &= ~0x02);
 
-    if (Hs2_DIN2_Get_TMP)
+    if (DIN2_TMP)
         (ubParm_DIN0 |= 0x04);
     else
         (ubParm_DIN0 &= ~0x04);
 
-    if (Hs2_DIN3_Get_TMP)
+    if (DIN3_TMP)
         (ubParm_DIN0 |= 0x08);
     else
         (ubParm_DIN0 &= ~0x08);
 
-    if (Hs2_DIN4_Get_TMP)
+    if (DIN4_TMP)
         (ubParm_DIN0 |= 0x10);
     else
         (ubParm_DIN0 &= ~0x10);
 
-    if (Hs2_DIN5_Get_TMP)
+    if (DIN5_TMP)
         (ubParm_DIN0 |= 0x20);
     else
         (ubParm_DIN0 &= ~0x20);

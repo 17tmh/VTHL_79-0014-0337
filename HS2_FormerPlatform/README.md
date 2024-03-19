@@ -49,12 +49,12 @@
 #define DIN4 porta5
 #define DIN5 portc0
 
-#define Hs2_DIN0_Get_TMP porte0
-#define Hs2_DIN1_Get_TMP porte1
-#define Hs2_DIN2_Get_TMP porte2
-#define Hs2_DIN3_Get_TMP porta4
-#define Hs2_DIN4_Get_TMP porta5
-#define Hs2_DIN5_Get_TMP portc0
+#define DIN0_TMP porte0
+#define DIN1_TMP porte1
+#define DIN2_TMP porte2
+#define DIN3_TMP porta4
+#define DIN4_TMP porta5
+#define DIN5_TMP portc0
 
 ================================
 

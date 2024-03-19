@@ -95,12 +95,12 @@ $files = @(
 )
 
 $stringToFind = @"
-#define Hs2_DIN0_Get_TMP porte0
-#define Hs2_DIN1_Get_TMP porte1
-#define Hs2_DIN2_Get_TMP porte2
-#define Hs2_DIN3_Get_TMP porta4
-#define Hs2_DIN4_Get_TMP porta5
-#define Hs2_DIN5_Get_TMP portc0
+#define DIN0_TMP porte0
+#define DIN1_TMP porte1
+#define DIN2_TMP porte2
+#define DIN3_TMP porta4
+#define DIN4_TMP porta5
+#define DIN5_TMP portc0
 
 #define Hs2_DOUT0_TMP portd5
 #define Hs2_DOUT1_TMP portd4
@@ -128,8 +128,8 @@ $replacement = ""
 ReplaceMultilineStringInFiles -Files $files -StringToFind $stringToFind -Replacement $replacement
 
 $stringToFind = @"
-#define Hs2_DIN0_Get_TMP porta1
-#define Hs2_DIN1_Get_TMP porta2
+#define DIN0_TMP porta1
+#define DIN1_TMP porta2
 
 #define Hs2_DOUT0_TMP portb5
 #define Hs2_DOUT1_TMP portb4
@@ -148,12 +148,12 @@ $replacement = ""
 ReplaceMultilineStringInFiles -Files $files -StringToFind $stringToFind -Replacement $replacement
 
 $stringsToFind = @(
-    "Hs2_DIN0_Get_TMP"
-    "Hs2_DIN1_Get_TMP"
-    "Hs2_DIN2_Get_TMP"
-    "Hs2_DIN3_Get_TMP"
-    "Hs2_DIN4_Get_TMP"
-    "Hs2_DIN5_Get_TMP"
+    "DIN0_TMP"
+    "DIN1_TMP"
+    "DIN2_TMP"
+    "DIN3_TMP"
+    "DIN4_TMP"
+    "DIN5_TMP"
     "Hs2_DIP_VAL1_Get_TMP"
     "Hs2_DIP_VAL2_Get_TMP"
     "Hs2_DIP_VAL4_Get_TMP"
