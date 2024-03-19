@@ -5,7 +5,7 @@
 #include "stm32g0xx_hal.h"
 #include "Level.h"
 
-#define BOOSTNUMBER_MAX 4
+#define BOOSTNUMBER_MAX 3
 
 #define N_ENABLEBOOST_Pin       GPIO_PIN_13
 #define N_ENABLEBOOST_GPIO_Port GPIOB
