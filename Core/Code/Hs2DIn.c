@@ -16,11 +16,13 @@ static void    Init();
 void Hs2DIn_Init()
 {
     static bool IsInitialized;
-    if (!IsInitialized)
+    if (IsInitialized)
     {
-        IsInitialized = true;
-        Init();
+    	return;
     }
+
+    Init();
+    IsInitialized = true;
 }
 
 void Hs2DIn_Update()

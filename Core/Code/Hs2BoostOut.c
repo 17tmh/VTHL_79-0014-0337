@@ -3,7 +3,7 @@
 #include "bitmask.h"
 #include <assert.h>
 
-static uint8_t boost;
+static uint8_t Boost;
 
 static void Init_BoostEnable();
 static void Init_Boost();
@@ -13,12 +13,14 @@ static void Reset_Boost();
 void Hs2BoostOut_Init()
 {
     static bool IsInitialized;
-    if (!IsInitialized)
+    if (IsInitialized)
     {
-        IsInitialized = true;
-        Init_BoostEnable();
-        Init_Boost();
+        return;
     }
+
+    Init_BoostEnable();
+    Init_Boost();
+    IsInitialized = true;
 }
 
 void Hs2BoostOut_Write(uint8_t boostNumber, bool value)
@@ -27,33 +29,33 @@ void Hs2BoostOut_Write(uint8_t boostNumber, bool value)
     uint8_t mask = 1 << boostNumber;
     if (value == true)
     {
-        boost |= mask;
+        Boost |= mask;
     }
     else
     {
         assert(value == false);
-        boost &= ~mask;
+        Boost &= ~mask;
     }
 }
 
 void Hs2BoostOut_Update()
 {
-    if (boost & BITMASK_00)
+    if (Boost & BITMASK_00)
         Hs2_BOOST0_Set();
     else
         Hs2_BOOST0_Reset();
 
-    if (boost & BITMASK_01)
+    if (Boost & BITMASK_01)
         Hs2_BOOST1_Set();
     else
         Hs2_BOOST1_Reset();
 
-    if (boost & BITMASK_02)
+    if (Boost & BITMASK_02)
         Hs2_BOOST2_Set();
     else
         Hs2_BOOST2_Reset();
 
-    if (boost & BITMASK_03)
+    if (Boost & BITMASK_03)
         Hs2_BOOST3_Set();
     else
         Hs2_BOOST3_Reset();

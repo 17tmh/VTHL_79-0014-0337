@@ -4,58 +4,60 @@
 #include "main.h"
 #include "bitmask.h"
 
-static uint8_t dOut;
+static uint8_t DOut;
 
 static void Init();
 
 void Hs2DOut_Init()
 {
     static bool IsInitialized;
-    if (!IsInitialized)
+    if (IsInitialized)
     {
-        IsInitialized = true;
-        Init();
+        return;
     }
+
+    Init();
+    IsInitialized = true;
 }
 
 void Hs2DOut_Update()
 {
-    if (dOut & BITMASK_00)
+    if (DOut & BITMASK_00)
         Hs2_DOUT0_Set();
     else
         Hs2_DOUT0_Reset();
 
-    if (dOut & BITMASK_01)
+    if (DOut & BITMASK_01)
         Hs2_DOUT1_Set();
     else
         Hs2_DOUT1_Reset();
 
-    if (dOut & BITMASK_02)
+    if (DOut & BITMASK_02)
         Hs2_DOUT2_Set();
     else
         Hs2_DOUT2_Reset();
 
-    if (dOut & BITMASK_03)
+    if (DOut & BITMASK_03)
         Hs2_DOUT3_Set();
     else
         Hs2_DOUT3_Reset();
 
-    if (dOut & BITMASK_04)
+    if (DOut & BITMASK_04)
         Hs2_DOUT4_Set();
     else
         Hs2_DOUT4_Reset();
 
-    if (dOut & BITMASK_05)
+    if (DOut & BITMASK_05)
         Hs2_DOUT5_Set();
     else
         Hs2_DOUT5_Reset();
 
-    if (dOut & BITMASK_06)
+    if (DOut & BITMASK_06)
         Hs2_DOUT6_Set();
     else
         Hs2_DOUT6_Reset();
 
-    if (dOut & BITMASK_07)
+    if (DOut & BITMASK_07)
         Hs2_DOUT7_Set();
     else
         Hs2_DOUT7_Reset();
@@ -67,12 +69,12 @@ void Hs2DOut_Write(uint8_t outputNumber, bool value)
     uint8_t mask = 1 << outputNumber;
     if (value == true)
     {
-        dOut |= mask;
+        DOut |= mask;
     }
     else
     {
         assert(value == false);
-        dOut &= ~mask;
+        DOut &= ~mask;
     }
 }
 

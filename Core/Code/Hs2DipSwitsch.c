@@ -7,23 +7,25 @@
 
 static uint16_t GetMaskWithXOnes(uint8_t x);
 
-static void     init();
-static uint16_t read();
+static void     Init();
+static uint16_t Read();
 
 void Hs2DipSwitch_Init()
 {
     static bool IsInitialized;
-    if (!IsInitialized)
+    if (IsInitialized)
     {
-        IsInitialized = true;
-        init();
+    	return;
     }
+
+    Init();
+    IsInitialized = true;
 }
 
 uint16_t Hs2DipSwitch_GetValueXBit(uint8_t x)
 {
     assert(x <= X_MAX);
-    return read() & GetMaskWithXOnes(x);
+    return Read() & GetMaskWithXOnes(x);
 }
 
 static uint16_t GetMaskWithXOnes(uint8_t x)
@@ -39,7 +41,7 @@ static uint16_t GetMaskWithXOnes(uint8_t x)
     return result;
 }
 
-static void init()
+static void Init()
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
@@ -51,7 +53,7 @@ static void init()
     HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 }
 
-static uint16_t read()
+static uint16_t Read()
 {
     uint16_t result = 0;
 
