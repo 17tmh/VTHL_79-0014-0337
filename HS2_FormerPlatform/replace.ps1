@@ -26,6 +26,28 @@ function ReplaceStringsInFiles {
     }
 }
 
+function ReplaceMultilineStringInFiles {
+    param (
+        [string[]]$Files,
+        [string]$StringToFind,
+        [string]$Replacement
+    )
+
+    # Loop through each file
+    foreach ($file in $Files) {
+        # Read the content of the file
+        $content = Get-Content $file -Raw
+
+        # Replace the multiline string in the content
+        $content = $content -replace [regex]::Escape($StringToFind), $Replacement
+
+        # Write the modified content back to the file
+        $content | Set-Content $file
+
+        Write-Host "Replacement completed successfully in $file"
+    }
+}
+
 function ReplaceRegexInFiles {
     param (
         [string[]]$Files,
@@ -60,20 +82,32 @@ function ReplaceRegexInFiles {
     }
 }
 
-function ReplaceMultilineStringInFiles {
+function ReplaceRegexInFiles_Raw {
     param (
         [string[]]$Files,
-        [string]$StringToFind,
-        [string]$Replacement
+        [string[]]$Patterns,
+        [string[]]$Replacements
     )
+
+    # Ensure the number of patterns matches the number of replacements
+    if ($Patterns.Count -ne $Replacements.Count) {
+        Write-Host "Error: The number of patterns does not match the number of replacements."
+        return
+    }
 
     # Loop through each file
     foreach ($file in $Files) {
         # Read the content of the file
         $content = Get-Content $file -Raw
 
-        # Replace the multiline string in the content
-        $content = $content -replace [regex]::Escape($StringToFind), $Replacement
+        # Loop through each pattern and its replacement
+        for ($i = 0; $i -lt $Patterns.Count; $i++) {
+            $pattern = $Patterns[$i]
+            $replacement = $Replacements[$i]
+
+            # Replace using regex pattern in the content
+            $content = $content -replace $pattern, $replacement
+        }
 
         # Write the modified content back to the file
         $content | Set-Content $file
@@ -81,6 +115,7 @@ function ReplaceMultilineStringInFiles {
         Write-Host "Replacement completed successfully in $file"
     }
 }
+
 
 $files = @(
     "P0047-10/p0047-10.c"
