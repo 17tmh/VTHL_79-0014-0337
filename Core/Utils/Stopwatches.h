@@ -1,15 +1,15 @@
-#ifndef TESTING_H_
-#define TESTING_H_
+#ifndef STOPWATCHES_H_
+#define STOPWATCHES_H_
 
 #include "stopwatch.h"
 
-void Testing_Init();
+void Stopwatches_Init();
 
-void Testing_StartStopwatchFine1();
-void Testing_StopStopwatchFine1();
-void Testing_ResetStopwatchFine1();
-void Testing_StartStopwatchCoarse1();
-void Testing_StopStopwatchCoarse1();
-void Testing_ResetStopwatchCoarse1();
+void Stopwatches_Fine1_Start();
+void Stopwatches_Fine1_Stop();
+void Stopwatches_Fine1_Reset();
+void Stopwatches_Coarse1_Start();
+void Stopwatches_Coarse1_Stop();
+void Stopwatches_Coarse1_Reset();
 
-#endif /* TESTING_H_ */
+#endif /* STOPWATCHES_H_ */

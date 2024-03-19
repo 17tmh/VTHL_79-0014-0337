@@ -1,41 +1,40 @@
-#include "Testing.h"
-#include "stm32g0xx_hal.h"
+#include "Stopwatches.h"
 #include "stopwatch_helper.h"
 
-static stopwatch_t test_stopwatchFine1;
-static stopwatch_t test_stopwatchCoarse1;
+static stopwatch_t StopwatchFine1;
+static stopwatch_t StopwatchCoarse1;
 
-void Testing_Init()
+void Stopwatches_Init()
 {
     InitStopWatchHelper();
 }
 
-void Testing_StartStopwatchFine1()
+void Stopwatches_Fine1_Start()
 {
-    StopwatchFineStart(&test_stopwatchFine1);
+    StopwatchFineStart(&StopwatchFine1);
 }
 
-void Testing_StopStopwatchFine1()
+void Stopwatches_Fine1_Stop()
 {
-    StopwatchFineStop(&test_stopwatchFine1);
+    StopwatchFineStop(&StopwatchFine1);
 }
 
-void Testing_ResetStopwatchFine1()
+void Stopwatches_Fine1_Reset()
 {
-    StopwatchFineReset(&test_stopwatchFine1);
+    StopwatchFineReset(&StopwatchFine1);
 }
 
-void Testing_StartStopwatchCoarse1()
+void Stopwatches_Coarse1_Start()
 {
-    StopwatchCoarseStart(&test_stopwatchCoarse1);
+    StopwatchCoarseStart(&StopwatchCoarse1);
 }
 
-void Testing_StopStopwatchCoarse1()
+void Stopwatches_Coarse1_Stop()
 {
-    StopwatchCoarseStop(&test_stopwatchCoarse1);
+    StopwatchCoarseStop(&StopwatchCoarse1);
 }
 
-void Testing_ResetStopwatchCoarse1()
+void Stopwatches_Coarse1_Reset()
 {
-    StopwatchCoarseReset(&test_stopwatchCoarse1);
+    StopwatchCoarseReset(&StopwatchCoarse1);
 }
