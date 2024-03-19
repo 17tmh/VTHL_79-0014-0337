@@ -136,7 +136,6 @@ bool Hs2Adc_Ain1IsNew()
     return isNew[1];
 }
 
-
 bool Hs2Adc_Ain2IsNew()
 {
     return isNew[2];
