@@ -1,5 +1,5 @@
-#ifndef CODE_HS2BOOST100V_H_
-#define CODE_HS2BOOST100V_H_
+#ifndef HS2BOOSTOUT_H_
+#define HS2BOOSTOUT_H_
 
 #include <stdbool.h>
 #include "stm32g0xx_hal.h"
@@ -76,4 +76,4 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST3_Reset()
     HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
 }
 
-#endif /* CODE_HS2BOOST100V_H_ */
+#endif /* HS2BOOSTOUT_H_ */
