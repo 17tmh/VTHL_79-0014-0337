@@ -63,7 +63,7 @@ void Hs2BoostOut_Update()
 
 void Hs2BoostOut_Reset()
 {
-    Hs2BoostOut_Disable();
+    Hs2BoostOut_DISABLE();
 
     Hs2BoostOut_BOOST0_RESET();
     Hs2BoostOut_BOOST1_RESET();
@@ -103,7 +103,7 @@ static void Init_Boost()
 
 static void Reset_BoostEnable()
 {
-    Hs2BoostOut_Disable();
+    Hs2BoostOut_DISABLE();
 }
 
 static void Reset_Boost()

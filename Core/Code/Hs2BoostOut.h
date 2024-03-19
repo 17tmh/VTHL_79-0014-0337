@@ -23,12 +23,12 @@ void Hs2BoostOut_Write(uint8_t boostNumber, bool value);
 void Hs2BoostOut_Update();
 void Hs2BoostOut_Reset();
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_Enable()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_ENABLE()
 {
     HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET); // Inverted logic!
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_Disable()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_DISABLE()
 {
     HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET); // Inverted logic!
 }

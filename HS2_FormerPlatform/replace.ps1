@@ -221,8 +221,8 @@ $replacements = @(
     "Hs2BoostOut_BOOST1_RESET()"
     "Hs2BoostOut_BOOST2_RESET()"
     "Hs2BoostOut_BOOST3_RESET()"
-    "Hs2BoostOut_Disable()"
-    "Hs2BoostOut_Enable()"
+    "Hs2BoostOut_DISABLE()"
+    "Hs2BoostOut_ENABLE()"
 )
 
 ReplaceStringsInFiles -Files $files -StringsToFind $stringsToFind -Replacements $replacements
