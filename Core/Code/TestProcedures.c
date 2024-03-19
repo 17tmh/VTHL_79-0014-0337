@@ -4,6 +4,7 @@
 #include "Hs2DipSwitsch.h"
 #include "Hs2Rs232.h"
 #include "Hs2Adc.h"
+#include "Hs2TaskHelper.h"
 #include "stm32g0xx_hal.h"
 
 static void TestProcedures_DOUT_main();
@@ -12,6 +13,9 @@ static void TestProcedures_DIP_main();
 static void TestProcedures_RS232_main();
 static void TestProcedures_ADC_0V_main();
 static void TestProcedures_ADC_10V_main();
+
+static void Task();
+static void TestProcedures_TaskHelper_main();
 
 static void ErrorLoop();
 static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold);
@@ -25,6 +29,7 @@ enum
     RS232     = 3,
     ADC_0V    = 4,
     ADC_10V   = 5,
+	TaskHelper = 6,
 };
 
 void TestProcedures_main()
@@ -61,6 +66,8 @@ void TestProcedures_main()
     case ADC_10V:
         TestProcedures_ADC_10V_main();
         break;
+    case TaskHelper:
+    	TestProcedures_TaskHelper_main();
     default:
         ErrorLoop();
         break;
@@ -292,4 +299,29 @@ static void ChristmasTree(bool on)
         Hs2_DOUT6_Reset();
         Hs2_DOUT7_Reset();
     }
+}
+
+static void Task()
+{
+	static uint32_t counter;
+
+	counter++;
+
+	if(counter == 500) // 500*0.2ms = 100ms
+	{
+		counter = 0;
+		Hs2_DOUT0_Toggle();
+	}
+}
+
+static void TestProcedures_TaskHelper_main()
+{
+	Hs2TaskHelper_Init();
+	Hs2TaskHelper_Start(Task);
+
+	while(true)
+	{
+		HAL_Delay(1000);
+		Hs2_DOUT1_Toggle();
+	}
 }
