@@ -128,34 +128,34 @@ static void TestProcedures_DIN_main()
     while (true)
     {
         if (Hs2_DIN0_Get())
-            Hs2_DOUT0_Set();
+            Hs2DOut_DOUT0_SET();
         else
-            Hs2_DOUT0_Reset();
+            Hs2DOut_DOUT0_RESET();
 
         if (Hs2_DIN1_Get())
-            Hs2_DOUT1_Set();
+            Hs2DOut_DOUT1_SET();
         else
-            Hs2_DOUT1_Reset();
+            Hs2DOut_DOUT1_RESET();
 
         if (Hs2_DIN2_Get())
-            Hs2_DOUT2_Set();
+            Hs2DOut_DOUT2_SET();
         else
-            Hs2_DOUT2_Reset();
+            Hs2DOut_DOUT2_RESET();
 
         if (Hs2_DIN3_Get())
-            Hs2_DOUT3_Set();
+            Hs2DOut_DOUT3_SET();
         else
-            Hs2_DOUT3_Reset();
+            Hs2DOut_DOUT3_RESET();
 
         if (Hs2_DIN4_Get())
-            Hs2_DOUT4_Set();
+            Hs2DOut_DOUT4_SET();
         else
-            Hs2_DOUT4_Reset();
+            Hs2DOut_DOUT4_RESET();
 
         if (Hs2_DIN5_Get())
-            Hs2_DOUT5_Set();
+            Hs2DOut_DOUT5_SET();
         else
-            Hs2_DOUT5_Reset();
+            Hs2DOut_DOUT5_RESET();
     }
 }
 
@@ -164,24 +164,24 @@ static void TestProcedures_DIP_main()
     while (true)
     {
         if (Hs2_DIP_VAL1_Get())
-            Hs2_DOUT2_Set();
+            Hs2DOut_DOUT2_SET();
         else
-            Hs2_DOUT2_Reset();
+            Hs2DOut_DOUT2_RESET();
 
         if (Hs2_DIP_VAL2_Get())
-            Hs2_DOUT3_Set();
+            Hs2DOut_DOUT3_SET();
         else
-            Hs2_DOUT3_Reset();
+            Hs2DOut_DOUT3_RESET();
 
         if (Hs2_DIP_VAL4_Get())
-            Hs2_DOUT4_Set();
+            Hs2DOut_DOUT4_SET();
         else
-            Hs2_DOUT4_Reset();
+            Hs2DOut_DOUT4_RESET();
 
         if (Hs2_DIP_VAL8_Get())
-            Hs2_DOUT5_Set();
+            Hs2DOut_DOUT5_SET();
         else
-            Hs2_DOUT5_Reset();
+            Hs2DOut_DOUT5_RESET();
     }
 }
 
@@ -280,25 +280,25 @@ static void ChristmasTree(bool on)
 {
     if (on)
     {
-        Hs2_DOUT0_Set();
-        Hs2_DOUT1_Set();
-        Hs2_DOUT2_Set();
-        Hs2_DOUT3_Set();
-        Hs2_DOUT4_Set();
-        Hs2_DOUT5_Set();
-        Hs2_DOUT6_Set();
-        Hs2_DOUT7_Set();
+        Hs2DOut_DOUT0_SET();
+        Hs2DOut_DOUT1_SET();
+        Hs2DOut_DOUT2_SET();
+        Hs2DOut_DOUT3_SET();
+        Hs2DOut_DOUT4_SET();
+        Hs2DOut_DOUT5_SET();
+        Hs2DOut_DOUT6_SET();
+        Hs2DOut_DOUT7_SET();
     }
     else
     {
-        Hs2_DOUT0_Reset();
-        Hs2_DOUT1_Reset();
-        Hs2_DOUT2_Reset();
-        Hs2_DOUT3_Reset();
-        Hs2_DOUT4_Reset();
-        Hs2_DOUT5_Reset();
-        Hs2_DOUT6_Reset();
-        Hs2_DOUT7_Reset();
+        Hs2DOut_DOUT0_RESET();
+        Hs2DOut_DOUT1_RESET();
+        Hs2DOut_DOUT2_RESET();
+        Hs2DOut_DOUT3_RESET();
+        Hs2DOut_DOUT4_RESET();
+        Hs2DOut_DOUT5_RESET();
+        Hs2DOut_DOUT6_RESET();
+        Hs2DOut_DOUT7_RESET();
     }
 }
 

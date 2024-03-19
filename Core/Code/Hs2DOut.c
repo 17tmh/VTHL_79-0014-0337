@@ -23,44 +23,44 @@ void Hs2DOut_Init()
 void Hs2DOut_Update()
 {
     if (DOut & BITMASK_00)
-        Hs2_DOUT0_Set();
+        Hs2DOut_DOUT0_SET();
     else
-        Hs2_DOUT0_Reset();
+        Hs2DOut_DOUT0_RESET();
 
     if (DOut & BITMASK_01)
-        Hs2_DOUT1_Set();
+        Hs2DOut_DOUT1_SET();
     else
-        Hs2_DOUT1_Reset();
+        Hs2DOut_DOUT1_RESET();
 
     if (DOut & BITMASK_02)
-        Hs2_DOUT2_Set();
+        Hs2DOut_DOUT2_SET();
     else
-        Hs2_DOUT2_Reset();
+        Hs2DOut_DOUT2_RESET();
 
     if (DOut & BITMASK_03)
-        Hs2_DOUT3_Set();
+        Hs2DOut_DOUT3_SET();
     else
-        Hs2_DOUT3_Reset();
+        Hs2DOut_DOUT3_RESET();
 
     if (DOut & BITMASK_04)
-        Hs2_DOUT4_Set();
+        Hs2DOut_DOUT4_SET();
     else
-        Hs2_DOUT4_Reset();
+        Hs2DOut_DOUT4_RESET();
 
     if (DOut & BITMASK_05)
-        Hs2_DOUT5_Set();
+        Hs2DOut_DOUT5_SET();
     else
-        Hs2_DOUT5_Reset();
+        Hs2DOut_DOUT5_RESET();
 
     if (DOut & BITMASK_06)
-        Hs2_DOUT6_Set();
+        Hs2DOut_DOUT6_SET();
     else
-        Hs2_DOUT6_Reset();
+        Hs2DOut_DOUT6_RESET();
 
     if (DOut & BITMASK_07)
-        Hs2_DOUT7_Set();
+        Hs2DOut_DOUT7_SET();
     else
-        Hs2_DOUT7_Reset();
+        Hs2DOut_DOUT7_RESET();
 }
 
 void Hs2DOut_Write(uint8_t outputNumber, bool value)
@@ -80,14 +80,14 @@ void Hs2DOut_Write(uint8_t outputNumber, bool value)
 
 void Hs2DOut_Reset()
 {
-    Hs2_DOUT0_Reset();
-    Hs2_DOUT1_Reset();
-    Hs2_DOUT2_Reset();
-    Hs2_DOUT3_Reset();
-    Hs2_DOUT4_Reset();
-    Hs2_DOUT5_Reset();
-    Hs2_DOUT6_Reset();
-    Hs2_DOUT7_Reset();
+    Hs2DOut_DOUT0_RESET();
+    Hs2DOut_DOUT1_RESET();
+    Hs2DOut_DOUT2_RESET();
+    Hs2DOut_DOUT3_RESET();
+    Hs2DOut_DOUT4_RESET();
+    Hs2DOut_DOUT5_RESET();
+    Hs2DOut_DOUT6_RESET();
+    Hs2DOut_DOUT7_RESET();
 }
 
 static void Init()

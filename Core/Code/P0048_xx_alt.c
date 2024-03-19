@@ -123,7 +123,7 @@ static void Task(v_t version)
 
 static void InitFirmware(v_t version)
 {
-    Hs2_BOOST_Disable();
+    Hs2BoostOut_Disable();
     uint32_t boostTicks;
     switch (version)
     {
@@ -158,38 +158,38 @@ static uint32_t GetBoostTicks(uint8_t switchBits)
     {
     case HS2_MODE_0:
         BoostTimeInMs = DEFAULT_BOOST_TIME_MS;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_1:
         BoostTimeInMs = 3;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_2:
         BoostTimeInMs = 5;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_3_SELFTEST:
         // not implemented
         break;
     case HS2_MODE_4:
         BoostTimeInMs = 6;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_5:
         BoostTimeInMs = 7;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_6:
         BoostTimeInMs = 8;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_7:
         BoostTimeInMs = 10;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     case HS2_MODE_8:
         BoostTimeInMs = 12;
-        Hs2_BOOST_Enable();
+        Hs2BoostOut_Enable();
         break;
     default:
         // BOOST stays disabled in all other cases

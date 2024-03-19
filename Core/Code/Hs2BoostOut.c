@@ -41,34 +41,34 @@ void Hs2BoostOut_Write(uint8_t boostNumber, bool value)
 void Hs2BoostOut_Update()
 {
     if (Boost & BITMASK_00)
-        Hs2_BOOST0_Set();
+        Hs2BoostOut_BOOST0_SET();
     else
-        Hs2_BOOST0_Reset();
+        Hs2BoostOut_BOOST0_RESET();
 
     if (Boost & BITMASK_01)
-        Hs2_BOOST1_Set();
+        Hs2BoostOut_BOOST1_SET();
     else
-        Hs2_BOOST1_Reset();
+        Hs2BoostOut_BOOST1_RESET();
 
     if (Boost & BITMASK_02)
-        Hs2_BOOST2_Set();
+        Hs2BoostOut_BOOST2_SET();
     else
-        Hs2_BOOST2_Reset();
+        Hs2BoostOut_BOOST2_RESET();
 
     if (Boost & BITMASK_03)
-        Hs2_BOOST3_Set();
+        Hs2BoostOut_BOOST3_SET();
     else
-        Hs2_BOOST3_Reset();
+        Hs2BoostOut_BOOST3_RESET();
 }
 
 void Hs2BoostOut_Reset()
 {
-    Hs2_BOOST_Disable();
+    Hs2BoostOut_Disable();
 
-    Hs2_BOOST0_Reset();
-    Hs2_BOOST1_Reset();
-    Hs2_BOOST2_Reset();
-    Hs2_BOOST3_Reset();
+    Hs2BoostOut_BOOST0_RESET();
+    Hs2BoostOut_BOOST1_RESET();
+    Hs2BoostOut_BOOST2_RESET();
+    Hs2BoostOut_BOOST3_RESET();
 }
 
 static void Init_BoostEnable()
@@ -103,13 +103,13 @@ static void Init_Boost()
 
 static void Reset_BoostEnable()
 {
-    Hs2_BOOST_Disable();
+    Hs2BoostOut_Disable();
 }
 
 static void Reset_Boost()
 {
-    Hs2_BOOST0_Reset();
-    Hs2_BOOST1_Reset();
-    Hs2_BOOST2_Reset();
-    Hs2_BOOST3_Reset();
+    Hs2BoostOut_BOOST0_RESET();
+    Hs2BoostOut_BOOST1_RESET();
+    Hs2BoostOut_BOOST2_RESET();
+    Hs2BoostOut_BOOST3_RESET();
 }
