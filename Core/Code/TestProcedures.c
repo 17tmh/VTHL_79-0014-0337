@@ -6,6 +6,7 @@
 #include "Hs2Adc.h"
 #include "Hs2TaskHelper.h"
 #include "stm32g0xx_hal.h"
+#include <assert.h>
 
 static void TestProcedures_DOUT_main();
 static void TestProcedures_DIN_main();
@@ -23,13 +24,13 @@ static void ChristmasTree(bool on);
 
 enum
 {
-    DOUT      = 0,
-    DIN       = 1,
-    DipSwitch = 2,
-    RS232     = 3,
-    ADC_0V    = 4,
-    ADC_10V   = 5,
-	TaskHelper = 6,
+    DOUT       = 0,
+    DIN        = 1,
+    DipSwitch  = 2,
+    RS232      = 3,
+    ADC_0V     = 4,
+    ADC_10V    = 5,
+    TaskHelper = 6,
 };
 
 void TestProcedures_main()
@@ -67,7 +68,7 @@ void TestProcedures_main()
         TestProcedures_ADC_10V_main();
         break;
     case TaskHelper:
-    	TestProcedures_TaskHelper_main();
+        TestProcedures_TaskHelper_main();
     default:
         ErrorLoop();
         break;
@@ -303,25 +304,37 @@ static void ChristmasTree(bool on)
 
 static void Task()
 {
-	static uint32_t counter;
+    static uint32_t counter;
+    counter++;
 
-	counter++;
-
-	if(counter == 500) // 500*0.2ms = 100ms
-	{
-		counter = 0;
-		Hs2_DOUT0_Toggle();
-	}
+    if (counter == 500) // 500*0.2ms = 100ms
+    {
+        counter = 0;
+        Hs2_DOUT0_Toggle();
+    }
 }
 
 static void TestProcedures_TaskHelper_main()
 {
-	Hs2TaskHelper_Init();
-	Hs2TaskHelper_Start(Task);
+    Hs2TaskHelper_Init();
+    assert(Hs2TaskHelper_IsInitialized());
+    Hs2TaskHelper_Start(Task);
+    assert(Hs2TaskHelper_IsRunning());
+    HAL_Delay(2000);
 
-	while(true)
-	{
-		HAL_Delay(1000);
-		Hs2_DOUT1_Toggle();
-	}
+    Hs2TaskHelper_DeInit();
+    assert(!Hs2TaskHelper_IsInitialized());
+    assert(!Hs2TaskHelper_IsRunning());
+    Hs2_DOUT2_Toggle();
+    HAL_Delay(2000);
+
+    Hs2_DOUT2_Toggle();
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
+
+    while (true)
+    {
+        Hs2_DOUT1_Toggle();
+        HAL_Delay(1000);
+    }
 }
