@@ -39,7 +39,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT0_RESET()
     HAL_GPIO_WritePin(DOUT0_GPIO_Port, DOUT0_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT0_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT0_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT0_GPIO_Port, DOUT0_Pin);
 }
@@ -54,7 +54,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT1_RESET()
     HAL_GPIO_WritePin(DOUT1_GPIO_Port, DOUT1_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT1_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT1_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT1_GPIO_Port, DOUT1_Pin);
 }
@@ -69,7 +69,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT2_RESET()
     HAL_GPIO_WritePin(DOUT2_GPIO_Port, DOUT2_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT2_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT2_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT2_GPIO_Port, DOUT2_Pin);
 }
@@ -84,7 +84,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT3_RESET()
     HAL_GPIO_WritePin(DOUT3_GPIO_Port, DOUT3_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT3_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT3_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT3_GPIO_Port, DOUT3_Pin);
 }
@@ -99,7 +99,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT4_RESET()
     HAL_GPIO_WritePin(DOUT4_GPIO_Port, DOUT4_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT4_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT4_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT4_GPIO_Port, DOUT4_Pin);
 }
@@ -114,7 +114,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT5_RESET()
     HAL_GPIO_WritePin(DOUT5_GPIO_Port, DOUT5_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT5_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT5_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT5_GPIO_Port, DOUT5_Pin);
 }
@@ -129,7 +129,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT6_RESET()
     HAL_GPIO_WritePin(DOUT6_GPIO_Port, DOUT6_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT6_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT6_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT6_GPIO_Port, DOUT6_Pin);
 }
@@ -144,7 +144,7 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2DOut_DOUT7_RESET()
     HAL_GPIO_WritePin(DOUT7_GPIO_Port, DOUT7_Pin, RESET);
 }
 
-__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT7_Toggle()
+__attribute__((always_inline)) __STATIC_INLINE void Hs2_DOUT7_TOGGLE()
 {
     HAL_GPIO_TogglePin(DOUT7_GPIO_Port, DOUT7_Pin);
 }

@@ -82,44 +82,44 @@ static void TestProcedures_DOUT_main()
     while (true)
     {
         HAL_Delay(time);
-        Hs2_DOUT0_Toggle();
+        Hs2_DOUT0_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT0_Toggle();
+        Hs2_DOUT0_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT1_Toggle();
+        Hs2_DOUT1_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT1_Toggle();
+        Hs2_DOUT1_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT2_Toggle();
+        Hs2_DOUT2_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT2_Toggle();
+        Hs2_DOUT2_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT3_Toggle();
+        Hs2_DOUT3_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT3_Toggle();
+        Hs2_DOUT3_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT4_Toggle();
+        Hs2_DOUT4_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT4_Toggle();
+        Hs2_DOUT4_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT5_Toggle();
+        Hs2_DOUT5_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT5_Toggle();
+        Hs2_DOUT5_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT6_Toggle();
+        Hs2_DOUT6_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT6_Toggle();
+        Hs2_DOUT6_TOGGLE();
 
         HAL_Delay(time);
-        Hs2_DOUT7_Toggle();
+        Hs2_DOUT7_TOGGLE();
         HAL_Delay(time);
-        Hs2_DOUT7_Toggle();
+        Hs2_DOUT7_TOGGLE();
     }
 }
 
@@ -211,7 +211,7 @@ static void TestProcedures_RS232_main()
         if (Hs2Rs232_RxReadDataRegister() != data)
             break;
 
-        Hs2_DOUT0_Toggle();
+        Hs2_DOUT0_TOGGLE();
         HAL_Delay(20);
     }
 
@@ -257,7 +257,7 @@ static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
                 break;
         }
 
-        Hs2_DOUT0_Toggle();
+        Hs2_DOUT0_TOGGLE();
         HAL_Delay(20);
     }
 
@@ -310,7 +310,7 @@ static void Task()
     if (counter == 500) // 500*0.2ms = 100ms
     {
         counter = 0;
-        Hs2_DOUT0_Toggle();
+        Hs2_DOUT0_TOGGLE();
     }
 }
 
@@ -325,16 +325,16 @@ static void TestProcedures_TaskHelper_main()
     Hs2TaskHelper_DeInit();
     assert(!Hs2TaskHelper_IsInitialized());
     assert(!Hs2TaskHelper_IsRunning());
-    Hs2_DOUT2_Toggle();
+    Hs2_DOUT2_TOGGLE();
     HAL_Delay(2000);
 
-    Hs2_DOUT2_Toggle();
+    Hs2_DOUT2_TOGGLE();
     Hs2TaskHelper_Init();
     Hs2TaskHelper_Start(Task);
 
     while (true)
     {
-        Hs2_DOUT1_Toggle();
+        Hs2_DOUT1_TOGGLE();
         HAL_Delay(1000);
     }
 }
