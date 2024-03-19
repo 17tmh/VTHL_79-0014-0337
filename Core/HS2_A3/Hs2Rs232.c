@@ -1,7 +1,7 @@
 #include "Hs2Rs232.h"
 #include <stdio.h>
 #include <string.h>
-#include "main.h"
+#include "Error.h"
 
 #define RS232_TX_Pin       GPIO_PIN_9
 #define RS232_TX_GPIO_Port GPIOA

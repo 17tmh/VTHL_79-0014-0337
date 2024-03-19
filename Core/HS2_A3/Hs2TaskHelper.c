@@ -3,7 +3,7 @@
 #include "float_helper.h"
 #include <assert.h>
 #include "stm32g0xx_hal.h"
-#include "main.h"
+#include "Error.h"
 
 static bool IsInitialized;
 static bool IsRunning;
@@ -42,10 +42,10 @@ void Hs2TaskHelper_DeInit()
 
 void Hs2TaskHelper_Start(void (*callback)())
 {
-	if(IsRunning)
-	{
-		return;
-	}
+    if (IsRunning)
+    {
+        return;
+    }
 
     IsRunning     = true;
     CallbackTask1 = callback;
@@ -54,14 +54,14 @@ void Hs2TaskHelper_Start(void (*callback)())
 
 void Hs2TaskHelper_Stop()
 {
-	if(!IsRunning)
-	{
-		return;
-	}
+    if (!IsRunning)
+    {
+        return;
+    }
 
     HAL_TIM_Base_Stop_IT(&htim14);
     CallbackTask1 = NULL;
-    IsRunning = false;
+    IsRunning     = false;
 }
 
 bool Hs2TaskHelper_IsInitialized()

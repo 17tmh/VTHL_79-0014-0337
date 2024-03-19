@@ -1,6 +1,6 @@
 #include "Hs2Adc.h"
 #include "stm32g0xx_hal.h"
-#include "main.h"
+#include "Error.h"
 
 static bool              IsInitialized;
 static uint32_t          adcData[3];
@@ -135,6 +135,7 @@ bool Hs2Adc_Ain1IsNew()
 {
     return isNew[1];
 }
+
 
 bool Hs2Adc_Ain2IsNew()
 {

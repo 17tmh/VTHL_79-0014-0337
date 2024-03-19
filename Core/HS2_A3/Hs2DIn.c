@@ -1,7 +1,7 @@
 #include "Hs2DIn.h"
 #include <assert.h>
 #include <stdbool.h>
-#include "main.h"
+
 #include "bitmask.h"
 
 #define INPUTNUMBER_MAX 5

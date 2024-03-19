@@ -1,4 +1,3 @@
-#include "main.h"
 #include <assert.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -16,6 +15,9 @@
 #include "P0048_03.h"
 
 #include "P0048_xx_alt.h"
+
+#include "Error.h"
+#include "stm32g0xx_hal.h"
 
 #define HS2_FW_VERSION 0
 
@@ -140,37 +142,6 @@ static void SystemClock_Config(void)
         Error_Handler();
     }
 }
-
-/**
- * @brief  This function is executed in case of error occurrence.
- * @retval None
- */
-void Error_Handler(void)
-{
-    /* User can add his own implementation to report the HAL error return state */
-    __disable_irq();
-    while (1)
-    {
-    }
-}
-
-#ifdef USE_FULL_ASSERT
-/**
- * @brief  Reports the name of the source file and the source line number
- *         where the assert_param error has occurred.
- * @param  file: pointer to the source file name
- * @param  line: assert_param error line source number
- * @retval None
- */
-void assert_failed(uint8_t* file, uint32_t line)
-{
-    asm("bkpt");
-    /* USER CODE BEGIN 6 */
-    /* User can add his own implementation to report the file name and line number,
-       ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
-    /* USER CODE END 6 */
-}
-#endif /* USE_FULL_ASSERT */
 
 void HAL_MspInit(void)
 {

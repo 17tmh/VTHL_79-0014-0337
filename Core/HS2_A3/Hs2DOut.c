@@ -1,7 +1,6 @@
 #include "Hs2DOut.h"
 #include <assert.h>
 #include <stdbool.h>
-#include "main.h"
 #include "bitmask.h"
 
 static uint8_t DOut;

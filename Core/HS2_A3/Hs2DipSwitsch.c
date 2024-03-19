@@ -1,6 +1,6 @@
 #include "Hs2DipSwitsch.h"
 #include <assert.h>
-#include "main.h"
+
 #include "bitmask.h"
 
 #define X_MAX 4
