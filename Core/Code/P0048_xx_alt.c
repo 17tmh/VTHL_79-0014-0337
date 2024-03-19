@@ -203,10 +203,10 @@ static void StartupBlinky()
 {
     for (uint8_t i = 0; i < NUMBER_OF_BLINKS; i++)
     {
-        Hs2DOut_Write(5, LEVEL_HIGH);
+        Hs2DOut_Write(5, true);
         Hs2DOut_Update();
         HAL_Delay(250);
-        Hs2DOut_Write(5, LEVEL_LOW);
+        Hs2DOut_Write(5, false);
         Hs2DOut_Update();
         HAL_Delay(250);
     }

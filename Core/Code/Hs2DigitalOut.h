@@ -4,7 +4,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "stm32g0xx_hal.h"
-#include "Level.h"
 
 #define OUTPUTNUMBER_MAX 7
 
@@ -26,7 +25,7 @@
 #define DOUT7_GPIO_Port GPIOB
 
 void Hs2DOut_Init();
-void Hs2DOut_Write(uint8_t outputNumber, Level_t level);
+void Hs2DOut_Write(uint8_t outputNumber, bool level);
 void Hs2DOut_Update();
 void Hs2DOut_Reset();
 

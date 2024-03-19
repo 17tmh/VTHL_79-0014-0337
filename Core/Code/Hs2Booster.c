@@ -133,16 +133,16 @@ static void SetBoosterThreeWays(uint8_t boostNumber, BoosterLevel_t level)
     switch (level)
     {
     case BOOSTER_LOW:
-        Hs2DOut_Write(boostNumber, LEVEL_LOW);
-        Hs2Boost100V_Write(boostNumber, LEVEL_LOW);
+        Hs2DOut_Write(boostNumber, false);
+        Hs2Boost100V_Write(boostNumber, false);
         break;
     case BOOSTER_BASE:
-        Hs2DOut_Write(boostNumber, LEVEL_HIGH);
-        Hs2Boost100V_Write(boostNumber, LEVEL_LOW);
+        Hs2DOut_Write(boostNumber, true);
+        Hs2Boost100V_Write(boostNumber, false);
         break;
     case BOOSTER_BOOST:
-        Hs2DOut_Write(boostNumber, LEVEL_HIGH);
-        Hs2Boost100V_Write(boostNumber, LEVEL_HIGH);
+        Hs2DOut_Write(boostNumber, true);
+        Hs2Boost100V_Write(boostNumber, true);
         break;
     default:
         assert(0);
