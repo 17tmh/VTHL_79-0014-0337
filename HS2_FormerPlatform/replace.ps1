@@ -111,7 +111,7 @@ $stringToFind = @"
 #define DOUT6_TMP portd0
 #define DOUT7_TMP portd1
 
-#define ENBOOST        portd3
+#define ENBOOST    portd3
 #define BOOST0_TMP portb2
 #define BOOST1_TMP portb3
 #define BOOST2_TMP portb1
@@ -135,7 +135,7 @@ $stringToFind = @"
 #define DOUT1_TMP portb4
 #define DOUT4_TMP portb2
 
-#define ENBOOST        portb3
+#define ENBOOST    portb3
 #define BOOST0_TMP portb0
 #define BOOST1_TMP portb1
 
