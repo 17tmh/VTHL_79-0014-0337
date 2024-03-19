@@ -17,8 +17,8 @@
 #define Hs2_BOOST0_TMP portb0
 #define Hs2_BOOST1_TMP portb1
 
-#define Hs2_DIP_VAL1_Get_TMP porta3
-#define Hs2_DIP_VAL2_Get_TMP porta4
+#define DIP_VAL1_TMP porta3
+#define DIP_VAL2_TMP porta4
 
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
 #define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
@@ -365,12 +365,12 @@ static void Hs2ReadDINs()
 {
     ubDIN0_OLD = ubParm_DIN0;
 
-    if (Hs2_DIP_VAL1_Get_TMP)
+    if (DIP_VAL1_TMP)
         (ubDilSwitch |= 0x01);
     else
         (ubDilSwitch &= ~0x01);
 
-    if (Hs2_DIP_VAL2_Get_TMP)
+    if (DIP_VAL2_TMP)
         (ubDilSwitch |= 0x02);
     else
         (ubDilSwitch &= ~0x02);

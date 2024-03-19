@@ -63,10 +63,10 @@
 #define SWITCH_BIT3 portc3
 #define SWITCH_BIT4 portc2
 
-#define Hs2_DIP_VAL1_Get_TMP portc5
-#define Hs2_DIP_VAL2_Get_TMP portc4
-#define Hs2_DIP_VAL4_Get_TMP portc3
-#define Hs2_DIP_VAL8_Get_TMP portc2
+#define DIP_VAL1_TMP portc5
+#define DIP_VAL2_TMP portc4
+#define DIP_VAL4_TMP portc3
+#define DIP_VAL8_TMP portc2
 
 
 ====================================

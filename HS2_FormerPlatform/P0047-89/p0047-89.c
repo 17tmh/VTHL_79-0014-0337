@@ -28,10 +28,10 @@
 #define Hs2_BOOST2_TMP portb1
 #define Hs2_BOOST3_TMP portb0
 
-#define Hs2_DIP_VAL1_Get_TMP portc5
-#define Hs2_DIP_VAL2_Get_TMP portc4
-#define Hs2_DIP_VAL4_Get_TMP portc3
-#define Hs2_DIP_VAL8_Get_TMP portc2
+#define DIP_VAL1_TMP portc5
+#define DIP_VAL2_TMP portc4
+#define DIP_VAL4_TMP portc3
+#define DIP_VAL8_TMP portc2
 
 #define ASY_BAUD_1200_8_20MHZ  0
 #define ASY_BAUD_9600_8_20MHZ  1
@@ -890,22 +890,22 @@ static uint8_t Hs2ReadData()
 
 static void Hs2ReadDINs()
 {
-    if (Hs2_DIP_VAL1_Get_TMP)
+    if (DIP_VAL1_TMP)
         (ubParm_MODE |= 0x01);
     else
         (ubParm_MODE &= ~0x01);
 
-    if (Hs2_DIP_VAL2_Get_TMP)
+    if (DIP_VAL2_TMP)
         (ubParm_MODE |= 0x02);
     else
         (ubParm_MODE &= ~0x02);
 
-    if (Hs2_DIP_VAL4_Get_TMP)
+    if (DIP_VAL4_TMP)
         (ubParm_MODE |= 0x04);
     else
         (ubParm_MODE &= ~0x04);
 
-    if (Hs2_DIP_VAL8_Get_TMP)
+    if (DIP_VAL8_TMP)
         (ubParm_MODE |= 0x08);
     else
         (ubParm_MODE &= ~0x08);

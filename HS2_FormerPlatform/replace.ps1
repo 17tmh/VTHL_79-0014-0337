@@ -117,10 +117,10 @@ $stringToFind = @"
 #define Hs2_BOOST2_TMP portb1
 #define Hs2_BOOST3_TMP portb0
 
-#define Hs2_DIP_VAL1_Get_TMP portc5
-#define Hs2_DIP_VAL2_Get_TMP portc4
-#define Hs2_DIP_VAL4_Get_TMP portc3
-#define Hs2_DIP_VAL8_Get_TMP portc2
+#define DIP_VAL1_TMP portc5
+#define DIP_VAL2_TMP portc4
+#define DIP_VAL4_TMP portc3
+#define DIP_VAL8_TMP portc2
 "@
 
 $replacement = ""
@@ -139,8 +139,8 @@ $stringToFind = @"
 #define Hs2_BOOST0_TMP portb0
 #define Hs2_BOOST1_TMP portb1
 
-#define Hs2_DIP_VAL1_Get_TMP porta3
-#define Hs2_DIP_VAL2_Get_TMP porta4
+#define DIP_VAL1_TMP porta3
+#define DIP_VAL2_TMP porta4
 "@
 
 $replacement = ""
@@ -154,10 +154,10 @@ $stringsToFind = @(
     "DIN3_TMP"
     "DIN4_TMP"
     "DIN5_TMP"
-    "Hs2_DIP_VAL1_Get_TMP"
-    "Hs2_DIP_VAL2_Get_TMP"
-    "Hs2_DIP_VAL4_Get_TMP"
-    "Hs2_DIP_VAL8_Get_TMP"
+    "DIP_VAL1_TMP"
+    "DIP_VAL2_TMP"
+    "DIP_VAL4_TMP"
+    "DIP_VAL8_TMP"
     "DOUT0_TMP = 1"
     "DOUT1_TMP = 1"
     "DOUT2_TMP = 1"

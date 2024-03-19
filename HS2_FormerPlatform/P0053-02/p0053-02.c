@@ -28,14 +28,14 @@
 #define Hs2_BOOST2_TMP portb1
 #define Hs2_BOOST3_TMP portb0
 
-#define Hs2_DIP_VAL1_Get_TMP portc5
-#define Hs2_DIP_VAL2_Get_TMP portc4
-#define Hs2_DIP_VAL4_Get_TMP portc3
-#define Hs2_DIP_VAL8_Get_TMP portc2
-#define mTIMER_GET_TMR0RUN   (ubTimerFlag & 0x01)
-#define mTIMER_GET_TMR1RUN   (ubTimerFlag & 0x02)
-#define mTIMER_GET_TMR2RUN   (ubTimerFlag & 0x04)
-#define mTIMER_GET_TMR3RUN   (ubTimerFlag & 0x08)
+#define DIP_VAL1_TMP       portc5
+#define DIP_VAL2_TMP       portc4
+#define DIP_VAL4_TMP       portc3
+#define DIP_VAL8_TMP       portc2
+#define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
+#define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
+#define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)
+#define mTIMER_GET_TMR3RUN (ubTimerFlag & 0x08)
 
 #define mTIMER_SET_TMR0RUN (ubTimerFlag |= 0x01)
 #define mTIMER_SET_TMR1RUN (ubTimerFlag |= 0x02)
@@ -307,22 +307,22 @@ static void Hs2InitParameters()
 
 static void Hs2ReadDINs()
 {
-    if (Hs2_DIP_VAL1_Get_TMP)
+    if (DIP_VAL1_TMP)
         (ubDilSwitch |= 0x01);
     else
         (ubDilSwitch &= ~0x01);
 
-    if (Hs2_DIP_VAL2_Get_TMP)
+    if (DIP_VAL2_TMP)
         (ubDilSwitch |= 0x02);
     else
         (ubDilSwitch &= ~0x02);
 
-    if (Hs2_DIP_VAL4_Get_TMP)
+    if (DIP_VAL4_TMP)
         (ubDilSwitch |= 0x04);
     else
         (ubDilSwitch &= ~0x04);
 
-    if (Hs2_DIP_VAL8_Get_TMP)
+    if (DIP_VAL8_TMP)
         (ubDilSwitch |= 0x08);
     else
         (ubDilSwitch &= ~0x08);
