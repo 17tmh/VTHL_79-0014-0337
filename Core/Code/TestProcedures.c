@@ -2,9 +2,9 @@
 #include "Hs2DOut.h"
 #include "Hs2DIn.h"
 #include "Hs2DipSwitsch.h"
-#include "stm32g0xx_hal.h"
 #include "Hs2Rs232.h"
 #include "Hs2Adc.h"
+#include "stm32g0xx_hal.h"
 
 static void TestProcedures_DOUT_main();
 static void TestProcedures_DIN_main();
@@ -19,12 +19,12 @@ static void ChristmasTree(bool on);
 
 enum
 {
-    DOUT    = 0,
-    DIN     = 1,
-    DIP     = 2,
-    RS232   = 3,
-    ADC_0V  = 4,
-    ADC_10V = 5,
+    DOUT      = 0,
+    DIN       = 1,
+    DipSwitch = 2,
+    RS232     = 3,
+    ADC_0V    = 4,
+    ADC_10V   = 5,
 };
 
 void TestProcedures_main()
@@ -49,7 +49,7 @@ void TestProcedures_main()
     case DIN:
         TestProcedures_DIN_main();
         break;
-    case DIP:
+    case DipSwitch:
         TestProcedures_DIP_main();
         break;
     case RS232:
