@@ -8,11 +8,11 @@
 
 static uint8_t boost;
 
-static void Reset_BoostEnable();
-static void Reset_Boost();
 static void Init_BoostEnable();
 static void Init_Boost();
 static void Init_BoostIsReady();
+static void Reset_BoostEnable();
+static void Reset_Boost();
 
 void Hs2Boost100V_Init()
 {
@@ -79,19 +79,6 @@ void Hs2Boost100V_Reset()
     Hs2_BOOST3_Reset();
 }
 
-static void Reset_BoostEnable()
-{
-    Hs2_BOOST_Disable();
-}
-
-static void Reset_Boost()
-{
-    Hs2_BOOST0_Reset();
-    Hs2_BOOST1_Reset();
-    Hs2_BOOST2_Reset();
-    Hs2_BOOST3_Reset();
-}
-
 static void Init_BoostEnable()
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
@@ -132,4 +119,17 @@ static void Init_BoostIsReady()
     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+}
+
+static void Reset_BoostEnable()
+{
+    Hs2_BOOST_Disable();
+}
+
+static void Reset_Boost()
+{
+    Hs2_BOOST0_Reset();
+    Hs2_BOOST1_Reset();
+    Hs2_BOOST2_Reset();
+    Hs2_BOOST3_Reset();
 }
