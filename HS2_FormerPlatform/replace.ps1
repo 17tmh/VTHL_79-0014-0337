@@ -454,7 +454,7 @@ static uint8_t SendAndReceiveByte(uint8_t data)
 {
     if(Hs2Rs232_TxHasByteToSend())
     {
-        Error_Handler();
+        
         return 1;
     }
     Hs2Rs232_TxWriteDataRegister(data);
@@ -671,7 +671,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
-        Error_Handler();
+        
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -693,7 +693,7 @@ static void Asy232ComHandler()
     if (mASY232_GET_INDEX_COM < 4 && mASY232_GET_INDEX_COM && !mTIMER_GET_TMR0RUN &&
         mASY232_GET_RX_FLAG)
     {
-        Error_Handler();
+        
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -779,7 +779,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
-        Error_Handler();
+        
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -801,7 +801,7 @@ static void Asy232ComHandler()
     if (mASY232_GET_INDEX_COM < ASY232_PROT_LENGTH && mASY232_GET_INDEX_COM &&
         !mTIMER_GET_TMR0RUN && mASY232_GET_RX_FLAG)
     {
-    	Error_Handler();
+    	
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -898,7 +898,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
-        Error_Handler();
+        
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -927,7 +927,7 @@ static void Asy232ComHandler()
     if (mASY232_GET_INDEX_COM < ASY232_PROT_LENGTH && mASY232_GET_INDEX_COM &&
         !mTIMER_GET_TMR0RUN && mASY232_GET_RX_FLAG)
     {
-    	Error_Handler();
+    	
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
