@@ -15,8 +15,8 @@
 #define ASSERT_H_
 
 #include <stdbool.h>
-
-#define __STATIC_INLINE static inline
+#include <stdint.h>
+#include "cmsis_gcc.h"
 
 #define assert(expr) ASSERT(expr)
 
@@ -27,6 +27,7 @@ __attribute__((always_inline)) __STATIC_INLINE void ASSERT(bool expr)
         return;
     }
 
+    __disable_irq();
     while (true)
     {
         asm("nop");
