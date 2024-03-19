@@ -17,7 +17,7 @@
 
 #include "P0048_xx_alt.h"
 
-#define HS2_FW_VERSION 11
+#define HS2_FW_VERSION 0
 
 typedef enum Version_t_tag
 {
