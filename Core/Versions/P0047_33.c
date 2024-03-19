@@ -2,7 +2,7 @@
 
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
-#include "Hs2Boost100V.h"
+#include "Hs2BoostOut.h"
 #include "Hs2DipSwitsch.h"
 #include "Hs2Adc.h"
 #include "Hs2Rs232.h"

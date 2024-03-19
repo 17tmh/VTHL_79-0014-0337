@@ -7,7 +7,7 @@
 #include "Hs2DigitalOut.h"
 #include "Hs2Booster.h"
 #include "Hs2DipSwitsch.h"
-#include "Hs2Boost100V.h"
+#include "Hs2BoostOut.h"
 #include "Hs2TaskHelper.h"
 
 #define P0048_xx_VERSION_MAJOR 48

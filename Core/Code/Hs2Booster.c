@@ -2,7 +2,7 @@
 #include "Booster.h"
 #include "Hs2DigitalIn.h"
 #include "Hs2DigitalOut.h"
-#include "Hs2Boost100V.h"
+#include "Hs2BoostOut.h"
 #include <assert.h>
 
 static Booster_t booster0;

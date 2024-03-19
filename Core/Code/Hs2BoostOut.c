@@ -1,4 +1,4 @@
-#include "Hs2Boost100V.h"
+#include "Hs2BoostOut.h"
 #include "stm32g0xx_hal.h"
 #include "bitmask.h"
 #include <assert.h>
