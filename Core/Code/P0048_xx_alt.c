@@ -118,7 +118,7 @@ static void Task(v_t version)
         assert(0);
     }
     Hs2DOut_Update();
-    Hs2Boost100V_Update();
+    Hs2BoostOut_Update();
 }
 
 static void InitFirmware(v_t version)
@@ -146,7 +146,7 @@ static void InitHardware()
     Hs2DipSwitch_Init();
     Hs2DIn_Init();
     Hs2DOut_Init();
-    Hs2Boost100V_Init();
+    Hs2BoostOut_Init();
     Hs2TaskHelper_Init();
 }
 

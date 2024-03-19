@@ -18,10 +18,10 @@
 #define BOOST3_Pin       GPIO_PIN_12
 #define BOOST3_GPIO_Port GPIOB
 
-void Hs2Boost100V_Init();
-void Hs2Boost100V_Write(uint8_t boostNumber, bool value);
-void Hs2Boost100V_Update();
-void Hs2Boost100V_Reset();
+void Hs2BoostOut_Init();
+void Hs2BoostOut_Write(uint8_t boostNumber, bool value);
+void Hs2BoostOut_Update();
+void Hs2BoostOut_Reset();
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2_BOOST_Enable()
 {

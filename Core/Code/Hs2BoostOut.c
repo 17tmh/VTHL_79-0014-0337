@@ -10,7 +10,7 @@ static void Init_Boost();
 static void Reset_BoostEnable();
 static void Reset_Boost();
 
-void Hs2Boost100V_Init()
+void Hs2BoostOut_Init()
 {
     static bool IsInitialized;
     if (!IsInitialized)
@@ -21,7 +21,7 @@ void Hs2Boost100V_Init()
     }
 }
 
-void Hs2Boost100V_Write(uint8_t boostNumber, bool value)
+void Hs2BoostOut_Write(uint8_t boostNumber, bool value)
 {
     assert(boostNumber <= BOOSTNUMBER_MAX);
     uint8_t mask = 1 << boostNumber;
@@ -36,7 +36,7 @@ void Hs2Boost100V_Write(uint8_t boostNumber, bool value)
     }
 }
 
-void Hs2Boost100V_Update()
+void Hs2BoostOut_Update()
 {
     if (boost & BITMASK_00)
         Hs2_BOOST0_Set();
@@ -59,7 +59,7 @@ void Hs2Boost100V_Update()
         Hs2_BOOST3_Reset();
 }
 
-void Hs2Boost100V_Reset()
+void Hs2BoostOut_Reset()
 {
     Hs2_BOOST_Disable();
 
