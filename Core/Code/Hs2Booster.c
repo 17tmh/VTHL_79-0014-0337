@@ -1,7 +1,7 @@
 #include "Hs2Booster.h"
 #include "Booster.h"
-#include "Hs2DigitalIn.h"
-#include "Hs2DigitalOut.h"
+#include "Hs2DIn.h"
+#include "Hs2DOut.h"
 #include "Hs2BoostOut.h"
 #include <assert.h>
 

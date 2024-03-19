@@ -3,8 +3,8 @@
 #include <stdbool.h>
 #include <assert.h>
 #include "stm32g0xx_hal.h"
-#include "Hs2DigitalIn.h"
-#include "Hs2DigitalOut.h"
+#include "Hs2DIn.h"
+#include "Hs2DOut.h"
 #include "Hs2Booster.h"
 #include "Hs2DipSwitsch.h"
 #include "Hs2BoostOut.h"

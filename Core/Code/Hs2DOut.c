@@ -1,4 +1,4 @@
-#include "Hs2DigitalOut.h"
+#include "Hs2DOut.h"
 #include <assert.h>
 #include <stdbool.h>
 #include "main.h"
