@@ -285,7 +285,7 @@ $replacements = @(
     ""
     ""
     "static void timer0_isr()"
-    "void main_old()"
+    "static void local_main()"
     "HAL_Delay(250);"
     "__disable_irq();"
     "__enable_irq();"
