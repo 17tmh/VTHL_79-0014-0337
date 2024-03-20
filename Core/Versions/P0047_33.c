@@ -387,7 +387,7 @@ uint8_t P0047_33_GetVersionMinor()
 #define mHS2_SET_STATUS1(x) (ubParm_STATUS1 = x)
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
-static uint8_t  ubTimer0          = 0;
+static uint8_t  ubTimer0 = 0;
 static uint8_t  ubTimer1;
 static uint16_t uwTimer2;
 static uint16_t uwTimer3;
@@ -2253,8 +2253,35 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     return 0;
 }
 
+static void Task()
+{
+    timer0_isr();
+    Hs2Adc_Update();
+}
+
 static void InitCpu()
 {
+    Hs2DIn_Init();
+
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+    Hs2DOut_Reset();
+
+    Hs2BoostOut_Init();
+    Hs2BoostOut_Reset();
+
+    Hs2TaskHelper_Stop();
+    Hs2TaskHelper_DeInit();
+
+    Hs2Rs232_DeInit();
+    Hs2Rs232_Init();
+
+    Hs2Adc_DeInit();
+    Hs2Adc_Init();
+
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
 }
 
 void main_old()
@@ -2300,4 +2327,5 @@ WarmStart:
 
 void P0047_33_main()
 {
+    main_old();
 }
