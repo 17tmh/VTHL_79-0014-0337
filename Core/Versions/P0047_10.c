@@ -24,16 +24,6 @@ uint8_t P0047_10_GetVersionMinor()
     return HS2_FW_VERSION_MINOR;
 }
 
-
-
-
-
-
-
-
-
-
-
 #define ASY_BAUD_1200_8_20MHZ  0
 #define ASY_BAUD_9600_8_20MHZ  1
 #define ASY_BAUD_19200_8_20MHZ 2
@@ -463,7 +453,7 @@ typedef struct __packed ObjDir_t_tag
 static ObjDir_t objDir;
 
 uint8_t ubDIN0_OLD;
-uint8_t ubHS2Flags = 0;
+uint8_t ubHS2Flags  = 0;
 uint8_t ubHS2Flags2 = 0;
 uint8_t ubMcCycle;
 uint8_t ubMcState;
@@ -505,8 +495,6 @@ static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
 
-
-
 static uint8_t Asy232Init(uint8_t ubBaudrate)
 {
     return 0;
@@ -539,7 +527,6 @@ static void Asy232ComHandler()
     if (mASY232_GET_INDEX_COM < 4 && mASY232_GET_INDEX_COM && !mTIMER_GET_TMR0RUN &&
         mASY232_GET_RX_FLAG)
     {
-
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -559,12 +546,8 @@ static void Asy232ComHandler()
     }
 }
 
-
 static void timer0_isr()
 {
-
-
-
     Asy232ComHandler();
 
     if (mTIMER_GET_TMR0RUN)
@@ -612,7 +595,9 @@ static void timer0_isr()
     }
 }
 
-static void InitCpu(){}
+static void InitCpu()
+{
+}
 
 static void Hs2InitVariables()
 {
@@ -622,27 +607,27 @@ static void Hs2InitVariables()
     ubMcCycle = MC_CYCLE_BASIC;
     ubMcState = MC_CYCLE_BASIC_LOCKED;
 
-    ubTimer0 = 0;
-    ubTimer1 = 0;
-    uwTimer2 = 0;
-    uwTimer3 = 0;
+    ubTimer0           = 0;
+    ubTimer1           = 0;
+    uwTimer2           = 0;
+    uwTimer3           = 0;
     ubTimer1msPrescale = 0;
-    ubTimerFlag = 0;
+    ubTimerFlag        = 0;
 
     ubComCtrl = 0;
 
     ubDIN0_OLD = 0;
-    ubPtr = &objDir.ubParm_CMD0;
-    ubCnt = 32;
+    ubPtr      = &objDir.ubParm_CMD0;
+    ubCnt      = 32;
     while (ubCnt--)
         *ubPtr++ = 0;
 
     mHS2_CLR_ENABLE_BOOSTER;
     objDir.ubParm_PARM_BOOST = 4 * 5;
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD          = 0;
     objDir.ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags          = 0;
     return;
 }
 
@@ -688,24 +673,24 @@ static void Hs2InitParameters()
         break;
     }
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD          = 0;
     objDir.ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags          = 0;
     return;
 }
 
 static void Hs2ParmSet1()
 {
-    objDir.ubParm_PARM_OT1 = 64;
-    objDir.ubParm_PARM_UT1 = 84;
-    objDir.ubParm_PARM_OT2 = 26;
-    objDir.ubParm_PARM_UT2 = 18;
+    objDir.ubParm_PARM_OT1  = 64;
+    objDir.ubParm_PARM_UT1  = 84;
+    objDir.ubParm_PARM_OT2  = 26;
+    objDir.ubParm_PARM_UT2  = 18;
     objDir.ubParm_UTREACHED = 60;
 
-    objDir.uwParm_POS1 = 120;
-    objDir.uwParm_POS2 = 200;
-    objDir.uwParm_POS5 = 400;
-    objDir.uwParm_POS6 = 240;
+    objDir.uwParm_POS1  = 120;
+    objDir.uwParm_POS2  = 200;
+    objDir.uwParm_POS5  = 400;
+    objDir.uwParm_POS6  = 240;
     objDir.ubParm_TIME2 = 100;
 
     return;
@@ -713,16 +698,16 @@ static void Hs2ParmSet1()
 
 static void Hs2ParmSet2()
 {
-    objDir.ubParm_PARM_OT1 = 131;
-    objDir.ubParm_PARM_UT1 = 164;
-    objDir.ubParm_PARM_OT2 = 49;
-    objDir.ubParm_PARM_UT2 = 33;
+    objDir.ubParm_PARM_OT1  = 131;
+    objDir.ubParm_PARM_UT1  = 164;
+    objDir.ubParm_PARM_OT2  = 49;
+    objDir.ubParm_PARM_UT2  = 33;
     objDir.ubParm_UTREACHED = 120;
 
-    objDir.uwParm_POS1 = 240;
-    objDir.uwParm_POS2 = 400;
-    objDir.uwParm_POS5 = 800;
-    objDir.uwParm_POS6 = 480;
+    objDir.uwParm_POS1  = 240;
+    objDir.uwParm_POS2  = 400;
+    objDir.uwParm_POS5  = 800;
+    objDir.uwParm_POS6  = 480;
     objDir.ubParm_TIME2 = 100;
 
     return;
@@ -730,16 +715,16 @@ static void Hs2ParmSet2()
 
 static void Hs2ParmSet3()
 {
-    objDir.ubParm_PARM_OT1 = 90;
-    objDir.ubParm_PARM_UT1 = 123;
-    objDir.ubParm_PARM_OT2 = 49;
-    objDir.ubParm_PARM_UT2 = 33;
+    objDir.ubParm_PARM_OT1  = 90;
+    objDir.ubParm_PARM_UT1  = 123;
+    objDir.ubParm_PARM_OT2  = 49;
+    objDir.ubParm_PARM_UT2  = 33;
     objDir.ubParm_UTREACHED = 90;
 
-    objDir.uwParm_POS1 = 240;
-    objDir.uwParm_POS2 = 400;
-    objDir.uwParm_POS5 = 800;
-    objDir.uwParm_POS6 = 480;
+    objDir.uwParm_POS1  = 240;
+    objDir.uwParm_POS2  = 400;
+    objDir.uwParm_POS5  = 800;
+    objDir.uwParm_POS6  = 480;
     objDir.ubParm_TIME2 = 100;
 
     return;
@@ -785,7 +770,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubFlag)
     case HS2_MSG_DATA_ERROR:
 
         ubComBuffer[0] = HS2_ACK_ERROR;
-        ubState = HS2_MSG_TX_ACK;
+        ubState        = HS2_MSG_TX_ACK;
         break;
 
     case HS2_MSG_PROCESS_DATA:
@@ -797,7 +782,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubFlag)
             if (mHS2_GET_HS2_FLAG_ACK_BUSY && (ubComBuffer[1] > 0x02))
             {
                 ubComBuffer[0] = HS2_ACK_BUSY;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
                 break;
             }
 
@@ -880,7 +865,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubFlag)
                         default:
 
                             ubComBuffer[0] = HS2_ACK_ERROR;
-                            ubState = HS2_MSG_TX_ACK;
+                            ubState        = HS2_MSG_TX_ACK;
                             break;
                         }
                         break;
@@ -888,13 +873,13 @@ static uint8_t Hs2MessageHandler(uint8_t ubFlag)
                     default:
 
                         ubComBuffer[0] = HS2_ACK_ERROR;
-                        ubState = HS2_MSG_TX_ACK;
-                        ubSignal = MC_SIGNAL_NOP;
+                        ubState        = HS2_MSG_TX_ACK;
+                        ubSignal       = MC_SIGNAL_NOP;
                         break;
                     }
                 }
                 ubComBuffer[0] = HS2_ACK_WRITE;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
             }
             else
             {
@@ -908,7 +893,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubFlag)
             if (!Hs2ReadData())
             {
                 ubComBuffer[0] = HS2_ACK_RD1BYTE;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
             }
             else
             {
@@ -1475,10 +1460,12 @@ static void McycleBasicStateMachine(uint8_t ubSignal)
 
                 if (objDir.uwParm_POS_OT == objDir.uwParm_POS1)
                 {
-                    if (objDir.uwParm_RAMPOS > (objDir.uwParm_POS_OT +
-                                         ((uint16_t)objDir.ubParm_PARM_UT2 + (objDir.ubParm_PARM_UT2 >> 1))) ||
+                    if (objDir.uwParm_RAMPOS >
+                            (objDir.uwParm_POS_OT +
+                             ((uint16_t)objDir.ubParm_PARM_UT2 + (objDir.ubParm_PARM_UT2 >> 1))) ||
                         objDir.uwParm_RAMPOS <
-                            (objDir.uwParm_POS_OT - ((uint16_t)objDir.ubParm_PARM_OT2 + (objDir.ubParm_PARM_OT2 >> 1))))
+                            (objDir.uwParm_POS_OT -
+                             ((uint16_t)objDir.ubParm_PARM_OT2 + (objDir.ubParm_PARM_OT2 >> 1))))
                     {
                         mMC_SET_STATE(MC_STATE_SEEK);
                         mHS2_SET_HS2_FLAG_OTCORR;
@@ -1487,8 +1474,10 @@ static void McycleBasicStateMachine(uint8_t ubSignal)
                 }
                 if (objDir.uwParm_POS_OT == objDir.uwParm_POS2)
                 {
-                    if (objDir.uwParm_RAMPOS > objDir.uwParm_POS_OT + (uint16_t)objDir.ubParm_PARM_UT2 ||
-                        objDir.uwParm_RAMPOS < objDir.uwParm_POS_OT - (uint16_t)objDir.ubParm_PARM_OT2)
+                    if (objDir.uwParm_RAMPOS >
+                            objDir.uwParm_POS_OT + (uint16_t)objDir.ubParm_PARM_UT2 ||
+                        objDir.uwParm_RAMPOS <
+                            objDir.uwParm_POS_OT - (uint16_t)objDir.ubParm_PARM_OT2)
                     {
                         mMC_SET_STATE(MC_STATE_SEEK);
                         mHS2_SET_HS2_FLAG_OTCORR;
@@ -2426,17 +2415,6 @@ static uint8_t SelftestComRS232()
     return 0;
 }
 
-
-
-
-
-
-
-
-
-
-
-
 static void local_main()
 {
     uint8_t ubSignal;
@@ -2489,18 +2467,6 @@ WarmStart:
         Hs2GenerateBoosterSignal();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 void P0047_10_main()
 {
