@@ -186,7 +186,6 @@ static uint8_t  ubParm_DIN0;
 static uint8_t  ubParm_DOUT0;
 static uint8_t  ubParm_BOOSTREQ;
 static uint8_t  ubParm_PARM_BOOST;
-static uint16_t uwParm_RAMPOS;
 static uint8_t  ubDIN0_OLD;
 static uint8_t  ubHS2Flags;
 static uint8_t  ubDilSwitch;
@@ -196,7 +195,6 @@ static void Hs2InitVariables();
 static void Hs2InitParameters();
 static void Hs2GenerateBoosterSignal();
 static void Hs2ReadDINs();
-static void Hs2ReadAIN0();
 static void Hs2WriteDOUTs();
 static void Hs2ProcessDinDout();
 
@@ -422,18 +420,6 @@ static void Hs2ReadDINs()
         (ubParm_DIN0 |= 0x20);
     else
         (ubParm_DIN0 &= ~0x20);
-}
-
-static void Hs2ReadAIN0()
-{
-    static uint16_t uwBuf[4];
-
-    uwBuf[3] = uwBuf[2];
-    uwBuf[2] = uwBuf[1];
-    uwBuf[1] = uwBuf[0];
-    uwBuf[0] = (uint16_t)Hs2Adc_GetAin0();
-
-    uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3];
 }
 
 static void Hs2WriteDOUTs()
