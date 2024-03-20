@@ -1,4 +1,4 @@
 #include <stdint.h>
 
-extern uint8_t VersionMajor;
-extern uint8_t VersionMinor;
+uint8_t GetVersionMajor();
+uint8_t GetVersionMinor();
