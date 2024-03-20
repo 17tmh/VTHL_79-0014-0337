@@ -24,16 +24,6 @@ uint8_t P0047_33_GetVersionMinor()
     return HS2_FW_VERSION_MINOR;
 }
 
-
-
-
-
-
-
-
-
-
-
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
 #define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
 #define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)
@@ -397,7 +387,7 @@ uint8_t P0047_33_GetVersionMinor()
 #define mHS2_SET_STATUS1(x) (ubParm_STATUS1 = x)
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
-uint8_t  ubTimer0 = 0;
+uint8_t  ubTimer0          = 0;
 uint8_t  ubTimerBoostLimit = 80;
 uint8_t  ubTimer1;
 uint16_t uwTimer2;
@@ -434,7 +424,7 @@ uint8_t  ubParm_PARM_UT2;
 uint16_t uwParm_POS_OT;
 uint8_t  ubDilSwitch;
 uint8_t  ubDIN0_OLD;
-uint8_t  ubHS2Flags = 0;
+uint8_t  ubHS2Flags  = 0;
 uint8_t  ubHS2Flags2 = 0;
 uint8_t  ubBoostCounter;
 uint8_t  ubBoostsIn2s;
@@ -468,12 +458,9 @@ static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
 
-
 static void timer0_isr()
 {
     uint8_t ubIndex;
-
-
 
     if (mTIMER_GET_TMR0RUN)
     {
@@ -564,38 +551,38 @@ static void Hs2InitVariables()
     ubMcCycle = MC_CYCLE_BASIC;
     ubMcState = MC_CYCLE_BASIC_LOCKED;
 
-    ubTimer0 = 0;
-    ubTimer1 = 0;
-    uwTimer2 = 0;
-    uwTimer3 = 0;
+    ubTimer0           = 0;
+    ubTimer1           = 0;
+    uwTimer2           = 0;
+    uwTimer3           = 0;
     ubTimer1msPrescale = 0;
-    ubTimerFlag = 0;
+    ubTimerFlag        = 0;
 
     ubDIN0_OLD = 0;
-    ubPtr = &ubParm_CMD0;
-    ubCnt = 32;
+    ubPtr      = &ubParm_CMD0;
+    ubCnt      = 32;
     while (ubCnt--)
         *ubPtr++ = 0;
 
     mHS2_CLR_ENABLE_BOOSTER;
     ubParm_PARM_BOOST = 4 * 5;
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD   = 0;
     ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
-    ubHS2Flags2 = 0;
-    ubDilSwitch = 0;
+    ubHS2Flags   = 0;
+    ubHS2Flags2  = 0;
+    ubDilSwitch  = 0;
 
     for (ubCnt = 0; ubCnt < 50; ubCnt++)
     {
         ubBoostQueue[ubCnt] = 0;
     }
 
-    ubBoostCounter = 0;
-    ubBoostsIn2s = 0;
-    uwNoBoostTime = 0;
+    ubBoostCounter  = 0;
+    ubBoostsIn2s    = 0;
+    uwNoBoostTime   = 0;
     ubQueuePrescale = 0;
-    ubQueueIndex = 0;
+    ubQueueIndex    = 0;
 
     return;
 }
@@ -604,7 +591,7 @@ static void Hs2InitParameters()
 {
     mHS2_CLR_ENABLE_BOOSTER;
     ubParm_PARM_BOOST = 4 * 5;
-    ubParm_MODE = ubDilSwitch;
+    ubParm_MODE       = ubDilSwitch;
     switch (ubParm_MODE)
     {
     case HS2_MODE_0:
@@ -666,22 +653,22 @@ static void Hs2InitParameters()
         break;
     }
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD   = 0;
     ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags   = 0;
     return;
 }
 
 static void Hs2ParmSet1()
 {
-    uwParm_POS1 = 1;
-    uwParm_POS2 = 1;
-    uwParm_POS5 = 1;
-    uwParm_POS6 = 1;
-    ubParm_PARM_OT1 = 1;
-    ubParm_PARM_UT1 = 1;
-    ubParm_PARM_OT2 = 1;
-    ubParm_PARM_UT2 = 1;
+    uwParm_POS1      = 1;
+    uwParm_POS2      = 1;
+    uwParm_POS5      = 1;
+    uwParm_POS6      = 1;
+    ubParm_PARM_OT1  = 1;
+    ubParm_PARM_UT1  = 1;
+    ubParm_PARM_OT2  = 1;
+    ubParm_PARM_UT2  = 1;
     ubParm_UTREACHED = 1;
     return;
 }
@@ -2155,7 +2142,7 @@ static uint8_t SelftestDout67Ana0()
     Hs2DOut_DOUT6_RESET();
     Hs2DOut_DOUT7_RESET();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3      = 50;
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
     {
@@ -2167,7 +2154,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT6_SET();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3      = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -2180,7 +2167,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT6_RESET();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3      = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -2192,7 +2179,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT7_SET();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3      = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -2205,7 +2192,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT7_RESET();
     uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3      = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -2218,7 +2205,6 @@ static uint8_t SelftestDout67Ana0()
 
     return 0;
 }
-
 
 static uint8_t SendAndReceiveByte(uint8_t data);
 
@@ -2239,9 +2225,8 @@ static uint8_t SelftestComRS232(void)
 
 static uint8_t SendAndReceiveByte(uint8_t data)
 {
-    if(Hs2Rs232_TxHasByteToSend())
+    if (Hs2Rs232_TxHasByteToSend())
     {
-
         return 1;
     }
     Hs2Rs232_TxWriteDataRegister(data);
@@ -2276,13 +2261,9 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     return 0;
 }
 
-static void InitCpu(){}
-
-
-
-
-
-
+static void InitCpu()
+{
+}
 
 void main_old()
 {
@@ -2324,14 +2305,6 @@ WarmStart:
         Hs2GenerateBoosterSignal();
     }
 }
-
-
-
-
-
-
-
-
 
 void P0047_33_main()
 {
