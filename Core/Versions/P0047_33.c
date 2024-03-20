@@ -2284,7 +2284,7 @@ static void InitCpu()
     Hs2TaskHelper_Start(Task);
 }
 
-void main_old()
+static void local_main()
 {
     uint8_t ubSignal;
     ubSignal = 0;
@@ -2327,5 +2327,5 @@ WarmStart:
 
 void P0047_33_main()
 {
-    main_old();
+	local_main();
 }
