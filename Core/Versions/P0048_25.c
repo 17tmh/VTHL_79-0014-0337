@@ -919,7 +919,7 @@ static void InitCpu()
     Hs2TaskHelper_Start(Task);
 }
 
-void main_old()
+static void local_main()
 {
     uint8_t ubCount;
 
@@ -945,5 +945,5 @@ void main_old()
 
 void P0048_25_main()
 {
-	main_old();
+	local_main();
 }
