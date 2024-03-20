@@ -15,11 +15,11 @@
 #define HS2_FW_VERSION_MAJOR 47
 #define HS2_FW_VERSION_MINOR 44
 
-uint8_t P0047_44_GetMajorVersion()
+uint8_t P0047_44_GetVersionMajor()
 {
     return HS2_FW_VERSION_MAJOR;
 }
-uint8_t P0047_44_GetMinorVersion()
+uint8_t P0047_44_GetVersionMinor()
 {
     return HS2_FW_VERSION_MINOR;
 }

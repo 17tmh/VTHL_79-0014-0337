@@ -3,8 +3,8 @@
 
 #include <stdint.h>
 
-uint8_t P0047_10_GetMajorVersion();
-uint8_t P0047_10_GetMinorVersion();
+uint8_t P0047_10_GetVersionMajor();
+uint8_t P0047_10_GetVersionMinor();
 void    P0047_10_main();
 
 #endif /* P0047_10_H_ */
