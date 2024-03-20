@@ -627,8 +627,28 @@ static uint8_t SelftestDout014()
     return 0;
 }
 
+static void Task()
+{
+	timer0_isr();
+}
+
 static void InitCpu()
 {
+    Hs2DIn_Init();
+
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+    Hs2DOut_Reset();
+
+    Hs2BoostOut_Init();
+    Hs2BoostOut_Reset();
+
+    Hs2TaskHelper_Stop();
+    Hs2TaskHelper_DeInit();
+
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
 }
 
 void main_old()
@@ -657,4 +677,5 @@ void main_old()
 
 void P0048_03_main()
 {
+	main_old();
 }
