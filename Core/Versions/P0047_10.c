@@ -409,14 +409,14 @@ uint8_t P0047_10_GetVersionMinor()
 #define MC_SIGNAL_WHEEL_ON  40
 #define MC_SIGNAL_WHEEL_OFF 41
 
-uint8_t  ubComBuffer[4];
-uint8_t  ubComCtrl;
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
+static uint8_t  ubComBuffer[4];
+static uint8_t  ubComCtrl;
+static uint8_t  ubTimer0 = 0;
+static uint8_t  ubTimer1;
+static uint16_t uwTimer2;
+static uint16_t uwTimer3;
+static uint16_t ubTimer1msPrescale;
+static uint8_t  ubTimerFlag;
 
 typedef struct __packed ObjDir_t_tag
 {
@@ -452,11 +452,11 @@ typedef struct __packed ObjDir_t_tag
 
 static ObjDir_t objDir;
 
-uint8_t ubDIN0_OLD;
-uint8_t ubHS2Flags  = 0;
-uint8_t ubHS2Flags2 = 0;
-uint8_t ubMcCycle;
-uint8_t ubMcState;
+static uint8_t ubDIN0_OLD;
+static uint8_t ubHS2Flags  = 0;
+static uint8_t ubHS2Flags2 = 0;
+static uint8_t ubMcCycle;
+static uint8_t ubMcState;
 
 static uint8_t Asy232Init(uint8_t ubBaudrate);
 static void    Asy232ComHandler();
