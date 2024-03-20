@@ -12,8 +12,8 @@
 #include <stdbool.h>
 #include "stm32g0xx_hal.h"
 
-#define HS2_FW_VERSION_MAJOR 47 // P0047
-#define HS2_FW_VERSION_MINOR 10 // -10
+#define HS2_FW_VERSION_MAJOR 47
+#define HS2_FW_VERSION_MINOR 10
 
 uint8_t P0047_10_GetMajorVersion()
 {
