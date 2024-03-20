@@ -69,6 +69,7 @@ void TestProcedures_main()
         break;
     case TaskHelper:
         TestProcedures_TaskHelper_main();
+        break;
     default:
         ErrorLoop();
         break;
