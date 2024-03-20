@@ -1,3 +1,4 @@
+#include "main.h"
 #include <assert.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -40,6 +41,9 @@ typedef enum Version_t_tag
 static void SystemClock_Config(void);
 static void SetVersion();
 
+uint8_t VersionMajor;
+uint8_t VersionMinor;
+
 static void (*version_main)();
 
 int main(void)
@@ -62,30 +66,48 @@ static void SetVersion()
         break;
     case P0053_02:
         version_main = P0053_02_main;
+        VersionMajor = P0053_02_GetVersionMajor();
+        VersionMinor = P0053_02_GetVersionMinor();
         break;
     case P0047_10:
         version_main = P0047_10_main;
+        VersionMajor = P0047_10_GetVersionMajor();
+        VersionMinor = P0047_10_GetVersionMinor();
         break;
     case P0047_33:
         version_main = P0047_33_main;
+        VersionMajor = P0047_33_GetVersionMajor();
+        VersionMinor = P0047_33_GetVersionMinor();
         break;
     case P0047_44:
         version_main = P0047_44_main;
+        VersionMajor = P0047_44_GetVersionMajor();
+        VersionMinor = P0047_44_GetVersionMinor();
         break;
     case P0047_55:
         version_main = P0047_55_main;
+        VersionMajor = P0047_55_GetVersionMajor();
+        VersionMinor = P0047_55_GetVersionMinor();
         break;
     case P0047_78:
         version_main = P0047_78_main;
+        VersionMajor = P0047_78_GetVersionMajor();
+        VersionMinor = P0047_78_GetVersionMinor();
         break;
     case P0047_89:
         version_main = P0047_89_main;
+        VersionMajor = P0047_89_GetVersionMajor();
+        VersionMinor = P0047_89_GetVersionMinor();
         break;
     case P0048_25:
         version_main = P0048_25_main;
+        VersionMajor = P0048_25_GetVersionMajor();
+        VersionMinor = P0048_25_GetVersionMinor();
         break;
     case P0048_03:
         version_main = P0048_03_main;
+        VersionMajor = P0048_03_GetVersionMajor();
+        VersionMinor = P0048_03_GetVersionMinor();
         break;
     case P0048_25_alt:
         version_main = P0048_25_main_alt;
