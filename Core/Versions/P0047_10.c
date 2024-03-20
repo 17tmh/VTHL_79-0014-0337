@@ -458,7 +458,6 @@ static uint8_t ubHS2Flags2 = 0;
 static uint8_t ubMcCycle;
 static uint8_t ubMcState;
 
-static uint8_t Asy232Init(uint8_t ubBaudrate);
 static void    Asy232ComHandler();
 
 static void InitCpu();
@@ -494,11 +493,6 @@ static uint8_t SelftestDout014();
 static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
-
-static uint8_t Asy232Init(uint8_t ubBaudrate)
-{
-    return 0;
-}
 
 static void Asy232ComHandler()
 {
@@ -593,10 +587,6 @@ static void timer0_isr()
                 mTIMER_CLR_TMR3RUN;
         }
     }
-}
-
-static void InitCpu()
-{
 }
 
 static void Hs2InitVariables()
@@ -2415,6 +2405,37 @@ static uint8_t SelftestComRS232()
     return 0;
 }
 
+static void Task()
+{
+    timer0_isr();
+    Hs2Adc_Update();
+}
+
+static void InitCpu()
+{
+    Hs2DIn_Init();
+
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+    Hs2DOut_Reset();
+
+    Hs2BoostOut_Init();
+    Hs2BoostOut_Reset();
+
+    Hs2TaskHelper_Stop();
+    Hs2TaskHelper_DeInit();
+
+    Hs2Rs232_DeInit();
+    Hs2Rs232_Init();
+
+    Hs2Adc_DeInit();
+    Hs2Adc_Init();
+
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
+}
+
 static void local_main()
 {
     uint8_t ubSignal;
@@ -2425,7 +2446,6 @@ WarmStart:
     InitCpu();
     Hs2InitVariables();
     Hs2MessageHandler(1);
-    Asy232Init(ASY_BAUD_9600_8_20MHZ);
     Hs2ReadDINs();
     if (objDir.ubParm_MODE == 0x0F)
         Selftest();
@@ -2470,4 +2490,5 @@ WarmStart:
 
 void P0047_10_main()
 {
+    local_main();
 }
