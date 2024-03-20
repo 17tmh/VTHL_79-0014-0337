@@ -35,7 +35,9 @@ def get_adc_samples(port, num):
     AinValues = np.zeros(num)
     for i in range(num):
         try:
-            Ain = ObjDir_ReadWord(myser, 0x0A)
+            Ain = ObjDir_ReadWord(
+                myser, 0x0A
+            )  # 0A: Aktuelle Stößelposition (=AIN0 gefiltert)
             AinValues[i] = Ain
             print(f"Ain[{i}] = {Ain}")
         except ConnectionError:
