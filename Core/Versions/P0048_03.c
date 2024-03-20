@@ -4,8 +4,6 @@
 #include "Hs2DOut.h"
 #include "Hs2BoostOut.h"
 #include "Hs2DipSwitsch.h"
-#include "Hs2Adc.h"
-#include "Hs2Rs232.h"
 #include "Hs2TaskHelper.h"
 
 #include <stdint.h>
@@ -182,7 +180,6 @@ static uint8_t  ubParm_DIN0;
 static uint8_t  ubParm_DOUT0;
 static uint8_t  ubParm_BOOSTREQ;
 static uint8_t  ubParm_PARM_BOOST;
-static uint16_t uwParm_RAMPOS;
 static uint8_t  ubDIN0_OLD;
 static uint8_t  ubHS2Flags;
 static uint8_t  ubDilSwitch;
