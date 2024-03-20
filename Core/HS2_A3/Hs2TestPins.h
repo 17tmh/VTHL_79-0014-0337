@@ -12,12 +12,12 @@ void Hs2TestPins_Init();
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST0_SET()
 {
-    HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, SET);
+    HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, GPIO_PIN_SET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST0_RESET()
 {
-    HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, RESET);
+    HAL_GPIO_WritePin(TEST0_GPIO_Port, TEST0_Pin, GPIO_PIN_RESET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST0_TOGGLE()
@@ -27,12 +27,12 @@ __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST0_TOGGLE()
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST1_SET()
 {
-    HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, SET);
+    HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, GPIO_PIN_SET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST1_RESET()
 {
-    HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, RESET);
+    HAL_GPIO_WritePin(TEST1_GPIO_Port, TEST1_Pin, GPIO_PIN_RESET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2TestPins_TEST1_TOGGLE()

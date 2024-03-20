@@ -25,52 +25,53 @@ void Hs2BoostOut_Reset();
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_ENABLE()
 {
-    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, RESET); // Inverted logic!
+    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin,
+                      GPIO_PIN_RESET); // Inverted logic!
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_DISABLE()
 {
-    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, SET); // Inverted logic!
+    HAL_GPIO_WritePin(N_ENABLEBOOST_GPIO_Port, N_ENABLEBOOST_Pin, GPIO_PIN_SET); // Inverted logic!
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST0_SET()
 {
-    HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, SET);
+    HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, GPIO_PIN_SET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST1_SET()
 {
-    HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, SET);
+    HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, GPIO_PIN_SET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST2_SET()
 {
-    HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, SET);
+    HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, GPIO_PIN_SET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST3_SET()
 {
-    HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, SET);
+    HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, GPIO_PIN_SET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST0_RESET()
 {
-    HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, RESET);
+    HAL_GPIO_WritePin(BOOST0_GPIO_Port, BOOST0_Pin, GPIO_PIN_RESET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST1_RESET()
 {
-    HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, RESET);
+    HAL_GPIO_WritePin(BOOST1_GPIO_Port, BOOST1_Pin, GPIO_PIN_RESET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST2_RESET()
 {
-    HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, RESET);
+    HAL_GPIO_WritePin(BOOST2_GPIO_Port, BOOST2_Pin, GPIO_PIN_RESET);
 }
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2BoostOut_BOOST3_RESET()
 {
-    HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, RESET);
+    HAL_GPIO_WritePin(BOOST3_GPIO_Port, BOOST3_Pin, GPIO_PIN_RESET);
 }
 
 #endif /* HS2BOOSTOUT_H_ */
