@@ -19,7 +19,8 @@ static void Init()
 {
     __HAL_RCC_GPIOF_CLK_ENABLE();
 
-    HAL_GPIO_WritePin(GPIOF, TEST0_Pin | TEST1_Pin, GPIO_PIN_RESET);
+    Hs2TestPins_TEST0_RESET();
+    Hs2TestPins_TEST1_RESET();
 
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
