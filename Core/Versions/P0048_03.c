@@ -167,26 +167,26 @@ uint8_t P0048_03_GetVersionMinor()
 #define mHS2_SET_BOOST_1 (Hs2BoostOut_BOOST1_SET())
 #define mHS2_CLR_BOOST_1 (Hs2BoostOut_BOOST1_RESET())
 
-uint8_t  ubTimer0;
-uint8_t  ubTimer1;
-uint8_t  ubBoostTimer0;
-uint8_t  ubBoostTimer1;
-uint8_t  ubBoostTimer2;
-uint8_t  ubBoostTimer3;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-uint8_t  ubParm_MODE;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint8_t  ubParm_PARM_BOOST;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubDIN0_OLD;
-uint8_t  ubHS2Flags;
-uint8_t  ubDilSwitch;
-uint16_t uwBoostAccu;
+static uint8_t  ubTimer0;
+static uint8_t  ubTimer1;
+static uint8_t  ubBoostTimer0;
+static uint8_t  ubBoostTimer1;
+static uint8_t  ubBoostTimer2;
+static uint8_t  ubBoostTimer3;
+static uint16_t uwTimer2;
+static uint16_t uwTimer3;
+static uint16_t ubTimer1msPrescale;
+static uint8_t  ubTimerFlag;
+static uint8_t  ubParm_MODE;
+static uint8_t  ubParm_DIN0;
+static uint8_t  ubParm_DOUT0;
+static uint8_t  ubParm_BOOSTREQ;
+static uint8_t  ubParm_PARM_BOOST;
+static uint16_t uwParm_RAMPOS;
+static uint8_t  ubDIN0_OLD;
+static uint8_t  ubHS2Flags;
+static uint8_t  ubDilSwitch;
+static uint16_t uwBoostAccu;
 
 static void Hs2InitVariables();
 static void Hs2InitParameters();
