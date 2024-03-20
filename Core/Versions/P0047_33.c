@@ -388,7 +388,6 @@ uint8_t P0047_33_GetVersionMinor()
 #define mHS2_GET_STATUS1    (ubParm_STATUS1)
 
 static uint8_t  ubTimer0          = 0;
-static uint8_t  ubTimerBoostLimit = 80;
 static uint8_t  ubTimer1;
 static uint16_t uwTimer2;
 static uint16_t uwTimer3;
@@ -397,11 +396,6 @@ static uint8_t  ubTimerFlag;
 static uint8_t  ubMcCycle;
 static uint8_t  ubMcState;
 static uint8_t  ubParm_CMD0;
-static uint8_t  ubParm_res01;
-static uint8_t  ubParm_PARM0;
-static uint8_t  ubParm_res03;
-static uint8_t  ubParm_res04;
-static uint8_t  ubParm_SPC_DAT;
 static uint8_t  ubParm_MODE;
 static uint8_t  ubParm_FLAG0;
 static uint8_t  ubParm_STATUS0;
@@ -415,13 +409,11 @@ static uint16_t uwParm_POS1;
 static uint16_t uwParm_POS2;
 static uint16_t uwParm_POS5;
 static uint16_t uwParm_POS6;
-static uint8_t  ubParm_TIME2;
 static uint8_t  ubParm_PARM_BOOST;
 static uint8_t  ubParm_PARM_OT1;
 static uint8_t  ubParm_PARM_UT1;
 static uint8_t  ubParm_PARM_OT2;
 static uint8_t  ubParm_PARM_UT2;
-static uint16_t uwParm_POS_OT;
 static uint8_t  ubDilSwitch;
 static uint8_t  ubDIN0_OLD;
 static uint8_t  ubHS2Flags  = 0;
