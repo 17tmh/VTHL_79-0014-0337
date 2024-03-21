@@ -819,8 +819,28 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     return 0;
 }
 
+static void Task()
+{
+    timer0_isr();
+    Hs2Adc_Update();
+}
+
 static void InitCpu()
 {
+    Hs2DIn_Init();
+
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+
+    Hs2BoostOut_Init();
+
+    Hs2Rs232_Init();
+
+    Hs2Adc_Init();
+
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
 }
 
 static void local_main()
@@ -843,4 +863,5 @@ static void local_main()
 
 void P0053_02_main()
 {
+	local_main();
 }
