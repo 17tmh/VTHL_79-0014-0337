@@ -443,7 +443,6 @@ static uint8_t ubHS2Flags  = 0;
 static uint8_t ubHS2Flags2 = 0;
 static uint8_t ubDilSwitch = 0;
 
-static uint8_t Asy232Init(uint8_t ubBaudrate);
 static void    Asy232ComHandler();
 
 static void McycleStateMachine(uint8_t ubSignal);
@@ -2544,15 +2543,6 @@ static void McycleJogStateMachine(uint8_t ubSignal)
     return;
 }
 
-void InitCpu()
-{
-}
-
-static uint8_t Asy232Init(uint8_t ubBaudrate)
-{
-    return 0;
-}
-
 static void Asy232ComHandler()
 {
     if (Hs2Rs232_RxGotOverrun())
@@ -3060,6 +3050,37 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     return 0;
 }
 
+static void Task()
+{
+    timer0_isr();
+    Hs2Adc_Update();
+}
+
+static void InitCpu()
+{
+    Hs2DIn_Init();
+
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+    Hs2DOut_Reset();
+
+    Hs2BoostOut_Init();
+    Hs2BoostOut_Reset();
+
+    Hs2TaskHelper_Stop();
+    Hs2TaskHelper_DeInit();
+
+    Hs2Rs232_DeInit();
+    Hs2Rs232_Init();
+
+    Hs2Adc_DeInit();
+    Hs2Adc_Init();
+
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
+}
+
 static void local_main()
 {
     uint8_t ubSignal;
@@ -3068,7 +3089,6 @@ static void local_main()
 WarmStart:
     InitCpu();
     Hs2InitVariables();
-    Asy232Init(ASY_BAUD_9600_8_20MHZ);
     Hs2ReadDINs();
 
     if (objDir.ubParm_MODE == 0x0F)
@@ -3117,4 +3137,5 @@ WarmStart:
 
 void P0047_55_main()
 {
+	local_main();
 }
