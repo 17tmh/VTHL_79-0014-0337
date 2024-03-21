@@ -2021,6 +2021,7 @@ static void McycleFormStateMachine(uint8_t ubSignal)
 
 static void McycleHomeStateMachine(uint8_t ubSignal)
 {
+	UNUSED(ubSignal);
     switch (ubMcState)
     {
     case MC_CYCLE_HOME_START:
