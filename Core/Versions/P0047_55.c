@@ -24,16 +24,6 @@ uint8_t P0047_55_GetVersionMinor()
     return HS2_FW_VERSION_MINOR;
 }
 
-
-
-
-
-
-
-
-
-
-
 #define ASY_BAUD_1200_8_20MHZ  0
 #define ASY_BAUD_9600_8_20MHZ  1
 #define ASY_BAUD_19200_8_20MHZ 2
@@ -448,38 +438,27 @@ typedef struct __packed ObjDir_t_tag
 
 static ObjDir_t objDir;
 
-uint8_t ubDIN0_OLD = 0;
-uint8_t ubHS2Flags = 0;
+uint8_t ubDIN0_OLD  = 0;
+uint8_t ubHS2Flags  = 0;
 uint8_t ubHS2Flags2 = 0;
 uint8_t ubDilSwitch = 0;
 
 static uint8_t Asy232Init(uint8_t ubBaudrate);
 static void    Asy232ComHandler();
 
-
 void McycleStateMachine(uint8_t ubSignal);
-
 
 void McycleBasicStateMachine(uint8_t ubSignal);
 
-
 void McyclePunchStateMachine(uint8_t ubSignal);
-
 
 void McycleFormStateMachine(uint8_t ubSignal);
 
-
-
 void McycleHomeStateMachine(uint8_t ubSignal);
-
-
 
 void McycleSeekStateMachine(uint8_t ubSignal);
 
-
-
 void McycleJogStateMachine(uint8_t ubSignal);
-
 
 static void Hs2InitVariables();
 
@@ -509,7 +488,6 @@ static void Hs2ParmSet2();
 
 static void Hs2ParmSet3();
 
-
 static void Selftest();
 
 static uint8_t SelftestBoost01();
@@ -524,14 +502,8 @@ static uint8_t SelftestDout67Ana0();
 
 static uint8_t SelftestComRS232();
 
-
-
-
 static void timer0_isr()
 {
-
-
-
     Asy232ComHandler();
 
     if (mTIMER_GET_TMR0RUN)
@@ -579,8 +551,6 @@ static void timer0_isr()
     }
 }
 
-
-
 static void Hs2InitVariables()
 {
     uint8_t* ubPtr;
@@ -589,37 +559,35 @@ static void Hs2InitVariables()
     ubMcCycle = MC_CYCLE_BASIC;
     ubMcState = MC_CYCLE_BASIC_LOCKED;
 
-    ubTimer0 = 0;
-    ubTimer1 = 0;
-    uwTimer2 = 0;
-    uwTimer3 = 0;
+    ubTimer0           = 0;
+    ubTimer1           = 0;
+    uwTimer2           = 0;
+    uwTimer3           = 0;
     ubTimer1msPrescale = 0;
-    ubTimerFlag = 0;
+    ubTimerFlag        = 0;
 
     ubComCtrl = 0;
 
     ubDIN0_OLD = 0;
-    ubPtr = &objDir.ubParm_CMD0;
-    ubCnt = 32;
+    ubPtr      = &objDir.ubParm_CMD0;
+    ubCnt      = 32;
     while (ubCnt--)
         *ubPtr++ = 0;
 
     mHS2_CLR_ENABLE_BOOSTER;
     objDir.ubParm_PARM_BOOST = 4 * 5;
 
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD          = 0;
     objDir.ubParm_DOUT0 = 0;
-    ubHS2Flags = 0;
+    ubHS2Flags          = 0;
     return;
 }
-
-
 
 static void Hs2InitParameters()
 {
     mHS2_CLR_ENABLE_BOOSTER;
     objDir.ubParm_PARM_BOOST = 4 * 5;
-    ubHS2Flags = 0;
+    ubHS2Flags               = 0;
     switch (objDir.ubParm_MODE)
     {
     case HS2_MODE_0:
@@ -658,29 +626,25 @@ static void Hs2InitParameters()
         mHS2_CLR_ENABLE_BOOSTER;
         break;
     }
-    ubDIN0_OLD = 0;
+    ubDIN0_OLD          = 0;
     objDir.ubParm_DOUT0 = 0;
     return;
 }
 
-
-
 static void Hs2ParmSet1()
 {
-    objDir.uwParm_POS1 = 1;
-    objDir.uwParm_POS2 = 1;
-    objDir.uwParm_POS5 = 1;
-    objDir.uwParm_POS6 = 1;
-    objDir.ubParm_PARM_OT1 = 1;
-    objDir.ubParm_PARM_UT1 = 1;
-    objDir.ubParm_PARM_OT2 = 1;
-    objDir.ubParm_PARM_UT2 = 1;
+    objDir.uwParm_POS1      = 1;
+    objDir.uwParm_POS2      = 1;
+    objDir.uwParm_POS5      = 1;
+    objDir.uwParm_POS6      = 1;
+    objDir.ubParm_PARM_OT1  = 1;
+    objDir.ubParm_PARM_UT1  = 1;
+    objDir.ubParm_PARM_OT2  = 1;
+    objDir.ubParm_PARM_UT2  = 1;
     objDir.ubParm_UTREACHED = 1;
 
     return;
 }
-
-
 
 static void Hs2ParmSet2()
 {
@@ -689,16 +653,14 @@ static void Hs2ParmSet2()
     objDir.ubParm_PARM_OT2 = 100;
     objDir.ubParm_PARM_UT2 = 100;
 
-    objDir.uwParm_POS1 = 240;
-    objDir.uwParm_POS2 = 400;
-    objDir.uwParm_POS5 = 800;
-    objDir.uwParm_POS6 = 480;
+    objDir.uwParm_POS1  = 240;
+    objDir.uwParm_POS2  = 400;
+    objDir.uwParm_POS5  = 800;
+    objDir.uwParm_POS6  = 480;
     objDir.ubParm_TIME2 = 100;
 
     return;
 }
-
-
 
 static void Hs2ParmSet3()
 {
@@ -707,16 +669,14 @@ static void Hs2ParmSet3()
     objDir.ubParm_PARM_OT2 = 100;
     objDir.ubParm_PARM_UT2 = 100;
 
-    objDir.uwParm_POS1 = 240;
-    objDir.uwParm_POS2 = 400;
-    objDir.uwParm_POS5 = 800;
-    objDir.uwParm_POS6 = 480;
+    objDir.uwParm_POS1  = 240;
+    objDir.uwParm_POS2  = 400;
+    objDir.uwParm_POS5  = 800;
+    objDir.uwParm_POS6  = 480;
     objDir.ubParm_TIME2 = 100;
 
     return;
 }
-
-
 
 static uint8_t Hs2MessageHandler(uint8_t ubNewState)
 {
@@ -767,7 +727,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
     case HS2_MSG_DATA_ERROR:
 
         ubComBuffer[0] = HS2_ACK_ERROR;
-        ubState = HS2_MSG_TX_ACK;
+        ubState        = HS2_MSG_TX_ACK;
         break;
 
     case HS2_MSG_PROCESS_DATA:
@@ -779,7 +739,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
             if (mHS2_GET_HS2_FLAG_ACK_BUSY && (ubComBuffer[1] > 0x02))
             {
                 ubComBuffer[0] = HS2_ACK_BUSY;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
                 break;
             }
 
@@ -862,7 +822,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
                         default:
 
                             ubComBuffer[0] = HS2_ACK_ERROR;
-                            ubState = HS2_MSG_TX_ACK;
+                            ubState        = HS2_MSG_TX_ACK;
                             break;
                         }
                         break;
@@ -870,13 +830,13 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
                     default:
 
                         ubComBuffer[0] = HS2_ACK_ERROR;
-                        ubState = HS2_MSG_TX_ACK;
-                        ubSignal = MC_SIGNAL_NOP;
+                        ubState        = HS2_MSG_TX_ACK;
+                        ubSignal       = MC_SIGNAL_NOP;
                         break;
                     }
                 }
                 ubComBuffer[0] = HS2_ACK_WRITE;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
             }
             else
             {
@@ -890,7 +850,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
             if (!Hs2ReadData())
             {
                 ubComBuffer[0] = HS2_ACK_RD1BYTE;
-                ubState = HS2_MSG_TX_ACK;
+                ubState        = HS2_MSG_TX_ACK;
             }
             else
             {
@@ -936,8 +896,6 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
     return (ubSignal);
 }
 
-
-
 static uint8_t Hs2WriteData()
 {
     if (ubComBuffer[1] > HS2_MAX_OBJECTS)
@@ -946,8 +904,6 @@ static uint8_t Hs2WriteData()
 
     return 0;
 }
-
-
 
 static uint8_t Hs2ReadData()
 {
@@ -967,8 +923,6 @@ static uint8_t Hs2ReadData()
 
     return 0;
 }
-
-
 
 static void Hs2ReadDINs()
 {
@@ -1025,8 +979,6 @@ static void Hs2ReadDINs()
         (objDir.ubParm_DIN0 &= ~0x20);
 }
 
-
-
 static void Hs2WriteDOUTs()
 {
     __disable_irq();
@@ -1059,8 +1011,6 @@ static void Hs2WriteDOUTs()
     __enable_irq();
 }
 
-
-
 static void Hs2ReadAIN0()
 {
     static uint16_t uwBuf[4];
@@ -1072,8 +1022,6 @@ static void Hs2ReadAIN0()
 
     objDir.uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3];
 }
-
-
 
 static uint8_t Hs2GetSignal()
 {
@@ -1137,8 +1085,6 @@ static uint8_t Hs2GetSignal()
     return ubSig;
 }
 
-
-
 static void Hs2GenerateBoosterSignal()
 {
     __disable_irq();
@@ -1168,8 +1114,6 @@ static void Hs2GenerateBoosterSignal()
 
     __enable_irq();
 }
-
-
 
 static uint8_t Hs2ParameterCheck()
 {
@@ -1231,7 +1175,6 @@ static uint8_t Hs2ParameterCheck()
  *
  *********************************************************************
  */
-
 
 void McycleStateMachine(uint8_t ubSignal)
 {
@@ -1308,7 +1251,6 @@ void McycleStateMachine(uint8_t ubSignal)
 
     return;
 }
-
 
 void McycleBasicStateMachine(uint8_t ubSignal)
 {
@@ -1486,7 +1428,6 @@ void McycleBasicStateMachine(uint8_t ubSignal)
 
     return;
 }
-
 
 void McyclePunchStateMachine(uint8_t ubSignal)
 {
@@ -1862,7 +1803,6 @@ void McyclePunchStateMachine(uint8_t ubSignal)
     }
 }
 
-
 void McycleFormStateMachine(uint8_t ubSignal)
 {
     static uint8_t ubBoostTimeOld = 0;
@@ -2191,7 +2131,6 @@ void McycleFormStateMachine(uint8_t ubSignal)
     }
 }
 
-
 void McycleHomeStateMachine(uint8_t ubSignal)
 {
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
@@ -2385,7 +2324,6 @@ void McycleHomeStateMachine(uint8_t ubSignal)
     }
 }
 
-
 void McycleSeekStateMachine(uint8_t ubSignal)
 {
     static uint8_t ubCounter = 0;
@@ -2526,7 +2464,8 @@ void McycleSeekStateMachine(uint8_t ubSignal)
 
         if (!mTIMER_GET_TMR2RUN)
         {
-            if ((objDir.uwParm_RAMPOS > (objDir.uwParm_POS_OT - (uint16_t)objDir.ubParm_PARM_OT2)) &&
+            if ((objDir.uwParm_RAMPOS >
+                 (objDir.uwParm_POS_OT - (uint16_t)objDir.ubParm_PARM_OT2)) &&
                 (objDir.uwParm_RAMPOS < (objDir.uwParm_POS_OT + (uint16_t)objDir.ubParm_PARM_UT2)))
             {
                 ubCounter = 0;
@@ -2570,7 +2509,6 @@ void McycleSeekStateMachine(uint8_t ubSignal)
 
     return;
 }
-
 
 void McycleJogStateMachine(uint8_t ubSignal)
 {
@@ -2631,8 +2569,9 @@ void McycleJogStateMachine(uint8_t ubSignal)
     return;
 }
 
-
-void InitCpu(){}
+void InitCpu()
+{
+}
 
 static uint8_t Asy232Init(uint8_t ubBaudrate)
 {
@@ -2666,7 +2605,6 @@ static void Asy232ComHandler()
     if (mASY232_GET_INDEX_COM < 4 && mASY232_GET_INDEX_COM && !mTIMER_GET_TMR0RUN &&
         mASY232_GET_RX_FLAG)
     {
-
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
     }
@@ -2685,8 +2623,6 @@ static void Asy232ComHandler()
         }
     }
 }
-
-
 
 static void Selftest()
 {
@@ -2788,8 +2724,6 @@ static void Selftest()
     }
 }
 
-
-
 static uint8_t SelftestBoost01()
 {
     mHS2_SET_ENABLE_BOOSTER;
@@ -2856,8 +2790,6 @@ static uint8_t SelftestBoost01()
 
     return 0;
 }
-
-
 
 static uint8_t SelftestBoost23()
 {
@@ -2926,8 +2858,6 @@ static uint8_t SelftestBoost23()
     return 0;
 }
 
-
-
 static uint8_t SelftestDout014()
 {
     if (Hs2DIn_DIN0_GET() || Hs2DIn_DIN1_GET() || Hs2DIn_DIN4_GET())
@@ -2982,8 +2912,6 @@ static uint8_t SelftestDout014()
     return 0;
 }
 
-
-
 static uint8_t SelftestDout235()
 {
     if (Hs2DIn_DIN2_GET() || Hs2DIn_DIN3_GET() || Hs2DIn_DIN5_GET())
@@ -3033,14 +2961,12 @@ static uint8_t SelftestDout235()
     return 0;
 }
 
-
-
 static uint8_t SelftestDout67Ana0()
 {
     Hs2DOut_DOUT6_RESET();
     Hs2DOut_DOUT7_RESET();
     objDir.uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3             = 50;
     mTIMER_SET_TMR0RUN;
     while (mTIMER_GET_TMR0RUN)
     {
@@ -3052,7 +2978,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT6_SET();
     objDir.uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3             = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -3065,7 +2991,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT6_RESET();
     objDir.uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3             = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -3077,7 +3003,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT7_SET();
     objDir.uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3             = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -3090,7 +3016,7 @@ static uint8_t SelftestDout67Ana0()
     }
     Hs2DOut_DOUT7_RESET();
     objDir.uwParm_RAMPOS = 0;
-    uwTimer3 = 50;
+    uwTimer3             = 50;
     mTIMER_SET_TMR3RUN;
     while (mTIMER_GET_TMR3RUN)
     {
@@ -3103,9 +3029,6 @@ static uint8_t SelftestDout67Ana0()
 
     return 0;
 }
-
-
-
 
 static uint8_t SendAndReceiveByte(uint8_t data);
 
@@ -3126,9 +3049,8 @@ static uint8_t SelftestComRS232(void)
 
 static uint8_t SendAndReceiveByte(uint8_t data)
 {
-    if(Hs2Rs232_TxHasByteToSend())
+    if (Hs2Rs232_TxHasByteToSend())
     {
-
         return 1;
     }
     Hs2Rs232_TxWriteDataRegister(data);
@@ -3162,12 +3084,6 @@ static uint8_t SendAndReceiveByte(uint8_t data)
 
     return 0;
 }
-
-
-
-
-
-
 
 static void local_main()
 {
@@ -3223,18 +3139,6 @@ WarmStart:
         Hs2GenerateBoosterSignal();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 void P0047_55_main()
 {
