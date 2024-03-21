@@ -159,7 +159,6 @@ static uint8_t  ubTimerFlag;
 static uint8_t  ubParm_MODE;
 static uint8_t  ubParm_DIN0;
 static uint8_t  ubParm_DOUT0;
-static uint8_t  ubParm_BOOSTREQ;
 static uint8_t  ubParm_PARM_BOOST;
 static uint16_t uwParm_RAMPOS;
 static uint8_t  ubDIN0_OLD;
@@ -826,8 +825,6 @@ static void InitCpu()
 
 static void local_main()
 {
-    uint8_t ubSignal;
-
     InitCpu();
     Hs2InitVariables();
     Hs2ReadDINs();
