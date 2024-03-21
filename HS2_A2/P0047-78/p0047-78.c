@@ -59,8 +59,6 @@
 
 #define mASY232_CLR_COM_CTRL (ubComCtrl = 0x00)
 
-#define mASY232_CLR_REC_INT_FLAG(x) (x = RCREG)
-
 #define ASY232_PROT_LENGTH 0x05
 
 #define mASY232_AKTIVATE_RX                                                                        \
@@ -582,7 +580,7 @@ static uint8_t Asy232Init(uint8_t ubBaudrate)
         break;
     }
 
-    mASY232_CLR_REC_INT_FLAG(ubDummy1);
+    ubDummy1 = RCREG;
 
     RCREG = 0;
 
@@ -623,7 +621,7 @@ static void Asy232ComHandler()
     }
     else if (rcif)
     {
-        mASY232_CLR_REC_INT_FLAG(ubDummy2);
+        ubDummy2 = RCREG;
     }
 
     if (mASY232_GET_INDEX_COM < ASY232_PROT_LENGTH && mASY232_GET_INDEX_COM &&
