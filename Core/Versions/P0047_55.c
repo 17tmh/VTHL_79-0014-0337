@@ -2107,6 +2107,7 @@ static void McycleFormStateMachine(uint8_t ubSignal)
 
 static void McycleHomeStateMachine(uint8_t ubSignal)
 {
+	UNUSED(ubSignal);
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
     {
         switch (ubMcState)
