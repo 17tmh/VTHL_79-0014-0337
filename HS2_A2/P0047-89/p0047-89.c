@@ -324,11 +324,11 @@
 #define HS2_REFPOS1 180
 #define HS2_REFPOS2 200
 
-#define mHS2_GET_MODE1 (ubParm_Mode == 0x01)
-#define mHS2_GET_MODE2 (ubParm_Mode == 0x02)
-#define mHS2_GET_MODE3 (ubParm_Mode == 0x03)
-#define mHS2_GET_MODE4 (ubParm_Mode == 0x04)
-#define mHS2_GET_MODE5 (ubParm_Mode == 0x05)
+#define mHS2_GET_MODE1 (ubParm_MODE == 0x01)
+#define mHS2_GET_MODE2 (ubParm_MODE == 0x02)
+#define mHS2_GET_MODE3 (ubParm_MODE == 0x03)
+#define mHS2_GET_MODE4 (ubParm_MODE == 0x04)
+#define mHS2_GET_MODE5 (ubParm_MODE == 0x05)
 
 #define mHS2_GET_DOUT_L1_DOWN (ubParm_DOUT0 & 0x01)
 #define mHS2_SET_DOUT_L1_DOWN (ubParm_DOUT0 |= 0x01)
