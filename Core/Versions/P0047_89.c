@@ -390,16 +390,16 @@ uint8_t P0047_89_GetVersionMinor()
 #define mHS2_SET_STATUS1(x) (objDir.ubParm_STATUS1 = x)
 #define mHS2_GET_STATUS1    (objDir.ubParm_STATUS1)
 
-uint8_t  ubComBuffer[4];
-uint8_t  ubComCtrl;
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-uint8_t  ubMcCycle;
-uint8_t  ubMcState;
+static uint8_t  ubComBuffer[4];
+static uint8_t  ubComCtrl;
+static uint8_t  ubTimer0 = 0;
+static uint8_t  ubTimer1;
+static uint16_t uwTimer2;
+static uint16_t uwTimer3;
+static uint16_t ubTimer1msPrescale;
+static uint8_t  ubTimerFlag;
+static uint8_t  ubMcCycle;
+static uint8_t  ubMcState;
 
 typedef struct __packed ObjDir_t_tag
 {
@@ -435,9 +435,9 @@ typedef struct __packed ObjDir_t_tag
 
 static ObjDir_t objDir;
 
-uint8_t ubDIN0_OLD;
-uint8_t ubHS2Flags  = 0;
-uint8_t ubDilSwitch = 0;
+static uint8_t ubDIN0_OLD;
+static uint8_t ubHS2Flags  = 0;
+static uint8_t ubDilSwitch = 0;
 
 static uint8_t Asy232Init(uint8_t ubBaudrate);
 static void    Asy232ComHandler();
@@ -464,18 +464,12 @@ static uint8_t Hs2ParameterCheck();
 static void    Hs2ParmSet1();
 static void    Hs2ParmSet2();
 
-static void Selftest();
-
+static void    Selftest();
 static uint8_t SelftestBoost01();
-
 static uint8_t SelftestBoost23();
-
 static uint8_t SelftestDout014();
-
 static uint8_t SelftestDout235();
-
 static uint8_t SelftestDout67Ana0();
-
 static uint8_t SelftestComRS232();
 
 static void timer0_isr()
