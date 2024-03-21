@@ -586,7 +586,7 @@ static uint8_t Asy232Init(uint8_t ubBaudrate)
         break;
     }
 
-    mASY232_CLR_REC_INT_FLAG(ubDummy1);
+    ubDummy1 = RCREG;
 
     RCREG = 0;
 
@@ -861,7 +861,7 @@ static void Asy232ComHandler()
     }
     else if (rcif)
     {
-        mASY232_CLR_REC_INT_FLAG(ubDummy2);
+        ubDummy2 = RCREG;
     }
 
     if (mASY232_GET_INDEX_COM < ASY232_PROT_LENGTH && mASY232_GET_INDEX_COM &&
@@ -895,8 +895,6 @@ static void Asy232ComHandler()
 $replacement = @"
 static void Asy232ComHandler()
 {
-    uint8_t ubDummy2;
-
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
@@ -920,10 +918,6 @@ static void Asy232ComHandler()
         {
             mASY232_CLR_RX_FLAG;
         }
-    }
-    else if (Hs2Rs232_RxHasByteToRead())
-    {
-        mASY232_CLR_REC_INT_FLAG(ubDummy2);
     }
 
     if (mASY232_GET_INDEX_COM < ASY232_PROT_LENGTH && mASY232_GET_INDEX_COM &&
