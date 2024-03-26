@@ -397,11 +397,9 @@ static void TestProcedures_TaskHelper_main()
     }
 }
 
-
-
 /*
- * REQ: DOUT0 of this HS2-A3 --> DIN0  of HS2 with Fanuc-Interface (DUT)
- * ACK: DIN0  of this HS2-A3 --> DOUT7 of HS2 with Fanuc-Interface (DUT)
+ * REQ: DOUT0 of this HS2-A3 --> DIN0  of HS2-Ax with Fanuc-Interface (DUT)
+ * ACK: DIN0  of this HS2-A3 --> DOUT7 of HS2-Ax with Fanuc-Interface (DUT)
  */
 static void FanucSimulator_main()
 {
@@ -411,10 +409,10 @@ static void FanucSimulator_main()
 
     while (true)
     {
-    	if(FanucSendTelegram(0x01, 0x00) != Fanuc_Success)
-    	{
-    		ErrorVisulization();
-    	}
+        if (FanucSendTelegram(0x01, 0x00) != Fanuc_Success)
+        {
+            ErrorVisulization();
+        }
 
         HAL_Delay(50);
     }
@@ -442,7 +440,7 @@ static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte)
     Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
     Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
 
-    uint32_t start        = HAL_GetTick();
+    uint32_t start = HAL_GetTick();
     while (HAL_GetTick() < start + 5)
     {
         if (ACK_GET())
