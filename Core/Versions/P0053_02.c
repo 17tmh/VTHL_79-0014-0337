@@ -695,6 +695,11 @@ static uint8_t SelftestDout235()
     return 0;
 }
 
+#define TEST1_UPPER 2100
+#define TEST1_LOWER 1900
+
+#define TEST2_LOWER 3750
+
 static uint8_t SelftestDout67Ana0()
 {
     Hs2DOut_DOUT6_RESET();
@@ -706,7 +711,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
+    if ((uwParm_RAMPOS > TEST1_UPPER) || (uwParm_RAMPOS < TEST1_LOWER))
     {
         return 1;
     }
@@ -718,7 +723,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if (uwParm_RAMPOS < 3750)
+    if (uwParm_RAMPOS < TEST2_LOWER)
     {
         Hs2DOut_DOUT6_RESET();
         return 1;
@@ -731,7 +736,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
+    if ((uwParm_RAMPOS > TEST1_UPPER) || (uwParm_RAMPOS < TEST1_LOWER))
     {
         return 1;
     }
@@ -743,7 +748,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if (uwParm_RAMPOS < 3750)
+    if (uwParm_RAMPOS < TEST2_LOWER)
     {
         Hs2DOut_DOUT7_RESET();
         return 1;
@@ -756,7 +761,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
+    if ((uwParm_RAMPOS > TEST1_UPPER) || (uwParm_RAMPOS < TEST1_LOWER))
     {
         return 1;
     }
@@ -863,5 +868,5 @@ static void local_main()
 
 void P0053_02_main()
 {
-	local_main();
+    local_main();
 }
