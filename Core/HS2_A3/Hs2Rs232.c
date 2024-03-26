@@ -66,9 +66,14 @@ bool Hs2Rs232_IsInitialized()
     return IsInitialized;
 }
 
-void Hs2Rs232_Transmit(uint8_t buffer[])
+void Hs2Rs232_TransmitString(uint8_t buffer[])
 {
     HAL_UART_Transmit(&huart1, buffer, strlen((char*)buffer), 100);
+}
+
+void Hs2Rs232_TransmitData(uint8_t* data, uint16_t size)
+{
+    HAL_UART_Transmit(&huart1, data, size, 100);
 }
 
 void HAL_UART_MspInit(UART_HandleTypeDef* huart)
