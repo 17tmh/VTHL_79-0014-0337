@@ -17,6 +17,10 @@ typedef enum FanucResult_tag
     Fanuc_AckNoRisingEdgeDetected,
 } FanucResult;
 
+static void Init();
+static void StartVisulization();
+static void ErrorVisulization();
+
 static void TestProcedures_DOUT_main();
 static void TestProcedures_BOOSTOUT_main();
 static void TestProcedures_DIN_main();
@@ -25,25 +29,19 @@ static void TestProcedures_RS232_main();
 static void TestProcedures_ADC_0V_main();
 static void TestProcedures_ADC_10V_main();
 
+static bool ReceivedByteISentMyself(uint8_t data);
+
 static bool AdcValuesAreGreaterThanThreshold(uint32_t threshold);
 static bool AdcValuesAreLessThanThreshold(uint32_t threshold);
 
-static bool ReceivedByteISentMyself(uint8_t data);
+static void Task();
+static void TestProcedures_TaskHelper_main();
 
 static void        FanucSimulator_main();
 static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte);
 static void        REQ_SET();
 static void        REQ_RESET();
 static bool        ACK_GET();
-
-static void Task();
-static void TestProcedures_TaskHelper_main();
-
-static void ErrorLoop();
-
-static void Init();
-static void StartVisulization();
-static void ErrorVisulization();
 
 static void DOUT0_OnOffSequence(uint32_t time);
 static void DOUT1_OnOffSequence(uint32_t time);
@@ -112,8 +110,13 @@ void TestProcedures_main()
         FanucSimulator_main();
         break;
     default:
-        ErrorLoop();
+        assert(0);
         break;
+    }
+
+    while (true)
+    {
+        ErrorVisulization();
     }
 }
 
@@ -168,14 +171,6 @@ static void ErrorVisulization()
     Hs2DOut_DOUT7_RESET();
 }
 
-static void ErrorLoop()
-{
-    while (true)
-    {
-        ErrorVisulization();
-    }
-}
-
 static void TestProcedures_DOUT_main()
 {
     uint32_t time = 200;
@@ -204,20 +199,20 @@ static void TestProcedures_BOOSTOUT_main()
     {
         if (!Hs2BoostReadyIn_IsReady())
         {
-            break;
+            ErrorVisulization();
         }
-
-        BOOST0_OnOffSequence(time);
-        HAL_Delay(200);
-        BOOST1_OnOffSequence(time);
-        HAL_Delay(200);
-        BOOST2_OnOffSequence(time);
-        HAL_Delay(200);
-        BOOST3_OnOffSequence(time);
-        HAL_Delay(200);
+        else
+        {
+            BOOST0_OnOffSequence(time);
+            HAL_Delay(200);
+            BOOST1_OnOffSequence(time);
+            HAL_Delay(200);
+            BOOST2_OnOffSequence(time);
+            HAL_Delay(200);
+            BOOST3_OnOffSequence(time);
+            HAL_Delay(200);
+        }
     }
-
-    ErrorLoop();
 }
 
 static void TestProcedures_DIN_main()
