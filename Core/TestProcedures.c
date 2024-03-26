@@ -2,6 +2,7 @@
 #include "Hs2DOut.h"
 #include "Hs2DIn.h"
 #include "Hs2DipSwitsch.h"
+#include "Hs2BoostOut.h"
 #include "Hs2Rs232.h"
 #include "Hs2Adc.h"
 #include "Hs2TaskHelper.h"
@@ -15,6 +16,8 @@ static void TestProcedures_RS232_main();
 static void TestProcedures_ADC_0V_main();
 static void TestProcedures_ADC_10V_main();
 
+static void FanucSimulator_main();
+
 static void Task();
 static void TestProcedures_TaskHelper_main();
 
@@ -22,30 +25,38 @@ static void ErrorLoop();
 static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold);
 static void ChristmasTree(bool on);
 
+static void Init();
+static void StartVisulization();
+// static void ErrorVisulization();
+
+static void Toggle_DOUT0_OnOff(uint32_t time);
+static void Toggle_DOUT1_OnOff(uint32_t time);
+static void Toggle_DOUT2_OnOff(uint32_t time);
+static void Toggle_DOUT3_OnOff(uint32_t time);
+static void Toggle_DOUT4_OnOff(uint32_t time);
+static void Toggle_DOUT5_OnOff(uint32_t time);
+static void Toggle_DOUT6_OnOff(uint32_t time);
+static void Toggle_DOUT7_OnOff(uint32_t time);
+
 enum
 {
-    DOUT       = 0,
-    DIN        = 1,
-    DipSwitch  = 2,
-    RS232      = 3,
-    ADC_0V     = 4,
-    ADC_10V    = 5,
-    TaskHelper = 6,
+    DOUT           = 0,
+    DIN            = 1,
+    DipSwitch      = 2,
+    RS232          = 3,
+    ADC_0V         = 4,
+    ADC_10V        = 5,
+    TaskHelper     = 6,
+    FanucSimulator = 7,
 };
 
 void TestProcedures_main()
 {
-    Hs2DOut_Init();
-    Hs2DIn_Init();
-    Hs2DipSwitch_Init();
-    Hs2Rs232_Init();
-    Hs2Adc_Init();
+    Init();
 
     uint8_t testNumber = Hs2DipSwitch_GetValueXBit(4);
 
-    ChristmasTree(true);
-    HAL_Delay(1000);
-    ChristmasTree(false);
+    StartVisulization();
 
     switch (testNumber)
     {
@@ -70,11 +81,47 @@ void TestProcedures_main()
     case TaskHelper:
         TestProcedures_TaskHelper_main();
         break;
+    case FanucSimulator:
+        FanucSimulator_main();
+        break;
     default:
         ErrorLoop();
         break;
     }
 }
+
+static void Init()
+{
+    Hs2DIn_Init();
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+    Hs2BoostOut_Init();
+
+    Hs2Rs232_Init();
+    Hs2Adc_Init();
+
+    Hs2BoostOut_DISABLE();
+}
+
+static void StartVisulization()
+{
+    uint32_t NumberOfBlinks = 3;
+    uint32_t time           = 100;
+
+    for (uint32_t i = 0; i < NumberOfBlinks; i++)
+    {
+        Toggle_DOUT4_OnOff(time);
+        Toggle_DOUT5_OnOff(time);
+        Toggle_DOUT6_OnOff(time);
+        Toggle_DOUT7_OnOff(time);
+    }
+}
+
+// static void ErrorVisulization()
+//{
+//
+// }
 
 static void TestProcedures_DOUT_main()
 {
@@ -82,45 +129,14 @@ static void TestProcedures_DOUT_main()
 
     while (true)
     {
-        HAL_Delay(time);
-        Hs2_DOUT0_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT0_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT1_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT1_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT2_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT2_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT3_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT3_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT4_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT4_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT5_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT5_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT6_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT6_TOGGLE();
-
-        HAL_Delay(time);
-        Hs2_DOUT7_TOGGLE();
-        HAL_Delay(time);
-        Hs2_DOUT7_TOGGLE();
+        Toggle_DOUT0_OnOff(time);
+        Toggle_DOUT1_OnOff(time);
+        Toggle_DOUT2_OnOff(time);
+        Toggle_DOUT3_OnOff(time);
+        Toggle_DOUT4_OnOff(time);
+        Toggle_DOUT5_OnOff(time);
+        Toggle_DOUT6_OnOff(time);
+        Toggle_DOUT7_OnOff(time);
     }
 }
 
@@ -338,4 +354,73 @@ static void TestProcedures_TaskHelper_main()
         Hs2_DOUT1_TOGGLE();
         HAL_Delay(1000);
     }
+}
+
+static void FanucSimulator_main()
+{
+    assert(0);
+}
+
+static void Toggle_DOUT0_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT0_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT0_TOGGLE();
+}
+
+static void Toggle_DOUT1_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT1_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT1_TOGGLE();
+}
+
+static void Toggle_DOUT2_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT2_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT2_TOGGLE();
+}
+
+static void Toggle_DOUT3_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT3_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT3_TOGGLE();
+}
+
+static void Toggle_DOUT4_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT4_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT4_TOGGLE();
+}
+
+static void Toggle_DOUT5_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT5_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT5_TOGGLE();
+}
+
+static void Toggle_DOUT6_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT6_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT6_TOGGLE();
+}
+
+static void Toggle_DOUT7_OnOff(uint32_t time)
+{
+    HAL_Delay(time);
+    Hs2_DOUT7_TOGGLE();
+    HAL_Delay(time);
+    Hs2_DOUT7_TOGGLE();
 }
