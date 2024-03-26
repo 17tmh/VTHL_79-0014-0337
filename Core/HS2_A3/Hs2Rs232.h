@@ -45,7 +45,7 @@ __attribute__((always_inline)) __STATIC_INLINE bool Hs2Rs232_RxGotOverrun()
 
 __attribute__((always_inline)) __STATIC_INLINE void Hs2Rs232_RxClearOverrun()
 {
-    huart1.Instance->ISR |= (1 << 3);
+    huart1.Instance->ICR |= USART_ICR_ORECF;
 }
 
 #endif /* HS2RS232_H_ */
