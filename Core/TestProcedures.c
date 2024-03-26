@@ -392,6 +392,8 @@ static void FanucSimulator_main()
 {
 #define TELEGRAMSIZE 5
 
+	HAL_Delay(3000);
+
     uint8_t telegram[TELEGRAMSIZE];
 
     telegram[0] = 0x00;
@@ -426,6 +428,8 @@ static void FanucSimulator_main()
 
         if(!WasSuccesful)
         	break;
+
+        HAL_Delay(500);
     }
 
     ErrorLoop();
