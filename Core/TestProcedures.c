@@ -23,11 +23,10 @@ static void TestProcedures_TaskHelper_main();
 
 static void ErrorLoop();
 static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold);
-static void ChristmasTree(bool on);
 
 static void Init();
 static void StartVisulization();
-// static void ErrorVisulization();
+static void ErrorVisulization();
 
 static void DOUT0_OnOffSequence(uint32_t time);
 static void DOUT1_OnOffSequence(uint32_t time);
@@ -107,7 +106,7 @@ static void Init()
 static void StartVisulization()
 {
     uint32_t NumberOfBlinks = 3;
-    uint32_t time           = 100;
+    uint32_t time           = 20;
 
     for (uint32_t i = 0; i < NumberOfBlinks; i++)
     {
@@ -118,10 +117,24 @@ static void StartVisulization()
     }
 }
 
-// static void ErrorVisulization()
-//{
-//
-// }
+static void ErrorVisulization()
+{
+    uint32_t time = 50;
+
+    Hs2DOut_DOUT4_SET();
+    Hs2DOut_DOUT5_SET();
+    Hs2DOut_DOUT6_RESET();
+    Hs2DOut_DOUT7_RESET();
+
+    HAL_Delay(time);
+
+    Hs2DOut_DOUT4_RESET();
+    Hs2DOut_DOUT5_RESET();
+    Hs2DOut_DOUT6_SET();
+    Hs2DOut_DOUT7_SET();
+
+    HAL_Delay(time);
+}
 
 static void TestProcedures_DOUT_main()
 {
@@ -283,39 +296,9 @@ static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
 
 static void ErrorLoop()
 {
-    bool on = true;
-
     while (true)
     {
-        ChristmasTree(on);
-        on = !on;
-        HAL_Delay(250);
-    }
-}
-
-static void ChristmasTree(bool on)
-{
-    if (on)
-    {
-        Hs2DOut_DOUT0_SET();
-        Hs2DOut_DOUT1_SET();
-        Hs2DOut_DOUT2_SET();
-        Hs2DOut_DOUT3_SET();
-        Hs2DOut_DOUT4_SET();
-        Hs2DOut_DOUT5_SET();
-        Hs2DOut_DOUT6_SET();
-        Hs2DOut_DOUT7_SET();
-    }
-    else
-    {
-        Hs2DOut_DOUT0_RESET();
-        Hs2DOut_DOUT1_RESET();
-        Hs2DOut_DOUT2_RESET();
-        Hs2DOut_DOUT3_RESET();
-        Hs2DOut_DOUT4_RESET();
-        Hs2DOut_DOUT5_RESET();
-        Hs2DOut_DOUT6_RESET();
-        Hs2DOut_DOUT7_RESET();
+        ErrorVisulization();
     }
 }
 
