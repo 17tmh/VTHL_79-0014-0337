@@ -443,7 +443,7 @@ static uint8_t ubHS2Flags  = 0;
 static uint8_t ubHS2Flags2 = 0;
 static uint8_t ubDilSwitch = 0;
 
-static void    Asy232ComHandler();
+static void Asy232ComHandler();
 
 static void McycleStateMachine(uint8_t ubSignal);
 static void McycleBasicStateMachine(uint8_t ubSignal);
@@ -2107,7 +2107,7 @@ static void McycleFormStateMachine(uint8_t ubSignal)
 
 static void McycleHomeStateMachine(uint8_t ubSignal)
 {
-	UNUSED(ubSignal);
+    UNUSED(ubSignal);
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
     {
         switch (ubMcState)
@@ -2549,6 +2549,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
+        Hs2Rs232_RxReadDataRegister();
 
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
@@ -3138,5 +3139,5 @@ WarmStart:
 
 void P0047_55_main()
 {
-	local_main();
+    local_main();
 }
