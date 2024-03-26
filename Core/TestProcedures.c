@@ -3,6 +3,7 @@
 #include "Hs2DIn.h"
 #include "Hs2DipSwitsch.h"
 #include "Hs2BoostOut.h"
+#include "Hs2BoostReadyIn.h"
 #include "Hs2Rs232.h"
 #include "Hs2Adc.h"
 #include "Hs2TaskHelper.h"
@@ -10,6 +11,7 @@
 #include <assert.h>
 
 static void TestProcedures_DOUT_main();
+static void TestProcedures_BOOSTOUT_main();
 static void TestProcedures_DIN_main();
 static void TestProcedures_DIP_main();
 static void TestProcedures_RS232_main();
@@ -37,30 +39,41 @@ static void DOUT5_OnOffSequence(uint32_t time);
 static void DOUT6_OnOffSequence(uint32_t time);
 static void DOUT7_OnOffSequence(uint32_t time);
 
+static void BOOST0_OnOffSequence(uint32_t time);
+static void BOOST1_OnOffSequence(uint32_t time);
+static void BOOST2_OnOffSequence(uint32_t time);
+static void BOOST3_OnOffSequence(uint32_t time);
+
 enum
 {
     DOUT           = 0,
-    DIN            = 1,
-    DipSwitch      = 2,
-    RS232          = 3,
-    ADC_0V         = 4,
-    ADC_10V        = 5,
-    TaskHelper     = 6,
-    FanucSimulator = 7,
+    BOOSTOUT       = 1,
+    DIN            = 2,
+    DipSwitch      = 3,
+    RS232          = 4,
+    ADC_0V         = 5,
+    ADC_10V        = 6,
+    TaskHelper     = 7,
+    FanucSimulator = 8,
 };
 
 void TestProcedures_main()
 {
     Init();
 
-    uint8_t testNumber = Hs2DipSwitch_GetValueXBit(4);
+    Hs2BoostOut_DISABLE();
 
     StartVisulization();
+
+    uint8_t testNumber = Hs2DipSwitch_GetValueXBit(4);
 
     switch (testNumber)
     {
     case DOUT:
         TestProcedures_DOUT_main();
+        break;
+    case BOOSTOUT:
+        TestProcedures_BOOSTOUT_main();
         break;
     case DIN:
         TestProcedures_DIN_main();
@@ -93,14 +106,13 @@ static void Init()
 {
     Hs2DIn_Init();
     Hs2DipSwitch_Init();
+    Hs2BoostReadyIn_Init();
 
     Hs2DOut_Init();
     Hs2BoostOut_Init();
 
     Hs2Rs232_Init();
     Hs2Adc_Init();
-
-    Hs2BoostOut_DISABLE();
 }
 
 static void StartVisulization()
@@ -151,6 +163,33 @@ static void TestProcedures_DOUT_main()
         DOUT6_OnOffSequence(time);
         DOUT7_OnOffSequence(time);
     }
+}
+
+static void TestProcedures_BOOSTOUT_main()
+{
+    Hs2BoostOut_ENABLE();
+    HAL_Delay(100);
+
+    uint32_t time = 10;
+
+    while (true)
+    {
+        if (!Hs2BoostReadyIn_IsReady())
+        {
+            break;
+        }
+
+        BOOST0_OnOffSequence(time);
+        HAL_Delay(200);
+        BOOST1_OnOffSequence(time);
+        HAL_Delay(200);
+        BOOST2_OnOffSequence(time);
+        HAL_Delay(200);
+        BOOST3_OnOffSequence(time);
+        HAL_Delay(200);
+    }
+
+    ErrorLoop();
 }
 
 static void TestProcedures_DIN_main()
@@ -405,5 +444,37 @@ static void DOUT7_OnOffSequence(uint32_t time)
     Hs2DOut_DOUT7_SET();
     HAL_Delay(time);
     Hs2DOut_DOUT7_RESET();
+    HAL_Delay(time);
+}
+
+static void BOOST0_OnOffSequence(uint32_t time)
+{
+    Hs2BoostOut_BOOST0_SET();
+    HAL_Delay(time);
+    Hs2BoostOut_BOOST0_RESET();
+    HAL_Delay(time);
+}
+
+static void BOOST1_OnOffSequence(uint32_t time)
+{
+    Hs2BoostOut_BOOST1_SET();
+    HAL_Delay(time);
+    Hs2BoostOut_BOOST1_RESET();
+    HAL_Delay(time);
+}
+
+static void BOOST2_OnOffSequence(uint32_t time)
+{
+    Hs2BoostOut_BOOST2_SET();
+    HAL_Delay(time);
+    Hs2BoostOut_BOOST2_RESET();
+    HAL_Delay(time);
+}
+
+static void BOOST3_OnOffSequence(uint32_t time)
+{
+    Hs2BoostOut_BOOST3_SET();
+    HAL_Delay(time);
+    Hs2BoostOut_BOOST3_RESET();
     HAL_Delay(time);
 }
