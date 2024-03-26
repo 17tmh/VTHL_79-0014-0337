@@ -18,10 +18,18 @@ static void TestProcedures_RS232_main();
 static void TestProcedures_ADC_0V_main();
 static void TestProcedures_ADC_10V_main();
 
-static void FanucSimulator_main();
-static void REQ_SET();
-static void REQ_RESET();
-static bool ACK_GET();
+typedef enum FanucResult_tag
+{
+    Fanuc_Success,
+    Fanuc_AckNotLow,
+    Fanuc_AckNoRisingEdgeDetected,
+} FanucResult;
+
+static void        FanucSimulator_main();
+static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte);
+static void        REQ_SET();
+static void        REQ_RESET();
+static bool        ACK_GET();
 
 static void Task();
 static void TestProcedures_TaskHelper_main();
@@ -149,6 +157,11 @@ static void ErrorVisulization()
     Hs2DOut_DOUT7_SET();
 
     HAL_Delay(time);
+
+    Hs2DOut_DOUT4_RESET();
+    Hs2DOut_DOUT5_RESET();
+    Hs2DOut_DOUT6_RESET();
+    Hs2DOut_DOUT7_RESET();
 }
 
 static void ErrorLoop()
@@ -384,6 +397,8 @@ static void TestProcedures_TaskHelper_main()
     }
 }
 
+
+
 /*
  * REQ: DOUT0 of this HS2-A3 --> DIN0  of HS2 with Fanuc-Interface (DUT)
  * ACK: DIN0  of this HS2-A3 --> DOUT7 of HS2 with Fanuc-Interface (DUT)
@@ -392,64 +407,67 @@ static void FanucSimulator_main()
 {
 #define TELEGRAMSIZE 5
 
-	HAL_Delay(3000);
+    HAL_Delay(3000);
+
+    while (true)
+    {
+    	if(FanucSendTelegram(0x01, 0x00) != Fanuc_Success)
+    	{
+    		ErrorVisulization();
+    	}
+
+        HAL_Delay(50);
+    }
+}
+
+static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte)
+{
+    REQ_SET();
+    HAL_Delay(5);
+    REQ_RESET();
+
+    if (ACK_GET())
+    {
+        return Fanuc_AckNotLow;
+    }
 
     uint8_t telegram[TELEGRAMSIZE];
 
     telegram[0] = 0x00;
     telegram[1] = 0x00;
-    telegram[2] = 0x01;
-    telegram[3] = 0x00;
+    telegram[2] = HighByte;
+    telegram[3] = LowByte;
     telegram[4] = 0x0A;
 
-    while (true)
+    Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
+    Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
+
+    uint32_t start        = HAL_GetTick();
+    while (HAL_GetTick() < start + 5)
     {
-    	REQ_SET();
-        HAL_Delay(5);
-
         if (ACK_GET())
-            break;
-
-        Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
-        Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
-
-        REQ_RESET();
-
-        uint32_t start        = HAL_GetTick();
-        bool     WasSuccesful = false;
-        while (HAL_GetTick() < start + 5)
         {
-            if (ACK_GET())
-            {
-                WasSuccesful = true;
-                break;
-            }
+            return Fanuc_Success;
         }
-
-        if(!WasSuccesful)
-        	break;
-
-        HAL_Delay(50);
     }
 
-    ErrorLoop();
+    return Fanuc_AckNoRisingEdgeDetected;
 }
 
 static void REQ_SET()
 {
-	Hs2DOut_DOUT0_SET();
+    Hs2DOut_DOUT0_SET();
 }
 
 static void REQ_RESET()
 {
-	Hs2DOut_DOUT0_RESET();
+    Hs2DOut_DOUT0_RESET();
 }
 
 static bool ACK_GET()
 {
-	return Hs2DIn_DIN0_GET();
+    return Hs2DIn_DIN0_GET();
 }
-
 
 static void DOUT0_OnOffSequence(uint32_t time)
 {
