@@ -10,6 +10,19 @@
 #include "stm32g0xx_hal.h"
 #include <assert.h>
 
+enum
+{
+    DOUT           = 0,
+    BOOSTOUT       = 1,
+    DIN            = 2,
+    DipSwitch      = 3,
+    RS232          = 4,
+    ADC_0V         = 5,
+    ADC_10V        = 6,
+    TaskHelper     = 7,
+    FanucSimulator = 8,
+};
+
 typedef enum FanucResult_tag
 {
     Fanuc_Success,
@@ -28,20 +41,7 @@ static void TestProcedures_DIP_main();
 static void TestProcedures_RS232_main();
 static void TestProcedures_ADC_0V_main();
 static void TestProcedures_ADC_10V_main();
-
-static bool ReceivedByteISentMyself(uint8_t data);
-
-static bool AdcValuesAreGreaterThanThreshold(uint32_t threshold);
-static bool AdcValuesAreLessThanThreshold(uint32_t threshold);
-
-static void Task();
 static void TestProcedures_TaskHelper_main();
-
-static void        FanucSimulator_main();
-static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte);
-static void        REQ_SET();
-static void        REQ_RESET();
-static bool        ACK_GET();
 
 static void DOUT0_OnOffSequence(uint32_t time);
 static void DOUT1_OnOffSequence(uint32_t time);
@@ -57,18 +57,18 @@ static void BOOST1_OnOffSequence(uint32_t time);
 static void BOOST2_OnOffSequence(uint32_t time);
 static void BOOST3_OnOffSequence(uint32_t time);
 
-enum
-{
-    DOUT           = 0,
-    BOOSTOUT       = 1,
-    DIN            = 2,
-    DipSwitch      = 3,
-    RS232          = 4,
-    ADC_0V         = 5,
-    ADC_10V        = 6,
-    TaskHelper     = 7,
-    FanucSimulator = 8,
-};
+static bool ReceivedByteISentMyself(uint8_t data);
+
+static bool AdcValuesAreGreaterThanThreshold(uint32_t threshold);
+static bool AdcValuesAreLessThanThreshold(uint32_t threshold);
+
+static void Task();
+
+static void        FanucSimulator_main();
+static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte);
+static void        REQ_SET();
+static void        REQ_RESET();
+static bool        ACK_GET();
 
 void TestProcedures_main()
 {
@@ -425,8 +425,11 @@ static void TestProcedures_TaskHelper_main()
 }
 
 /*
- * REQ: DOUT0 of this HS2-A3 --> DIN0  of HS2-Ax with Fanuc-Interface (DUT)
- * ACK: DIN0  of this HS2-A3 --> DOUT7 of HS2-Ax with Fanuc-Interface (DUT)
+ * Fanuc protocol documentation: 79-0000-0007-14-MAN10GB.pdf
+ *
+ * RS232: TX of this HS2-A3    --> RX    of HS2-Ax with Fanuc-Interface (DUT)
+ * REQ:   DOUT0 of this HS2-A3 --> DIN0  of HS2-Ax with Fanuc-Interface (DUT)
+ * ACK:   DIN0  of this HS2-A3 --> DOUT7 of HS2-Ax with Fanuc-Interface (DUT)
  */
 static void FanucSimulator_main()
 {
