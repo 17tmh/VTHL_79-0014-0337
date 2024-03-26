@@ -228,7 +228,7 @@ static void TestProcedures_RS232_main()
         if (Hs2Rs232_RxReadDataRegister() != data)
             break;
 
-        Hs2_DOUT0_TOGGLE();
+        Hs2DOut_DOUT0_TOGGLE();
         HAL_Delay(20);
     }
 
@@ -274,7 +274,7 @@ static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
                 break;
         }
 
-        Hs2_DOUT0_TOGGLE();
+        Hs2DOut_DOUT0_TOGGLE();
         HAL_Delay(20);
     }
 
@@ -327,7 +327,7 @@ static void Task()
     if (counter == 500) // 500*0.2ms = 100ms
     {
         counter = 0;
-        Hs2_DOUT0_TOGGLE();
+        Hs2DOut_DOUT0_TOGGLE();
     }
 }
 
@@ -342,16 +342,16 @@ static void TestProcedures_TaskHelper_main()
     Hs2TaskHelper_DeInit();
     assert(!Hs2TaskHelper_IsInitialized());
     assert(!Hs2TaskHelper_IsRunning());
-    Hs2_DOUT2_TOGGLE();
+    Hs2DOut_DOUT2_TOGGLE();
     HAL_Delay(2000);
 
-    Hs2_DOUT2_TOGGLE();
+    Hs2DOut_DOUT2_TOGGLE();
     Hs2TaskHelper_Init();
     Hs2TaskHelper_Start(Task);
 
     while (true)
     {
-        Hs2_DOUT1_TOGGLE();
+        Hs2DOut_DOUT1_TOGGLE();
         HAL_Delay(1000);
     }
 }
@@ -364,63 +364,63 @@ static void FanucSimulator_main()
 static void Toggle_DOUT0_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT0_TOGGLE();
+    Hs2DOut_DOUT0_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT0_TOGGLE();
+    Hs2DOut_DOUT0_TOGGLE();
 }
 
 static void Toggle_DOUT1_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT1_TOGGLE();
+    Hs2DOut_DOUT1_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT1_TOGGLE();
+    Hs2DOut_DOUT1_TOGGLE();
 }
 
 static void Toggle_DOUT2_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT2_TOGGLE();
+    Hs2DOut_DOUT2_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT2_TOGGLE();
+    Hs2DOut_DOUT2_TOGGLE();
 }
 
 static void Toggle_DOUT3_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT3_TOGGLE();
+    Hs2DOut_DOUT3_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT3_TOGGLE();
+    Hs2DOut_DOUT3_TOGGLE();
 }
 
 static void Toggle_DOUT4_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT4_TOGGLE();
+    Hs2DOut_DOUT4_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT4_TOGGLE();
+    Hs2DOut_DOUT4_TOGGLE();
 }
 
 static void Toggle_DOUT5_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT5_TOGGLE();
+    Hs2DOut_DOUT5_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT5_TOGGLE();
+    Hs2DOut_DOUT5_TOGGLE();
 }
 
 static void Toggle_DOUT6_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT6_TOGGLE();
+    Hs2DOut_DOUT6_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT6_TOGGLE();
+    Hs2DOut_DOUT6_TOGGLE();
 }
 
 static void Toggle_DOUT7_OnOff(uint32_t time)
 {
     HAL_Delay(time);
-    Hs2_DOUT7_TOGGLE();
+    Hs2DOut_DOUT7_TOGGLE();
     HAL_Delay(time);
-    Hs2_DOUT7_TOGGLE();
+    Hs2DOut_DOUT7_TOGGLE();
 }
