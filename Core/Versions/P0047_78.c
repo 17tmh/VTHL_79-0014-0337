@@ -463,14 +463,14 @@ static void McycleJogStateMachine(uint8_t ubSignal);
 #define HS2_CMD_JOG_ON    10
 #define HS2_CMD_JOG_OFF   11
 
-uint8_t  ubComBuffer[5];
-uint8_t  ubComCtrl;
-uint8_t  ubTimer0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
+static uint8_t  ubComBuffer[5];
+static uint8_t  ubComCtrl;
+static uint8_t  ubTimer0;
+static uint8_t  ubTimer1;
+static uint16_t uwTimer2;
+static uint16_t uwTimer3;
+static uint16_t ubTimer1msPrescale;
+static uint8_t  ubTimerFlag;
 
 typedef struct __packed ObjDir_t_tag
 {
@@ -506,18 +506,18 @@ typedef struct __packed ObjDir_t_tag
 
 static ObjDir_t objDir;
 
-uint8_t  ubDIN0_OLD;
-uint8_t  ubHS2Flags;
-uint8_t  ubHS2Flags2 = 0;
-uint8_t  ubDilSwitch;
-uint16_t uwRS232Data;
-uint16_t uwRS232Checksum;
-uint8_t  ubHs2MsgHandlerUbState;
-uint8_t  ubHomeCounter;
-uint8_t  ubMcCycle;
-uint8_t  ubMcState;
-uint8_t  ubHS2MsgHandlerState;
-uint8_t  ubMsgCounter;
+static uint8_t  ubDIN0_OLD;
+static uint8_t  ubHS2Flags;
+static uint8_t  ubHS2Flags2 = 0;
+static uint8_t  ubDilSwitch;
+static uint16_t uwRS232Data;
+static uint16_t uwRS232Checksum;
+static uint8_t  ubHs2MsgHandlerUbState;
+static uint8_t  ubHomeCounter;
+static uint8_t  ubMcCycle;
+static uint8_t  ubMcState;
+static uint8_t  ubHS2MsgHandlerState;
+static uint8_t  ubMsgCounter;
 
 static uint8_t Asy232Init(uint8_t ubBaudrate);
 static void    Asy232ComHandler();
