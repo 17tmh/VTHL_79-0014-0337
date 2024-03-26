@@ -65,7 +65,7 @@ static bool AdcValuesAreLessThanThreshold(uint32_t threshold);
 static void Task();
 
 static void        FanucSimulator_main();
-static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte);
+static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte, bool MakeError);
 static void        REQ_SET();
 static void        REQ_RESET();
 static bool        ACK_GET();
@@ -439,7 +439,8 @@ static void FanucSimulator_main()
 
     while (true)
     {
-        if (FanucSendTelegram(0x01, 0x00) != Fanuc_Success)
+        bool MakeError = Hs2DIn_DIN1_GET();
+        if (FanucSendTelegram(0x01, 0x00, MakeError) != Fanuc_Success)
         {
             ErrorVisulization();
         }
@@ -448,7 +449,7 @@ static void FanucSimulator_main()
     }
 }
 
-static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte)
+static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte, bool MakeError)
 {
     REQ_SET();
     HAL_Delay(5);
@@ -468,6 +469,10 @@ static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte)
     telegram[4] = 0x0A;
 
     Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
+    if (MakeError)
+    {
+        telegram[3]++;
+    }
     Hs2Rs232_TransmitData(telegram, TELEGRAMSIZE);
 
     uint32_t start = HAL_GetTick();
