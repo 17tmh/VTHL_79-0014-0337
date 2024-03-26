@@ -10,6 +10,13 @@
 #include "stm32g0xx_hal.h"
 #include <assert.h>
 
+typedef enum FanucResult_tag
+{
+    Fanuc_Success,
+    Fanuc_AckNotLow,
+    Fanuc_AckNoRisingEdgeDetected,
+} FanucResult;
+
 static void TestProcedures_DOUT_main();
 static void TestProcedures_BOOSTOUT_main();
 static void TestProcedures_DIN_main();
@@ -18,12 +25,10 @@ static void TestProcedures_RS232_main();
 static void TestProcedures_ADC_0V_main();
 static void TestProcedures_ADC_10V_main();
 
-typedef enum FanucResult_tag
-{
-    Fanuc_Success,
-    Fanuc_AckNotLow,
-    Fanuc_AckNoRisingEdgeDetected,
-} FanucResult;
+static bool AdcValuesAreGreaterThanThreshold(uint32_t threshold);
+static bool AdcValuesAreLessThanThreshold(uint32_t threshold);
+
+static bool ReceivedByteISentMyself(uint8_t data);
 
 static void        FanucSimulator_main();
 static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte);
@@ -35,7 +40,6 @@ static void Task();
 static void TestProcedures_TaskHelper_main();
 
 static void ErrorLoop();
-static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold);
 
 static void Init();
 static void StartVisulization();
@@ -285,80 +289,108 @@ static void TestProcedures_RS232_main()
 
     while (true)
     {
-        if (Hs2Rs232_TxHasByteToSend())
-            break;
-
-        Hs2Rs232_TxWriteDataRegister(data);
-
-        HAL_Delay(2);
-
-        if (!Hs2Rs232_TxIsCompleted())
-            break;
-
-        HAL_Delay(2);
-
-        if (Hs2Rs232_RxGotOverrun())
-            break;
-
-        if (!Hs2Rs232_RxHasByteToRead())
-            break;
-
-        if (Hs2Rs232_RxReadDataRegister() != data)
-            break;
+        if (!ReceivedByteISentMyself(data))
+        {
+            ErrorVisulization();
+        }
+        else
+        {
+            Hs2DOut_DOUT4_TOGGLE();
+        }
 
         data++;
-
-        Hs2DOut_DOUT4_TOGGLE();
         HAL_Delay(20);
     }
+}
 
-    ErrorLoop();
+static bool ReceivedByteISentMyself(uint8_t data)
+{
+    if (Hs2Rs232_TxHasByteToSend())
+        return false;
+
+    Hs2Rs232_TxWriteDataRegister(data);
+
+    HAL_Delay(2);
+
+    if (!Hs2Rs232_TxIsCompleted())
+        return false;
+
+    HAL_Delay(2);
+
+    if (Hs2Rs232_RxGotOverrun())
+        return false;
+
+    if (!Hs2Rs232_RxHasByteToRead())
+        return false;
+
+    if (Hs2Rs232_RxReadDataRegister() != data)
+        return false;
+
+    return true;
 }
 
 // Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 0V (X3-1) for this test!
 static void TestProcedures_ADC_0V_main()
-{
-    TestProcedures_ADC_main(true, 50);
-}
-
-// Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 10V (X3-3) for this test!
-static void TestProcedures_ADC_10V_main()
-{
-    TestProcedures_ADC_main(false, 4050);
-}
-
-static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
 {
     HAL_Delay(500); // Wait until the voltage is reached.
 
     while (true)
     {
         Hs2Adc_Update();
-
-        if (errorWhenIsGreater)
+        if (AdcValuesAreGreaterThanThreshold(50))
         {
-            if (Hs2Adc_GetAin0() > threshold)
-                break;
-            if (Hs2Adc_GetAin1() > threshold)
-                break;
-            if (Hs2Adc_GetAin2() > threshold)
-                break;
+            ErrorVisulization();
         }
         else
         {
-            if (Hs2Adc_GetAin0() < threshold)
-                break;
-            if (Hs2Adc_GetAin1() < threshold)
-                break;
-            if (Hs2Adc_GetAin2() < threshold)
-                break;
+            Hs2DOut_DOUT4_TOGGLE();
         }
 
-        Hs2DOut_DOUT4_TOGGLE();
         HAL_Delay(20);
     }
+}
 
-    ErrorLoop();
+// Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 10V (X3-3) for this test!
+static void TestProcedures_ADC_10V_main()
+{
+    HAL_Delay(500); // Wait until the voltage is reached.
+
+    while (true)
+    {
+        Hs2Adc_Update();
+        if (AdcValuesAreLessThanThreshold(4050))
+        {
+            ErrorVisulization();
+        }
+        else
+        {
+            Hs2DOut_DOUT4_TOGGLE();
+        }
+
+        HAL_Delay(20);
+    }
+}
+
+static bool AdcValuesAreGreaterThanThreshold(uint32_t threshold)
+{
+    if (Hs2Adc_GetAin0() <= threshold)
+        return false;
+    if (Hs2Adc_GetAin1() <= threshold)
+        return false;
+    if (Hs2Adc_GetAin2() <= threshold)
+        return false;
+    return true;
+}
+
+static bool AdcValuesAreLessThanThreshold(uint32_t threshold)
+{
+    if (Hs2Adc_GetAin0() >= threshold)
+        return false;
+    if (Hs2Adc_GetAin1() >= threshold)
+        return false;
+    if (Hs2Adc_GetAin2() >= threshold)
+        return false;
+    return true;
 }
 
 static void Task()
