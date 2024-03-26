@@ -673,6 +673,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
+        Hs2Rs232_RxReadDataRegister();
         
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
@@ -781,6 +782,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
+        Hs2Rs232_RxReadDataRegister();
         
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
@@ -898,6 +900,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
+        Hs2Rs232_RxReadDataRegister();
         
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
