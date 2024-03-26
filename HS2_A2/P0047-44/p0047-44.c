@@ -659,17 +659,6 @@ void timer0_isr()
     }
 }
 
-/*********************************************************************
- *
- * Modul    : Init.C
- * Autor    : Daniel Haiber, H+L hydraulic, D71277 Rutesheim
- * Inhalt   : Routiene zur Prozessor Initialisierung
- *
- * Datum    : 02.07.02/Hai (in Arbeit)
- *            Version für PIC16F874
- *
- *********************************************************************
- */
 static void InitCpu()
 {
     output_d(0x08);
@@ -688,18 +677,6 @@ static void InitCpu()
     enable_interrupts(GLOBAL);
     enable_interrupts(INT_TIMER0);
 }
-
-/*********************************************************************
- *
- * Modul    : HS2.C
- * Autor    : Bert Brahmer, H+L hydraulic, D71277 Rutesheim
- * Inhalt   : Hauptmodul für HS2
- *
- * Datum    : 26.02.02/Bra (in Arbeit)
- *            Programmgerüst.
- *
- *********************************************************************
- */
 
 static void Hs2InitVariables()
 {
@@ -2432,18 +2409,6 @@ static void McycleJogStateMachine(uint8_t ubSignal)
     }
     return;
 }
-
-/*********************************************************************
- *
- * Modul    : selftest.C
- * Autor    : Daniel Haiber, H+L hydraulic, D71277 Rutesheim
- * Inhalt   : Routienen für Selbsttest HS2
- *
- * Datum    : 24.10.02/Hai
- *
- *
- *********************************************************************
- */
 
 static void Selftest()
 {
