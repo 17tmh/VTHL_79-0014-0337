@@ -363,64 +363,64 @@ static void FanucSimulator_main()
 
 static void Toggle_DOUT0_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT0_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT0_TOGGLE();
+	Hs2DOut_DOUT0_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT0_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT1_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT1_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT1_TOGGLE();
+	Hs2DOut_DOUT1_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT1_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT2_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT2_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT2_TOGGLE();
+	Hs2DOut_DOUT2_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT2_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT3_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT3_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT3_TOGGLE();
+	Hs2DOut_DOUT3_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT3_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT4_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT4_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT4_TOGGLE();
+	Hs2DOut_DOUT4_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT4_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT5_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT5_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT5_TOGGLE();
+	Hs2DOut_DOUT5_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT5_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT6_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT6_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT6_TOGGLE();
+	Hs2DOut_DOUT6_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT6_RESET();
+	HAL_Delay(time);
 }
 
 static void Toggle_DOUT7_OnOff(uint32_t time)
 {
-    HAL_Delay(time);
-    Hs2DOut_DOUT7_TOGGLE();
-    HAL_Delay(time);
-    Hs2DOut_DOUT7_TOGGLE();
+	Hs2DOut_DOUT7_SET();
+	HAL_Delay(time);
+	Hs2DOut_DOUT7_RESET();
+	HAL_Delay(time);
 }
