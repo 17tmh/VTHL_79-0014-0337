@@ -29,14 +29,14 @@ static void Init();
 static void StartVisulization();
 // static void ErrorVisulization();
 
-static void Toggle_DOUT0_OnOff(uint32_t time);
-static void Toggle_DOUT1_OnOff(uint32_t time);
-static void Toggle_DOUT2_OnOff(uint32_t time);
-static void Toggle_DOUT3_OnOff(uint32_t time);
-static void Toggle_DOUT4_OnOff(uint32_t time);
-static void Toggle_DOUT5_OnOff(uint32_t time);
-static void Toggle_DOUT6_OnOff(uint32_t time);
-static void Toggle_DOUT7_OnOff(uint32_t time);
+static void DOUT0_OnOffSequence(uint32_t time);
+static void DOUT1_OnOffSequence(uint32_t time);
+static void DOUT2_OnOffSequence(uint32_t time);
+static void DOUT3_OnOffSequence(uint32_t time);
+static void DOUT4_OnOffSequence(uint32_t time);
+static void DOUT5_OnOffSequence(uint32_t time);
+static void DOUT6_OnOffSequence(uint32_t time);
+static void DOUT7_OnOffSequence(uint32_t time);
 
 enum
 {
@@ -111,10 +111,10 @@ static void StartVisulization()
 
     for (uint32_t i = 0; i < NumberOfBlinks; i++)
     {
-        Toggle_DOUT4_OnOff(time);
-        Toggle_DOUT5_OnOff(time);
-        Toggle_DOUT6_OnOff(time);
-        Toggle_DOUT7_OnOff(time);
+        DOUT4_OnOffSequence(time);
+        DOUT5_OnOffSequence(time);
+        DOUT6_OnOffSequence(time);
+        DOUT7_OnOffSequence(time);
     }
 }
 
@@ -129,14 +129,14 @@ static void TestProcedures_DOUT_main()
 
     while (true)
     {
-        Toggle_DOUT0_OnOff(time);
-        Toggle_DOUT1_OnOff(time);
-        Toggle_DOUT2_OnOff(time);
-        Toggle_DOUT3_OnOff(time);
-        Toggle_DOUT4_OnOff(time);
-        Toggle_DOUT5_OnOff(time);
-        Toggle_DOUT6_OnOff(time);
-        Toggle_DOUT7_OnOff(time);
+        DOUT0_OnOffSequence(time);
+        DOUT1_OnOffSequence(time);
+        DOUT2_OnOffSequence(time);
+        DOUT3_OnOffSequence(time);
+        DOUT4_OnOffSequence(time);
+        DOUT5_OnOffSequence(time);
+        DOUT6_OnOffSequence(time);
+        DOUT7_OnOffSequence(time);
     }
 }
 
@@ -361,66 +361,66 @@ static void FanucSimulator_main()
     assert(0);
 }
 
-static void Toggle_DOUT0_OnOff(uint32_t time)
+static void DOUT0_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT0_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT0_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT0_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT0_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT1_OnOff(uint32_t time)
+static void DOUT1_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT1_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT1_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT1_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT1_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT2_OnOff(uint32_t time)
+static void DOUT2_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT2_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT2_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT2_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT2_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT3_OnOff(uint32_t time)
+static void DOUT3_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT3_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT3_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT3_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT3_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT4_OnOff(uint32_t time)
+static void DOUT4_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT4_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT4_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT4_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT4_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT5_OnOff(uint32_t time)
+static void DOUT5_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT5_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT5_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT5_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT5_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT6_OnOff(uint32_t time)
+static void DOUT6_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT6_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT6_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT6_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT6_RESET();
+    HAL_Delay(time);
 }
 
-static void Toggle_DOUT7_OnOff(uint32_t time)
+static void DOUT7_OnOffSequence(uint32_t time)
 {
-	Hs2DOut_DOUT7_SET();
-	HAL_Delay(time);
-	Hs2DOut_DOUT7_RESET();
-	HAL_Delay(time);
+    Hs2DOut_DOUT7_SET();
+    HAL_Delay(time);
+    Hs2DOut_DOUT7_RESET();
+    HAL_Delay(time);
 }
