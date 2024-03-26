@@ -148,6 +148,14 @@ static void ErrorVisulization()
     HAL_Delay(time);
 }
 
+static void ErrorLoop()
+{
+    while (true)
+    {
+        ErrorVisulization();
+    }
+}
+
 static void TestProcedures_DOUT_main()
 {
     uint32_t time = 200;
@@ -254,10 +262,12 @@ static void TestProcedures_DIP_main()
     }
 }
 
-// Connect RX with TX via a simple cable for this test!
+// Connect TX (X3-7) with RX (X3-8) via a simple cable for this test!
 static void TestProcedures_RS232_main()
 {
-    for (uint8_t data = 0;; data++)
+    uint8_t data = 0;
+
+    while (true)
     {
         if (Hs2Rs232_TxHasByteToSend())
             break;
@@ -280,20 +290,22 @@ static void TestProcedures_RS232_main()
         if (Hs2Rs232_RxReadDataRegister() != data)
             break;
 
-        Hs2DOut_DOUT0_TOGGLE();
+        data++;
+
+        Hs2DOut_DOUT4_TOGGLE();
         HAL_Delay(20);
     }
 
     ErrorLoop();
 }
 
-// Connect AIN0, AIN1, AIN2 with 0V for this test!
+// Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 0V (X3-1) for this test!
 static void TestProcedures_ADC_0V_main()
 {
     TestProcedures_ADC_main(true, 50);
 }
 
-// Connect AIN0, AIN1, AIN2 with 10V for this test!
+// Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 10V (X3-3) for this test!
 static void TestProcedures_ADC_10V_main()
 {
     TestProcedures_ADC_main(false, 4050);
@@ -326,19 +338,11 @@ static void TestProcedures_ADC_main(bool errorWhenIsGreater, uint32_t threshold)
                 break;
         }
 
-        Hs2DOut_DOUT0_TOGGLE();
+        Hs2DOut_DOUT4_TOGGLE();
         HAL_Delay(20);
     }
 
     ErrorLoop();
-}
-
-static void ErrorLoop()
-{
-    while (true)
-    {
-        ErrorVisulization();
-    }
 }
 
 static void Task()
@@ -349,7 +353,7 @@ static void Task()
     if (counter == 500) // 500*0.2ms = 100ms
     {
         counter = 0;
-        Hs2DOut_DOUT0_TOGGLE();
+        Hs2DOut_DOUT4_TOGGLE();
     }
 }
 
@@ -364,17 +368,16 @@ static void TestProcedures_TaskHelper_main()
     Hs2TaskHelper_DeInit();
     assert(!Hs2TaskHelper_IsInitialized());
     assert(!Hs2TaskHelper_IsRunning());
-    Hs2DOut_DOUT2_TOGGLE();
+    Hs2DOut_DOUT5_TOGGLE();
     HAL_Delay(2000);
 
-    Hs2DOut_DOUT2_TOGGLE();
     Hs2TaskHelper_Init();
     Hs2TaskHelper_Start(Task);
 
     while (true)
     {
-        Hs2DOut_DOUT1_TOGGLE();
-        HAL_Delay(1000);
+        Hs2DOut_DOUT5_TOGGLE();
+        HAL_Delay(500);
     }
 }
 
