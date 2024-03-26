@@ -458,7 +458,7 @@ static uint8_t ubHS2Flags2 = 0;
 static uint8_t ubMcCycle;
 static uint8_t ubMcState;
 
-static void    Asy232ComHandler();
+static void Asy232ComHandler();
 
 static void InitCpu();
 
@@ -499,6 +499,7 @@ static void Asy232ComHandler()
     if (Hs2Rs232_RxGotOverrun())
     {
         Hs2Rs232_RxClearOverrun();
+        Hs2Rs232_RxReadDataRegister();
 
         mASY232_CLR_INDEX_COM;
         mASY232_SET_ERR_COM_FLAG;
@@ -2021,7 +2022,7 @@ static void McycleFormStateMachine(uint8_t ubSignal)
 
 static void McycleHomeStateMachine(uint8_t ubSignal)
 {
-	UNUSED(ubSignal);
+    UNUSED(ubSignal);
     switch (ubMcState)
     {
     case MC_CYCLE_HOME_START:
