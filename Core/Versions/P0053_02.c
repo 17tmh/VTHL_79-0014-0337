@@ -706,8 +706,8 @@ static uint8_t SelftestDout67Ana0()
     Hs2DOut_DOUT7_RESET();
     uwParm_RAMPOS = 0;
     uwTimer3      = 50;
-    mTIMER_SET_TMR0RUN;
-    while (mTIMER_GET_TMR0RUN)
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
     {
         Hs2ReadAIN0();
     }
