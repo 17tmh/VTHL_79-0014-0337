@@ -695,10 +695,15 @@ static uint8_t SelftestDout235()
     return 0;
 }
 
-#define TEST1_UPPER 2100
-#define TEST1_LOWER 1900
+#define ADC_MIN 0
+#define ADC_MAX (1024 * 4)
 
-#define TEST2_LOWER 3750
+#define TEST_TOLERANCE 100
+
+#define TEST1_LIMIT_UPPER (((ADC_MAX - ADC_MIN) / 2) + TEST_TOLERANCE)
+#define TEST1_LIMIT_LOWER (((ADC_MAX - ADC_MIN) / 2) - TEST_TOLERANCE)
+
+#define TEST2_LIMIT_LOWER (ADC_MAX - TEST_TOLERANCE)
 
 static uint8_t SelftestDout67Ana0()
 {
@@ -711,7 +716,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if ((uwParm_RAMPOS > TEST1_UPPER) || (uwParm_RAMPOS < TEST1_LOWER))
+    if ((uwParm_RAMPOS > TEST1_LIMIT_UPPER) || (uwParm_RAMPOS < TEST1_LIMIT_LOWER))
     {
         return 1;
     }
@@ -723,7 +728,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if (uwParm_RAMPOS < TEST2_LOWER)
+    if (uwParm_RAMPOS < TEST2_LIMIT_LOWER)
     {
         Hs2DOut_DOUT6_RESET();
         return 1;
@@ -736,7 +741,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if ((uwParm_RAMPOS > TEST1_UPPER) || (uwParm_RAMPOS < TEST1_LOWER))
+    if ((uwParm_RAMPOS > TEST1_LIMIT_UPPER) || (uwParm_RAMPOS < TEST1_LIMIT_LOWER))
     {
         return 1;
     }
@@ -748,7 +753,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if (uwParm_RAMPOS < TEST2_LOWER)
+    if (uwParm_RAMPOS < TEST2_LIMIT_LOWER)
     {
         Hs2DOut_DOUT7_RESET();
         return 1;
@@ -761,7 +766,7 @@ static uint8_t SelftestDout67Ana0()
     {
         Hs2ReadAIN0();
     }
-    if ((uwParm_RAMPOS > TEST1_UPPER) || (uwParm_RAMPOS < TEST1_LOWER))
+    if ((uwParm_RAMPOS > TEST1_LIMIT_UPPER) || (uwParm_RAMPOS < TEST1_LIMIT_LOWER))
     {
         return 1;
     }
