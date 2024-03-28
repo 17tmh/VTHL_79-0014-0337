@@ -392,8 +392,6 @@ static void Selftest()
         Hs2ReadDINs();
         switch (ubDilSwitch)
         {
-        case 0:
-            break;
         case 1:
             ExecuteTest(SelftestBoost01);
             break;
