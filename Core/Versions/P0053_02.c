@@ -178,6 +178,10 @@ static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
 
+static void SuccessSignal();
+static void ErrorSignal();
+static bool ExecuteTest(uint8_t (*test)());
+
 static void timer0_isr()
 {
     if (mTIMER_GET_TMR0RUN)
@@ -364,21 +368,23 @@ static void Selftest()
     {
         if (mHS2_GET_HS2_FULL)
         {
-            if (SelftestDout67Ana0())
+            if (!ExecuteTest(SelftestDout67Ana0))
                 break;
-            if (SelftestComRS232())
+
+            if (!ExecuteTest(SelftestComRS232))
                 break;
         }
 
-        if (SelftestBoost01())
-            break;
-        if (SelftestDout014())
+        if (!ExecuteTest(SelftestBoost01))
             break;
 
-        if (SelftestBoost23())
+        if (!ExecuteTest(SelftestDout014))
             break;
 
-        if (SelftestDout235())
+        if (!ExecuteTest(SelftestBoost23))
+            break;
+
+        if (!ExecuteTest(SelftestDout235))
             break;
     }
     while (1)
@@ -389,73 +395,45 @@ static void Selftest()
         case 0:
             break;
         case 1:
-            if (SelftestBoost01())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
+            ExecuteTest(SelftestBoost01);
             break;
         case 2:
-            if (SelftestDout014())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
+            ExecuteTest(SelftestDout014);
             break;
-
         case 3:
-            if (SelftestBoost23())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
-
+            ExecuteTest(SelftestBoost23);
             break;
         case 4:
-            if (SelftestDout235())
-            {
-                uwTimer3 = 1000;
-                mTIMER_SET_TMR3RUN;
-                while (mTIMER_GET_TMR3RUN)
-                    ;
-            }
+            ExecuteTest(SelftestDout235);
             break;
-
         case 5:
             if (mHS2_GET_HS2_FULL)
             {
-                if (SelftestDout67Ana0())
-                {
-                    uwTimer3 = 1000;
-                    mTIMER_SET_TMR3RUN;
-                    while (mTIMER_GET_TMR3RUN)
-                        ;
-                }
+                ExecuteTest(SelftestDout67Ana0);
             }
             break;
         case 6:
             if (mHS2_GET_HS2_FULL)
             {
-                if (SelftestComRS232())
-                {
-                    uwTimer3 = 1000;
-                    mTIMER_SET_TMR3RUN;
-                    while (mTIMER_GET_TMR3RUN)
-                        ;
-                }
+                ExecuteTest(SelftestComRS232);
             }
             break;
-
         default:
             break;
         }
     }
+}
+
+static bool ExecuteTest(uint8_t (*test)())
+{
+    if (test() != 0)
+    {
+        ErrorSignal();
+        return false;
+    }
+
+    SuccessSignal();
+    return true;
 }
 
 static uint8_t SelftestBoost01()
@@ -829,6 +807,26 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     return 0;
 }
 
+static void SuccessSignal()
+{
+    Hs2DOut_DOUT6_SET();
+    Hs2DOut_DOUT7_SET();
+    HAL_Delay(50);
+    Hs2DOut_DOUT6_RESET();
+    Hs2DOut_DOUT7_RESET();
+    HAL_Delay(50);
+}
+
+static void ErrorSignal()
+{
+    Hs2DOut_DOUT6_SET();
+    Hs2DOut_DOUT7_SET();
+    HAL_Delay(500);
+    Hs2DOut_DOUT6_RESET();
+    Hs2DOut_DOUT7_RESET();
+    HAL_Delay(500);
+}
+
 static void Task()
 {
     timer0_isr();
@@ -859,6 +857,11 @@ static void local_main()
     Hs2InitVariables();
     Hs2ReadDINs();
     Hs2InitParameters();
+
+    for (uint32_t i = 0; i < 3; i++)
+    {
+        SuccessSignal();
+    }
 
     if (ubDilSwitch == 0x0F)
     {
