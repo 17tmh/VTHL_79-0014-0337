@@ -187,6 +187,18 @@ static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
 
+static void BlinkDOUT6_Slow();
+static void BlinkDOUT6_Fast();
+static void BlinkDOUT7();
+
+static void Rs232InitTx();
+static void Rs232Write(uint16_t input);
+static void transform(uint16_t input, uint8_t* output);
+
+static uint16_t counter0;
+static uint16_t counter1;
+static uint16_t counter2;
+
 #int_timer0
 void timer0_isr()
 {
@@ -365,6 +377,7 @@ static void Hs2ReadAIN0()
 
     if (!adgo)
     {
+        counter1++;
         uwBuf[3] = uwBuf[2];
         uwBuf[2] = uwBuf[1];
         uwBuf[1] = uwBuf[0];
@@ -372,6 +385,10 @@ static void Hs2ReadAIN0()
         uwBuf[0] += (uint16_t)ADRESL;
         adgo = 1;
         uwParm_RAMPOS = uwBuf[0] + uwBuf[1] + uwBuf[2] + uwBuf[3];
+    }
+    else
+    {
+        counter2++;
     }
 }
 
@@ -714,19 +731,43 @@ static uint8_t SelftestDout235()
 
 static uint8_t SelftestDout67Ana0()
 {
+    counter0 = 0;
+    counter1 = 0;
+    counter2 = 0;
+
     DOUT6_TMP = 0;
     DOUT7_TMP = 0;
     uwParm_RAMPOS = 0;
     uwTimer3 = 50;
-    mTIMER_SET_TMR0RUN;
-    while (mTIMER_GET_TMR0RUN)
+    mTIMER_SET_TMR3RUN;
+    while (mTIMER_GET_TMR3RUN)
     {
+        counter0++;
         Hs2ReadAIN0();
     }
+
+    Rs232Write(counter0);
+    Rs232Write(counter1);
+    Rs232Write(counter2);
+    Rs232Write(uwParm_RAMPOS);
+
     if ((uwParm_RAMPOS > 2100) || (uwParm_RAMPOS < 1900))
     {
+        while (1)
+        {
+            BlinkDOUT6_Slow();
+        }
+
         return 1;
     }
+    else
+    {
+        while (1)
+        {
+            BlinkDOUT6_Fast();
+        }
+    }
+
     DOUT6_TMP = 1;
     uwParm_RAMPOS = 0;
     uwTimer3 = 50;
@@ -876,11 +917,23 @@ static void InitCpu()
 void main()
 {
     uint8_t ubSignal;
+    uint8_t i;
 
     InitCpu();
     Hs2InitVariables();
     Hs2ReadDINs();
     Hs2InitParameters();
+
+    for (i = 0; i < 2; i = i + 1)
+    {
+        DOUT2_TMP = 1;
+        DELAY_MS(100);
+        DOUT2_TMP = 0;
+        DELAY_MS(100);
+    }
+
+    Rs232InitTx();
+    Rs232Write(0xFFFF);
 
     if (ubDilSwitch == 0x0F)
     {
@@ -891,4 +944,97 @@ void main()
     {
         Selftest();
     }
+}
+
+static void BlinkDOUT6_Slow()
+{
+    DOUT6_TMP = 1;
+    DELAY_MS(250);
+    DOUT6_TMP = 0;
+    DELAY_MS(250);
+}
+
+static void BlinkDOUT6_Fast()
+{
+    DOUT6_TMP = 1;
+    DELAY_MS(50);
+    DOUT6_TMP = 0;
+    DELAY_MS(50);
+}
+
+static void BlinkDOUT7()
+{
+    DOUT7_TMP = 1;
+    DELAY_MS(250);
+    DOUT7_TMP = 0;
+    DELAY_MS(250);
+}
+
+static void Rs232InitTx()
+{
+    uint8_t data;
+    data = 'v';
+
+    RCSTA = 0x90; // 1001 0000
+    trisc6 = 0;
+    trisc7 = 1;
+
+    // TRANSMIT STATUS AND CONTROL REGISTER
+    TXSTA = 0x22; // 0010 0010
+
+    SPBRG = 0x20; // 9600 Baud
+}
+
+static void Rs232Write(uint16_t input)
+{
+    uint8_t output[6]; // Room for 6 characters + null terminator
+    uint8_t i;
+
+    transform(input, output);
+
+    for (i = 0; i < 7; i = i + 1)
+    {
+        while (TRMT == 0)
+        {
+            ;
+        }
+        TXREG = output[i];
+    }
+}
+
+static void transform(uint16_t input, uint8_t* output)
+{
+    uint8_t digit1;
+    uint8_t digit2;
+    uint8_t digit3;
+    uint8_t digit4;
+    uint8_t digit5;
+
+    if (input == 0xFFFF)
+    {
+        // Error handling: Input is max value
+        output[0] = 'E';
+        output[1] = 'R';
+        output[2] = 'R';
+        output[3] = ' ';
+        output[4] = ' ';
+        output[5] = '\n';
+        return;
+    }
+
+    // Extracting individual digits
+    digit1 = input / 10000;
+    digit2 = (input / 1000) % 10;
+    digit3 = (input / 100) % 10;
+    digit4 = (input / 10) % 10;
+    digit5 = input % 10;
+
+    // Converting digits to ASCII by adding offset
+    output[0] = digit1 + '0';
+    output[1] = digit2 + '0';
+    output[2] = digit3 + '0';
+    output[3] = digit4 + '0';
+    output[4] = digit5 + '0';
+
+    output[5] = '\n';
 }
