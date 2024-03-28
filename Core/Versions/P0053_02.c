@@ -366,15 +366,6 @@ static void Selftest()
 {
     while (1)
     {
-        if (mHS2_GET_HS2_FULL)
-        {
-            if (!ExecuteTest(SelftestDout67Ana0))
-                break;
-
-            if (!ExecuteTest(SelftestComRS232))
-                break;
-        }
-
         if (!ExecuteTest(SelftestBoost01))
             break;
 
@@ -386,6 +377,15 @@ static void Selftest()
 
         if (!ExecuteTest(SelftestDout235))
             break;
+
+        if (mHS2_GET_HS2_FULL)
+        {
+            if (!ExecuteTest(SelftestDout67Ana0))
+                break;
+
+            if (!ExecuteTest(SelftestComRS232))
+                break;
+        }
     }
     while (1)
     {
