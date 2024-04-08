@@ -1,7 +1,7 @@
 {
     "terminal.integrated.env.windows": {
         "LANG": "en_US.UTF-8",
-        "PATH": "${env:PORTABLEAPPS}/PIC_Compiler_CCS_3.179;${env:Path}"
+        "PATH": "${env:PORTABLEAPPS}/PIC_Compiler_CCS_3.179;${env:PORTABLEAPPS}/arm-gnu-toolchain-13.2.rel1-mingw-w64-i686-arm-none-eabi/bin;${env:PORTABLEAPPS}/msys64/usr/bin;${env:Path}"
     },
     "editor.formatOnSave": true,
     "files.associations": {
