@@ -149,7 +149,7 @@ static void StartVisulization()
 
 static void ErrorVisulization()
 {
-    uint32_t time = 50;
+    uint32_t time = 100;
 
     Hs2DOut_DOUT4_SET();
     Hs2DOut_DOUT5_SET();
@@ -332,13 +332,13 @@ static void TestProcedures_ADC_0V_main()
     while (true)
     {
         Hs2Adc_Update();
-        if (AdcValuesAreGreaterThanThreshold(50))
+        if (AdcValuesAreLessThanThreshold(50))
         {
-            ErrorVisulization();
+            Hs2DOut_DOUT4_TOGGLE();
         }
         else
         {
-            Hs2DOut_DOUT4_TOGGLE();
+            ErrorVisulization();
         }
 
         HAL_Delay(20);
@@ -353,13 +353,13 @@ static void TestProcedures_ADC_10V_main()
     while (true)
     {
         Hs2Adc_Update();
-        if (AdcValuesAreLessThanThreshold(4050))
+        if (AdcValuesAreGreaterThanThreshold(4050))
         {
-            ErrorVisulization();
+            Hs2DOut_DOUT4_TOGGLE();
         }
         else
         {
-            Hs2DOut_DOUT4_TOGGLE();
+            ErrorVisulization();
         }
 
         HAL_Delay(20);
