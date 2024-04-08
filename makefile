@@ -6,57 +6,95 @@ OBJCOPY := arm-none-eabi-objcopy
 SIZE    := arm-none-eabi-size
 
 BUILDFOLDER := Build
-TARGET := Hs4A10_Tps1UartGateway
+TARGET := HS2_A3_Firmware
 
 C_SOURCES := \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_uart.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_tim_ex.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_tim.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_rcc_ex.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_rcc.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_pwr_ex.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_pwr.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_gpio.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_flash_ramfunc.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_flash_ex.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_flash.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_exti.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_dma_ex.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_dma.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal_cortex.c \
-Drivers/STM32F4xx_HAL_Driver/Src\stm32f4xx_hal.c \
-Core/Src/tps.c \
-Core/Src/system_stm32f4xx.c \
-Core/Src/sysmem.c \
-Core/Src/syscalls.c \
-Core/Src/stm32f4xx_it.c \
-Core/Src/stm32f4xx_hal_msp.c \
-Core/Src/main.c
+Core\Adapters\stopwatch_helper.c \
+Core\Adapters\TimerInfo.c \
+Core\Error.c \
+Core\HS2_A3\Hs2Adc.c \
+Core\HS2_A3\Hs2BoostOut.c \
+Core\HS2_A3\Hs2BoostReadyIn.c \
+Core\HS2_A3\Hs2DIn.c \
+Core\HS2_A3\Hs2DipSwitsch.c \
+Core\HS2_A3\Hs2DOut.c \
+Core\HS2_A3\Hs2Rs232.c \
+Core\HS2_A3\Hs2TaskHelper.c \
+Core\HS2_A3\Hs2TestPins.c \
+Core\main.c \
+Core\P0048_xx_alt\Booster.c \
+Core\P0048_xx_alt\Hs2Booster.c \
+Core\P0048_xx_alt\P0048_xx_alt.c \
+Core\stm32g0xx_it.c \
+Core\syscalls.c \
+Core\sysmem.c \
+Core\system_stm32g0xx.c \
+Core\TestProcedures.c \
+Core\Utils\float_helper.c \
+Core\Utils\OverUnderFlow.c \
+Core\Utils\stopwatch.c \
+Core\Utils\Stopwatches.c \
+Core\Versions\P0047_10.c \
+Core\Versions\P0047_33.c \
+Core\Versions\P0047_44.c \
+Core\Versions\P0047_55.c \
+Core\Versions\P0047_78.c \
+Core\Versions\P0047_89.c \
+Core\Versions\P0048_03.c \
+Core\Versions\P0048_25.c \
+Core\Versions\P0053_02.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_adc.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_adc_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_cortex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_dma.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_dma_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_exti.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_flash.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_flash_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_gpio.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_pwr.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_pwr_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_rcc.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_rcc_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_tim.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_tim_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_uart.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_uart_ex.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_ll_adc.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_ll_dma.c \
+Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_ll_rcc.c
 
 C_OBJECTS := $(C_SOURCES:%.c=$(BUILDFOLDER)/%.o)
 # Generate a list of all the dependency files that could exist.
 C_DEPENDENCIES := $(C_SOURCES:%.c=$(BUILDFOLDER)/%.d)
 
 ASM_SOURCES := \
-Core/Startup/startup_stm32f427igtx.s
+Core/Startup/startup_stm32g030c8tx.s
 
 ASM_OBJECTS := $(ASM_SOURCES:%.s=$(BUILDFOLDER)/%.o)
 
 INCLUDE_DIRS := \
-Core/Inc \
-Drivers/CMSIS/Include \
-Drivers/CMSIS/Device/ST/STM32F4xx/Include \
-Drivers/STM32F4xx_HAL_Driver/Inc \
-Drivers/STM32F4xx_HAL_Driver/Inc/Legacy
+Core \
+Core/Utils \
+Core/Adapters \
+Core/Versions \
+Core/HS2_A3 \
+Core/P0048_xx_alt \
+Drivers/STM32G0xx_HAL_Driver/Inc \
+Drivers/STM32G0xx_HAL_Driver/Inc/Legacy \
+Drivers/CMSIS/Device/ST/STM32G0xx/Include \
+Drivers/CMSIS/Include
 
 DEFINES := \
--DSTM32F427xx \
+-DSTM32G030xx \
 -DUSE_HAL_DRIVER \
--DDEBUG
+-DDEBUG \
+-DUSE_FULL_ASSERT
 
-LDSCRIPT = STM32F427IGTX_FLASH.ld
+LDSCRIPT = STM32G030C8TX_FLASH.ld
 
-CPU = -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb
+CPU = -mcpu=cortex-m0plus -mfloat-abi=soft -mthumb
 DEBUG = -g3
 OPTIMIZATION = -O0
 
@@ -71,7 +109,7 @@ size: $(TARGET).elf
 $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
 
-# Make HEX-File (starting at 0x8000000)
+# Make HEX-File
 $(TARGET).hex: $(TARGET).elf
 	$(OBJCOPY) -O ihex --set-start 0x8000000 $< $@
 
