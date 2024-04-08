@@ -6,7 +6,7 @@ OBJCOPY := arm-none-eabi-objcopy
 SIZE    := arm-none-eabi-size
 
 BUILDFOLDER := Build
-TARGET := HS2_A3_Firmware
+TARGET := $(BUILDFOLDER)/HS2_A3_Firmware
 
 C_SOURCES := \
 Core\Adapters\stopwatch_helper.c \
