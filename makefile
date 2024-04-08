@@ -8,7 +8,7 @@ SIZE    := arm-none-eabi-size
 BUILDFOLDER := Build
 TARGET := $(BUILDFOLDER)/HS2_A3_Firmware
 
-HS2_FW_VERSION := 0
+HS2_FW_VERSION := 0 # default value
 
 C_SOURCES := \
 Core/Adapters/stopwatch_helper.c \
@@ -118,7 +118,6 @@ $(TARGET).hex: $(TARGET).elf
 
 # Link ELF-File
 $(TARGET).elf: $(C_OBJECTS) $(ASM_OBJECTS)
-	@echo $^
 	$(CC) $(CPU) -T$(LDSCRIPT) --specs=nosys.specs -Wl,-Map=$(TARGET).map -Wl,--gc-sections -static --specs=nano.specs  -Wl,--start-group -lc -lm -Wl,--end-group $^ -o $@
 
 # Compile C-Code
@@ -136,6 +135,7 @@ $(C_DEPENDENCIES):
 	@echo "Dependency file $@ will be created as a side-effect of compilation."
 
 all: $(TARGET).elf $(TARGET).hex $(TARGET).bin size
+	@echo "HS2_FW_VERSION=$(HS2_FW_VERSION)"
 
 clean:
 	rm -dfr $(BUILDFOLDER)
