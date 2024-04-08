@@ -152,7 +152,7 @@ $(TARGET).hex: $(TARGET).elf
 $(TARGET).elf: $(C_OBJECTS) $(ASM_OBJECTS)
 	$(CC) $(CPU) -T$(LDSCRIPT) --specs=nosys.specs -Wl,-Map=$(TARGET).map -Wl,--gc-sections -static --specs=nano.specs  -Wl,--start-group -lc -lm -Wl,--end-group $^ -o $@
 
-# Compile C-Code
+# Compile main.c
 $(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d $(BUILDFOLDER)/.HS2_FW_VERSION_$(HS2_FW_VERSION)
 	@mkdir -p $(dir $@)
 	$(CC) -c $(CPU) -std=gnu11 $(DEBUG) $(DEFINES) $(patsubst %,-I%,$(INCLUDE_DIRS)) $(OPTIMIZATION) -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF$(BUILDFOLDER)/Core/main.d -MT$(BUILDFOLDER)/Core/main.o --specs=nano.specs $< -o $@
@@ -176,7 +176,6 @@ $(C_DEPENDENCIES):
 	@echo "Dependency file $@ will be created as a side-effect of compilation."
 
 all: $(TARGET).elf $(TARGET).hex $(TARGET).bin size
-	@echo "HS2_FW_VERSION=$(HS2_FW_VERSION)"
 
 clean:
 	rm -dfr $(BUILDFOLDER)
