@@ -6,9 +6,41 @@ OBJCOPY := arm-none-eabi-objcopy
 SIZE    := arm-none-eabi-size
 
 BUILDFOLDER := Build
-TARGET := $(BUILDFOLDER)/HS2_A3_Firmware
 
-HS2_FW_VERSION := 0 # default value
+# Default value
+HS2_FW_VERSION := 0
+
+$(info HS2_FW_VERSION: $(HS2_FW_VERSION))
+
+ifeq ($(HS2_FW_VERSION),0)
+TARGET := TestProcedures
+else ifeq ($(HS2_FW_VERSION),1)
+TARGET := P0053_02
+else ifeq ($(HS2_FW_VERSION),2)
+TARGET := P0047_10
+else ifeq ($(HS2_FW_VERSION),3)
+TARGET := P0047_33
+else ifeq ($(HS2_FW_VERSION),4)
+TARGET := P0047_44
+else ifeq ($(HS2_FW_VERSION),5)
+TARGET := P0047_55
+else ifeq ($(HS2_FW_VERSION),6)
+TARGET := P0047_78
+else ifeq ($(HS2_FW_VERSION),7)
+TARGET := P0047_89
+else ifeq ($(HS2_FW_VERSION),8)
+TARGET := P0048_25
+else ifeq ($(HS2_FW_VERSION),9)
+TARGET := P0048_03
+else ifeq ($(HS2_FW_VERSION),10)
+TARGET := P0048_25_alt
+else ifeq ($(HS2_FW_VERSION),11)
+TARGET := P0048_03_alt
+else
+    $(error Unsupported HS2_FW_VERSION: $(HS2_FW_VERSION))
+endif
+
+TARGET := $(BUILDFOLDER)/Hs2A3_$(TARGET)
 
 C_SOURCES := \
 Core/Adapters/stopwatch_helper.c \
@@ -126,6 +158,7 @@ $(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d $(BUILDFOLDER
 	$(CC) -c $(CPU) -std=gnu11 $(DEBUG) $(DEFINES) $(patsubst %,-I%,$(INCLUDE_DIRS)) $(OPTIMIZATION) -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF$(BUILDFOLDER)/Core/main.d -MT$(BUILDFOLDER)/Core/main.o --specs=nano.specs $< -o $@
 
 $(BUILDFOLDER)/.HS2_FW_VERSION_$(HS2_FW_VERSION):
+	@mkdir -p $(dir $@)
 	@touch $@
 
 # Compile C-Code
