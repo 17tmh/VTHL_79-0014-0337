@@ -20,8 +20,6 @@
 #include "Error.h"
 #include "stm32g0xx_hal.h"
 
-#define HS2_FW_VERSION 0
-
 typedef enum Version_t_tag
 {
     TestProcedures = 0,

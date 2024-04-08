@@ -8,62 +8,64 @@ SIZE    := arm-none-eabi-size
 BUILDFOLDER := Build
 TARGET := $(BUILDFOLDER)/HS2_A3_Firmware
 
+HS2_FW_VERSION := 0
+
 C_SOURCES := \
-Core\Adapters\stopwatch_helper.c \
-Core\Adapters\TimerInfo.c \
-Core\Error.c \
-Core\HS2_A3\Hs2Adc.c \
-Core\HS2_A3\Hs2BoostOut.c \
-Core\HS2_A3\Hs2BoostReadyIn.c \
-Core\HS2_A3\Hs2DIn.c \
-Core\HS2_A3\Hs2DipSwitsch.c \
-Core\HS2_A3\Hs2DOut.c \
-Core\HS2_A3\Hs2Rs232.c \
-Core\HS2_A3\Hs2TaskHelper.c \
-Core\HS2_A3\Hs2TestPins.c \
-Core\main.c \
-Core\P0048_xx_alt\Booster.c \
-Core\P0048_xx_alt\Hs2Booster.c \
-Core\P0048_xx_alt\P0048_xx_alt.c \
-Core\stm32g0xx_it.c \
-Core\syscalls.c \
-Core\sysmem.c \
-Core\system_stm32g0xx.c \
-Core\TestProcedures.c \
-Core\Utils\float_helper.c \
-Core\Utils\OverUnderFlow.c \
-Core\Utils\stopwatch.c \
-Core\Utils\Stopwatches.c \
-Core\Versions\P0047_10.c \
-Core\Versions\P0047_33.c \
-Core\Versions\P0047_44.c \
-Core\Versions\P0047_55.c \
-Core\Versions\P0047_78.c \
-Core\Versions\P0047_89.c \
-Core\Versions\P0048_03.c \
-Core\Versions\P0048_25.c \
-Core\Versions\P0053_02.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_adc.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_adc_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_cortex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_dma.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_dma_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_exti.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_flash.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_flash_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_gpio.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_pwr.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_pwr_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_rcc.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_rcc_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_tim.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_tim_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_uart.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_hal_uart_ex.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_ll_adc.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_ll_dma.c \
-Drivers\STM32G0xx_HAL_Driver\Src\stm32g0xx_ll_rcc.c
+Core/Adapters/stopwatch_helper.c \
+Core/Adapters/TimerInfo.c \
+Core/Error.c \
+Core/HS2_A3/Hs2Adc.c \
+Core/HS2_A3/Hs2BoostOut.c \
+Core/HS2_A3/Hs2BoostReadyIn.c \
+Core/HS2_A3/Hs2DIn.c \
+Core/HS2_A3/Hs2DipSwitsch.c \
+Core/HS2_A3/Hs2DOut.c \
+Core/HS2_A3/Hs2Rs232.c \
+Core/HS2_A3/Hs2TaskHelper.c \
+Core/HS2_A3/Hs2TestPins.c \
+Core/main.c \
+Core/P0048_xx_alt/Booster.c \
+Core/P0048_xx_alt/Hs2Booster.c \
+Core/P0048_xx_alt/P0048_xx_alt.c \
+Core/stm32g0xx_it.c \
+Core/syscalls.c \
+Core/sysmem.c \
+Core/system_stm32g0xx.c \
+Core/TestProcedures.c \
+Core/Utils/float_helper.c \
+Core/Utils/OverUnderFlow.c \
+Core/Utils/stopwatch.c \
+Core/Utils/Stopwatches.c \
+Core/Versions/P0047_10.c \
+Core/Versions/P0047_33.c \
+Core/Versions/P0047_44.c \
+Core/Versions/P0047_55.c \
+Core/Versions/P0047_78.c \
+Core/Versions/P0047_89.c \
+Core/Versions/P0048_03.c \
+Core/Versions/P0048_25.c \
+Core/Versions/P0053_02.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_adc.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_adc_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_cortex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_dma.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_dma_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_exti.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_flash.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_flash_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_gpio.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_pwr.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_pwr_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_rcc.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_rcc_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_tim.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_tim_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_uart.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_uart_ex.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_ll_adc.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_ll_dma.c \
+Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_ll_rcc.c
 
 C_OBJECTS := $(C_SOURCES:%.c=$(BUILDFOLDER)/%.o)
 # Generate a list of all the dependency files that could exist.
@@ -90,7 +92,8 @@ DEFINES := \
 -DSTM32G030xx \
 -DUSE_HAL_DRIVER \
 -DDEBUG \
--DUSE_FULL_ASSERT
+-DUSE_FULL_ASSERT \
+-DHS2_FW_VERSION=$(HS2_FW_VERSION)
 
 LDSCRIPT = STM32G030C8TX_FLASH.ld
 
