@@ -20,6 +20,10 @@
 #include "Error.h"
 #include "stm32g0xx_hal.h"
 
+#if HS2_FW_VERSION < 0 || HS2_FW_VERSION > 11
+#error "HS2_FW_VERSION must be between 0 and 11"
+#endif
+
 typedef enum Version_t_tag
 {
     TestProcedures = 0,

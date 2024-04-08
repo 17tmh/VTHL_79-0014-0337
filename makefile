@@ -121,11 +121,11 @@ $(TARGET).elf: $(C_OBJECTS) $(ASM_OBJECTS)
 	$(CC) $(CPU) -T$(LDSCRIPT) --specs=nosys.specs -Wl,-Map=$(TARGET).map -Wl,--gc-sections -static --specs=nano.specs  -Wl,--start-group -lc -lm -Wl,--end-group $^ -o $@
 
 # Compile C-Code
-$(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d .HS2_FW_VERSION_$(HS2_FW_VERSION)
+$(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d $(BUILDFOLDER)/.HS2_FW_VERSION_$(HS2_FW_VERSION)
 	@mkdir -p $(dir $@)
 	$(CC) -c $(CPU) -std=gnu11 $(DEBUG) $(DEFINES) $(patsubst %,-I%,$(INCLUDE_DIRS)) $(OPTIMIZATION) -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF$(BUILDFOLDER)/Core/main.d -MT$(BUILDFOLDER)/Core/main.o --specs=nano.specs $< -o $@
 
-.HS2_FW_VERSION_$(HS2_FW_VERSION):
+$(BUILDFOLDER)/.HS2_FW_VERSION_$(HS2_FW_VERSION):
 	@touch $@
 
 # Compile C-Code
