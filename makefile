@@ -8,8 +8,11 @@ SIZE    := arm-none-eabi-size
 
 BUILDFOLDER := Build
 
+# Default version
+HS2_FW_VERSION := 0
+
 ifeq ($(HS2_FW_VERSION),0)
-TARGET := TestProcedures
+TARGET := Testing
 else ifeq ($(HS2_FW_VERSION),1)
 TARGET := P0053_02
 else ifeq ($(HS2_FW_VERSION),2)
@@ -61,7 +64,7 @@ Core/stm32g0xx_it.c \
 Core/syscalls.c \
 Core/sysmem.c \
 Core/system_stm32g0xx.c \
-Core/TestProcedures.c \
+Core/Testing.c \
 Core/Utils/float_helper.c \
 Core/Utils/OverUnderFlow.c \
 Core/Utils/stopwatch.c \
@@ -134,10 +137,6 @@ OPTIMIZATION = -O0
 CFLAGS =
 LDFLAGS = 
 
-# Print size-information:
-size: $(TARGET).elf
-	$(SIZE) -B $<
-
 # Make BIN-File
 $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
@@ -150,14 +149,10 @@ $(TARGET).hex: $(TARGET).elf
 $(TARGET).elf: $(C_OBJECTS) $(ASM_OBJECTS)
 	$(CC) $(CPU) -T$(LDSCRIPT) --specs=nosys.specs -Wl,-Map=$(TARGET).map -Wl,--gc-sections -static --specs=nano.specs  -Wl,--start-group -lc -lm -Wl,--end-group $^ -o $@
 
-# Compile main.c
-$(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d $(BUILDFOLDER)/.HS2_FW_VERSION_$(HS2_FW_VERSION)
+# Compile main.c (always, to ensure use of current value for HS2_FW_VERSION)
+$(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d always_run_target
 	@mkdir -p $(dir $@)
 	$(CC) -c $(CPU) -std=gnu11 $(DEBUG) $(DEFINES) $(patsubst %,-I%,$(INCLUDE_DIRS)) $(OPTIMIZATION) -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF$(BUILDFOLDER)/Core/main.d -MT$(BUILDFOLDER)/Core/main.o --specs=nano.specs $< -o $@
-
-$(BUILDFOLDER)/.HS2_FW_VERSION_$(HS2_FW_VERSION):
-	@mkdir -p $(dir $@)
-	@touch $@
 
 # Compile C-Code
 $(BUILDFOLDER)/%.o: %.c $(BUILDFOLDER)/%.d
@@ -182,10 +177,12 @@ clean:
 	rm -f $(TARGET).hex
 	rm -f $(TARGET).bin
 
-.PHONY: all clean size test
+size: $(TARGET).elf
+	$(SIZE) -B $<
 
-test:
-	@echo $(C_OBJECTS)
+always_run_target:
+
+.PHONY: all clean size always_run_target
 
 # Include all dependency files that exist. Use wildcard to avoid failing on non-existent files.
 # Be aware that the include line must come after the initial, default target;
