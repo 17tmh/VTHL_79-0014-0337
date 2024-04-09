@@ -1,6 +1,6 @@
-#ifndef TESTPROCEDURES_H_
-#define TESTPROCEDURES_H_
+#ifndef TESTING_H_
+#define TESTING_H_
 
-void TestProcedures_main();
+void Testing_main();
 
-#endif /* TESTPROCEDURES_H_ */
+#endif /* TESTING_H_ */

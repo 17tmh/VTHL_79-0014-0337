@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#include "TestProcedures.h"
+#include "Testing.h"
 
 #include "P0053_02.h"
 #include "P0047_10.h"
@@ -26,18 +26,18 @@
 
 typedef enum Version_t_tag
 {
-    TestProcedures = 0,
-    P0053_02       = 1,
-    P0047_10       = 2,
-    P0047_33       = 3,
-    P0047_44       = 4,
-    P0047_55       = 5,
-    P0047_78       = 6,
-    P0047_89       = 7,
-    P0048_25       = 8,
-    P0048_03       = 9,
-    P0048_25_alt   = 10, // 4 channel booster with alternative code-design
-    P0048_03_alt   = 11, // 2 channel booster with alternative code-design
+    Testing      = 0,
+    P0053_02     = 1,
+    P0047_10     = 2,
+    P0047_33     = 3,
+    P0047_44     = 4,
+    P0047_55     = 5,
+    P0047_78     = 6,
+    P0047_89     = 7,
+    P0048_25     = 8,
+    P0048_03     = 9,
+    P0048_25_alt = 10, // 4 channel booster with alternative code-design
+    P0048_03_alt = 11, // 2 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -73,8 +73,8 @@ static void SetVersion()
 {
     switch (HS2_FW_VERSION)
     {
-    case TestProcedures:
-        Version_main = TestProcedures_main;
+    case Testing:
+        Version_main = Testing_main;
         break;
     case P0053_02:
         Version_main = P0053_02_main;

@@ -1,4 +1,4 @@
-#include "TestProcedures.h"
+#include "Testing.h"
 #include "Hs2DOut.h"
 #include "Hs2DIn.h"
 #include "Hs2DipSwitsch.h"
@@ -34,14 +34,14 @@ static void Init();
 static void StartVisulization();
 static void ErrorVisulization();
 
-static void TestProcedures_DOUT_main();
-static void TestProcedures_BOOSTOUT_main();
-static void TestProcedures_DIN_main();
-static void TestProcedures_DIP_main();
-static void TestProcedures_RS232_main();
-static void TestProcedures_ADC_0V_main();
-static void TestProcedures_ADC_10V_main();
-static void TestProcedures_TaskHelper_main();
+static void DOUT_main();
+static void BOOSTOUT_main();
+static void DIN_main();
+static void DIP_main();
+static void RS232_main();
+static void ADC_0V_main();
+static void ADC_10V_main();
+static void TaskHelper_main();
 
 static void DOUT0_OnOffSequence(uint32_t time);
 static void DOUT1_OnOffSequence(uint32_t time);
@@ -70,7 +70,7 @@ static void        REQ_SET();
 static void        REQ_RESET();
 static bool        ACK_GET();
 
-void TestProcedures_main()
+void Testing_main()
 {
     Init();
 
@@ -83,28 +83,28 @@ void TestProcedures_main()
     switch (testNumber)
     {
     case DOUT:
-        TestProcedures_DOUT_main();
+        DOUT_main();
         break;
     case BOOSTOUT:
-        TestProcedures_BOOSTOUT_main();
+        BOOSTOUT_main();
         break;
     case DIN:
-        TestProcedures_DIN_main();
+        DIN_main();
         break;
     case DipSwitch:
-        TestProcedures_DIP_main();
+        DIP_main();
         break;
     case RS232:
-        TestProcedures_RS232_main();
+        RS232_main();
         break;
     case ADC_0V:
-        TestProcedures_ADC_0V_main();
+        ADC_0V_main();
         break;
     case ADC_10V:
-        TestProcedures_ADC_10V_main();
+        ADC_10V_main();
         break;
     case TaskHelper:
-        TestProcedures_TaskHelper_main();
+        TaskHelper_main();
         break;
     case FanucSimulator:
         FanucSimulator_main();
@@ -171,7 +171,7 @@ static void ErrorVisulization()
     Hs2DOut_DOUT7_RESET();
 }
 
-static void TestProcedures_DOUT_main()
+static void DOUT_main()
 {
     uint32_t time = 200;
 
@@ -188,7 +188,7 @@ static void TestProcedures_DOUT_main()
     }
 }
 
-static void TestProcedures_BOOSTOUT_main()
+static void BOOSTOUT_main()
 {
     Hs2BoostOut_ENABLE();
     HAL_Delay(100);
@@ -215,7 +215,7 @@ static void TestProcedures_BOOSTOUT_main()
     }
 }
 
-static void TestProcedures_DIN_main()
+static void DIN_main()
 {
     while (true)
     {
@@ -251,7 +251,7 @@ static void TestProcedures_DIN_main()
     }
 }
 
-static void TestProcedures_DIP_main()
+static void DIP_main()
 {
     while (true)
     {
@@ -278,7 +278,7 @@ static void TestProcedures_DIP_main()
 }
 
 // Connect TX (X3-7) with RX (X3-8) via a simple cable for this test!
-static void TestProcedures_RS232_main()
+static void RS232_main()
 {
     uint8_t data = 0;
 
@@ -325,7 +325,7 @@ static bool ReceivedByteISentMyself(uint8_t data)
 }
 
 // Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 0V (X3-1) for this test!
-static void TestProcedures_ADC_0V_main()
+static void ADC_0V_main()
 {
     HAL_Delay(500); // Wait until the voltage is reached.
 
@@ -346,7 +346,7 @@ static void TestProcedures_ADC_0V_main()
 }
 
 // Connect AIN0 (X3-2), AIN1 (X3-4), AIN2 (X3-5) with 10V (X3-3) for this test!
-static void TestProcedures_ADC_10V_main()
+static void ADC_10V_main()
 {
     HAL_Delay(500); // Wait until the voltage is reached.
 
@@ -400,7 +400,7 @@ static void Task()
     }
 }
 
-static void TestProcedures_TaskHelper_main()
+static void TaskHelper_main()
 {
     Hs2TaskHelper_Init();
     assert(Hs2TaskHelper_IsInitialized());
