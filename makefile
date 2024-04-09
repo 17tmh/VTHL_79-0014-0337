@@ -1,4 +1,5 @@
-# VERSION := -10.2.1
+# Default version of GNU Arm Embedded Toolchain
+VERSION := -13.2.1
 
 CC      := arm-none-eabi-gcc$(VERSION)
 AS      := arm-none-eabi-gcc$(VERSION) -x assembler-with-cpp
@@ -6,11 +7,6 @@ OBJCOPY := arm-none-eabi-objcopy
 SIZE    := arm-none-eabi-size
 
 BUILDFOLDER := Build
-
-# Default value
-HS2_FW_VERSION := 0
-
-$(info HS2_FW_VERSION: $(HS2_FW_VERSION))
 
 ifeq ($(HS2_FW_VERSION),0)
 TARGET := TestProcedures
@@ -41,6 +37,8 @@ else
 endif
 
 TARGET := $(BUILDFOLDER)/Hs2A3_$(TARGET)
+
+$(info TARGET: $(TARGET))
 
 C_SOURCES := \
 Core/Adapters/stopwatch_helper.c \
