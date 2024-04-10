@@ -150,21 +150,21 @@ uint8_t P0053_02_GetVersionMinor()
 #define mHS2_SET_BOOSTREQ_3 (ubParm_BOOSTREQ |= 0x08)
 #define mHS2_CLR_BOOSTREQ_3 (ubParm_BOOSTREQ &= ~0x08)
 
-uint8_t  ubTimer0 = 0;
-uint8_t  ubTimer1;
-uint16_t uwTimer2;
-uint16_t uwTimer3;
-uint16_t ubTimer1msPrescale;
-uint8_t  ubTimerFlag;
-uint8_t  ubParm_MODE;
-uint8_t  ubParm_DIN0;
-uint8_t  ubParm_DOUT0;
-uint8_t  ubParm_BOOSTREQ;
-uint8_t  ubParm_PARM_BOOST;
-uint16_t uwParm_RAMPOS;
-uint8_t  ubDIN0_OLD;
-uint8_t  ubHS2Flags;
-uint8_t  ubDilSwitch;
+static uint8_t  ubTimer0 = 0;
+static uint8_t  ubTimer1;
+static uint16_t uwTimer2;
+static uint16_t uwTimer3;
+static uint16_t ubTimer1msPrescale;
+static uint8_t  ubTimerFlag;
+static uint8_t  ubParm_MODE;
+static uint8_t  ubParm_DIN0;
+static uint8_t  ubParm_DOUT0;
+static uint8_t  ubParm_BOOSTREQ;
+static uint8_t  ubParm_PARM_BOOST;
+static uint16_t uwParm_RAMPOS;
+static uint8_t  ubDIN0_OLD;
+static uint8_t  ubHS2Flags;
+static uint8_t  ubDilSwitch;
 
 static void Hs2InitVariables();
 static void Hs2InitParameters();
