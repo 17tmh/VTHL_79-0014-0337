@@ -629,7 +629,7 @@ static uint8_t SelftestDout014()
 
 static void Task()
 {
-	timer0_isr();
+    timer0_isr();
 }
 
 static void InitCpu()
@@ -643,9 +643,6 @@ static void InitCpu()
 
     Hs2BoostOut_Init();
     Hs2BoostOut_Reset();
-
-    Hs2TaskHelper_Stop();
-    Hs2TaskHelper_DeInit();
 
     Hs2TaskHelper_Init();
     Hs2TaskHelper_Start(Task);
@@ -677,5 +674,5 @@ static void local_main()
 
 void P0048_03_main()
 {
-	local_main();
+    local_main();
 }
