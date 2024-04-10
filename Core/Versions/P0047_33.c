@@ -24,9 +24,6 @@ uint8_t P0047_33_GetVersionMinor()
     return HS2_FW_VERSION_MINOR;
 }
 
-#define HS2_FW_VERSION_MAJOR 47
-#define HS2_FW_VERSION_MINOR 33
-
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
 #define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
 #define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)

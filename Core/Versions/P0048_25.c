@@ -25,9 +25,6 @@ uint8_t P0048_25_GetVersionMinor()
     return HS2_FW_VERSION_MINOR;
 }
 
-#define HS2_FW_VERSION_MAJOR 48
-#define HS2_FW_VERSION_MINOR 25
-
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)
 #define mTIMER_GET_TMR1RUN (ubTimerFlag & 0x02)
 #define mTIMER_GET_TMR2RUN (ubTimerFlag & 0x04)
