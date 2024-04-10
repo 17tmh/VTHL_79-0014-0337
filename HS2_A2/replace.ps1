@@ -313,14 +313,10 @@ $patterns = @(
     "^#reserve.*$"
     "^#zero_ram"
     "^#SEPARATE.*$"
-    "^#define HS2_FW_VERSION_MAJOR.*$"
-    "^#define HS2_FW_VERSION_MINOR.*$"
     "set_timer0\(.*\);"
 )
 
 $replacements = @(
-    ""
-    ""
     ""
     ""
     ""
