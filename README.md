@@ -111,3 +111,11 @@ File: `HS2_A3_Firmware.ioc`
     - Rank 1: Channel 6
     - Rank 2: Channel 7
     - Rank 3: Channel 8
+
+# Regardin linker warning:
+
+- Probably theres a better solution than using `READONLY` in linker script...
+- Further information:
+  - https://stackoverflow.com/questions/73429929/gnu-linker-elf-has-a-load-segment-with-rwx-permissions-embedded-arm-project
+  - https://wiki.st.com/stm32mcu/wiki/STM32CubeIDE:STM32CubeIDE_errata_1.15.0
+  - https://www.redhat.com/en/blog/linkers-warnings-about-executable-stacks-and-segments
