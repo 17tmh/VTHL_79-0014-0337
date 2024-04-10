@@ -18,7 +18,11 @@
 #include <stdint.h>
 #include "cmsis_gcc.h"
 
+#ifdef NDEBUG
+#define assert(expr) ((void)0U)
+#else
 #define assert(expr) ASSERT(expr)
+#endif
 
 __attribute__((always_inline)) __STATIC_INLINE void ASSERT(bool expr)
 {

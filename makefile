@@ -124,17 +124,18 @@ Drivers/CMSIS/Include
 DEFINES := \
 -DSTM32G030xx \
 -DUSE_HAL_DRIVER \
--DDEBUG \
--DUSE_FULL_ASSERT \
-
-LDSCRIPT = STM32G030C8TX_FLASH.ld
+-DUSE_FULL_ASSERT
 
 CPU = -mcpu=cortex-m0plus -mfloat-abi=soft -mthumb
 DEBUG = -g3
 OPTIMIZATION = -O0
+LDSCRIPT = STM32G030C8TX_FLASH.ld
 
-CFLAGS =
-LDFLAGS = 
+ifeq ($(RELEASE),1)
+DEFINES += -DNDEBUG
+undefine DEBUG
+OPTIMIZATION = -O2
+endif
 
 # Make BIN-File
 $(TARGET).bin: $(TARGET).elf
