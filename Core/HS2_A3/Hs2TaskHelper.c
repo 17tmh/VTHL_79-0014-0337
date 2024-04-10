@@ -118,6 +118,7 @@ static void Init_Timer14_Task1_200us()
     assert(FloatsAreClose(tickTime_us, 1.0, epsilon));
     assert(FloatsAreClose(overflowFreq_MHz, 5. * 1e-3, epsilon));
     assert(FloatsAreClose(overflowTime_us, 200., epsilon));
+    UNUSED(epsilon);
 
     /* USER CODE END TIM14_Init 2 */
 }

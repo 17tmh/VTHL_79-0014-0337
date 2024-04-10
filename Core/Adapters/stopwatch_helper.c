@@ -50,6 +50,7 @@ static void Init_Timer16_StopwatchCoarse()
     assert(FloatsAreClose(tickTime_us, 100., epsilon));
     assert(FloatsAreClose(overflowFreq_MHz, 0.2 * 1e-6, epsilon));
     assert(FloatsAreClose(overflowTime_us, 5000000, epsilon));
+    UNUSED(epsilon);
 }
 
 /*
@@ -81,4 +82,5 @@ static void Init_Timer17_StopwatchFine()
     assert(FloatsAreClose(tickTime_us, 1., epsilon));
     assert(FloatsAreClose(overflowFreq_MHz, 20 * 1e-6, epsilon));
     assert(FloatsAreClose(overflowTime_us, 50000, epsilon));
+    UNUSED(epsilon);
 }
