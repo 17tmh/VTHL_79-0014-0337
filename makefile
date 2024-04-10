@@ -126,7 +126,6 @@ DEFINES := \
 -DUSE_HAL_DRIVER \
 -DDEBUG \
 -DUSE_FULL_ASSERT \
--DHS2_FW_VERSION=$(HS2_FW_VERSION)
 
 LDSCRIPT = STM32G030C8TX_FLASH.ld
 
@@ -152,7 +151,7 @@ $(TARGET).elf: $(C_OBJECTS) $(ASM_OBJECTS)
 # Compile main.c (always, to ensure use of current value for HS2_FW_VERSION)
 $(BUILDFOLDER)/Core/main.o: Core/main.c $(BUILDFOLDER)/Core/main.d always_run_target
 	@mkdir -p $(dir $@)
-	$(CC) -c $(CPU) -std=gnu11 $(DEBUG) $(DEFINES) $(patsubst %,-I%,$(INCLUDE_DIRS)) $(OPTIMIZATION) -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF$(BUILDFOLDER)/Core/main.d -MT$(BUILDFOLDER)/Core/main.o --specs=nano.specs $< -o $@
+	$(CC) -c $(CPU) -std=gnu11 $(DEBUG) $(DEFINES) -DHS2_FW_VERSION=$(HS2_FW_VERSION) $(patsubst %,-I%,$(INCLUDE_DIRS)) $(OPTIMIZATION) -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF$(BUILDFOLDER)/Core/main.d -MT$(BUILDFOLDER)/Core/main.o --specs=nano.specs $< -o $@
 
 # Compile C-Code
 $(BUILDFOLDER)/%.o: %.c $(BUILDFOLDER)/%.d
