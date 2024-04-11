@@ -1,6 +1,7 @@
 #include "Error.h"
 #include "stm32g0xx_hal.h"
 #include <assert.h>
+#include <stdbool.h>
 
 /**
  * @brief  This function is executed in case of error occurrence.
