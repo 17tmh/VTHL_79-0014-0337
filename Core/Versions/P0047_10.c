@@ -910,7 +910,10 @@ static uint8_t Hs2MessageHandler(uint8_t ubFlag)
     case HS2_MSG_WAIT_TX_ACK_OK:
 
         if (!mASY232_GET_TX_FLAG)
+        {
             ubState = HS2_MSG_WAIT_REC;
+        }
+        break;
 
     default:
 
