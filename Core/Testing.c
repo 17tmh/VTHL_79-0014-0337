@@ -12,15 +12,15 @@
 
 enum
 {
-    DOUT           = 0,
-    BOOSTOUT       = 1,
-    DIN            = 2,
-    DipSwitch      = 3,
-    RS232          = 4,
-    ADC_0V         = 5,
-    ADC_10V        = 6,
-    TaskHelper     = 7,
-    FanucSimulator = 8,
+    DOUT                     = 0,
+    BOOSTOUT                 = 1,
+    DIN                      = 2,
+    DipSwitch                = 3,
+    RS232                    = 4,
+    ADC_0V                   = 5,
+    ADC_10V                  = 6,
+    TaskHelper               = 7,
+    FanucControllerSimulator = 8,
 };
 
 typedef enum FanucResult_tag
@@ -64,7 +64,7 @@ static bool AdcValuesAreLessThanThreshold(uint32_t threshold);
 
 static void Task();
 
-static void        FanucSimulator_main();
+static void        FanucControllerSimulator_main();
 static FanucResult FanucSendTelegram(uint8_t LowByte, uint8_t HighByte, bool MakeError);
 static void        REQ_SET();
 static void        REQ_RESET();
@@ -106,8 +106,8 @@ void Testing_main()
     case TaskHelper:
         TaskHelper_main();
         break;
-    case FanucSimulator:
-        FanucSimulator_main();
+    case FanucControllerSimulator:
+        FanucControllerSimulator_main();
         break;
     default:
         assert(0);
@@ -431,7 +431,7 @@ static void TaskHelper_main()
  * REQ:   DOUT0 of this HS2-A3 --> DIN0  of HS2-Ax with Fanuc-Interface (DUT)
  * ACK:   DIN0  of this HS2-A3 --> DOUT7 of HS2-Ax with Fanuc-Interface (DUT)
  */
-static void FanucSimulator_main()
+static void FanucControllerSimulator_main()
 {
 #define TELEGRAMSIZE 5
 
