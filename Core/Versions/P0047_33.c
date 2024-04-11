@@ -433,6 +433,8 @@ static uint8_t  ubQueuePrescale;
 static uint8_t  ubBoostQueue[50];
 static uint8_t  ubQueueIndex;
 
+static void ResetVariables();
+
 static void McycleStateMachine(uint8_t ubSignal);
 static void McycleBasicStateMachine(uint8_t ubSignal);
 static void McyclePunchStateMachine(uint8_t ubSignal);
@@ -457,6 +459,36 @@ static uint8_t SelftestDout014();
 static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
+
+static void ResetVariables()
+{
+    ubParm_CMD0       = 0;
+    ubParm_res01      = 0;
+    ubParm_PARM0      = 0;
+    ubParm_res03      = 0;
+    ubParm_res04      = 0;
+    ubParm_SPC_DAT    = 0;
+    ubParm_MODE       = 0;
+    ubParm_FLAG0      = 0;
+    ubParm_STATUS0    = 0;
+    ubParm_STATUS1    = 0;
+    uwParm_RAMPOS     = 0;
+    ubParm_DIN0       = 0;
+    ubParm_UTREACHED  = 0;
+    ubParm_DOUT0      = 0;
+    ubParm_BOOSTREQ   = 0;
+    uwParm_POS1       = 0;
+    uwParm_POS2       = 0;
+    uwParm_POS5       = 0;
+    uwParm_POS6       = 0;
+    ubParm_TIME2      = 0;
+    ubParm_PARM_BOOST = 0;
+    ubParm_PARM_OT1   = 0;
+    ubParm_PARM_UT1   = 0;
+    ubParm_PARM_OT2   = 0;
+    ubParm_PARM_UT2   = 0;
+    uwParm_POS_OT     = 0;
+}
 
 static void timer0_isr()
 {
@@ -545,8 +577,7 @@ static void timer0_isr()
 
 static void Hs2InitVariables()
 {
-    uint8_t* ubPtr;
-    uint8_t  ubCnt;
+    uint8_t ubCnt;
 
     ubMcCycle = MC_CYCLE_BASIC;
     ubMcState = MC_CYCLE_BASIC_LOCKED;
@@ -559,10 +590,8 @@ static void Hs2InitVariables()
     ubTimerFlag        = 0;
 
     ubDIN0_OLD = 0;
-    ubPtr      = &ubParm_CMD0;
-    ubCnt      = 32;
-    while (ubCnt--)
-        *ubPtr++ = 0;
+
+    ResetVariables();
 
     mHS2_CLR_ENABLE_BOOSTER;
     ubParm_PARM_BOOST = 4 * 5;

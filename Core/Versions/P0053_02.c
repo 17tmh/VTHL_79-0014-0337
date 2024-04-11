@@ -166,6 +166,8 @@ static uint8_t  ubDIN0_OLD;
 static uint8_t  ubHS2Flags;
 static uint8_t  ubDilSwitch;
 
+static void ResetVariables();
+
 static void Hs2InitVariables();
 static void Hs2InitParameters();
 static void Hs2ReadDINs();
@@ -178,6 +180,17 @@ static uint8_t SelftestDout014();
 static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
+
+static void ResetVariables()
+{
+    ubParm_MODE       = 0;
+    ubParm_DIN0       = 0;
+    ubParm_DOUT0      = 0;
+    ubParm_BOOSTREQ   = 0;
+    ubParm_PARM_BOOST = 0;
+    uwParm_RAMPOS     = 0;
+    ubDIN0_OLD        = 0;
+}
 
 static void timer0_isr()
 {
@@ -228,9 +241,6 @@ static void timer0_isr()
 
 static void Hs2InitVariables()
 {
-    uint8_t* ubPtr;
-    uint8_t  ubCnt;
-
     ubTimer0           = 0;
     ubTimer1           = 0;
     uwTimer2           = 0;
@@ -239,10 +249,8 @@ static void Hs2InitVariables()
     ubTimerFlag        = 0;
 
     ubDIN0_OLD = 0;
-    ubPtr      = &ubParm_MODE;
-    ubCnt      = HS2_MAX_OBJECTS;
-    while (ubCnt--)
-        *ubPtr++ = 0;
+
+    ResetVariables();
 
     mHS2_CLR_ENABLE_BOOSTER;
     ubParm_PARM_BOOST = 4 * 5;
