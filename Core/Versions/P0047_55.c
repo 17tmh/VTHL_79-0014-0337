@@ -2569,10 +2569,6 @@ void McycleJogStateMachine(uint8_t ubSignal)
     return;
 }
 
-void InitCpu()
-{
-}
-
 static uint8_t Asy232Init(uint8_t ubBaudrate)
 {
     return 0;
@@ -3090,6 +3086,10 @@ static void Task()
 {
     timer0_isr();
     Hs2Adc_Update();
+}
+
+static void InitCpu()
+{
 }
 
 static void local_main()

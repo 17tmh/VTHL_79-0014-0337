@@ -2483,10 +2483,6 @@ static uint8_t Hs2MessageHandler(uint8_t ubSignal)
     return (ubSignal);
 }
 
-static void InitCpu()
-{
-}
-
 static void Selftest()
 {
     while (1)
@@ -2581,6 +2577,10 @@ static void Task()
 {
     timer0_isr();
     Hs2Adc_Update();
+}
+
+static void InitCpu()
+{
 }
 
 static void local_main()

@@ -630,13 +630,13 @@ static uint8_t SelftestDout014()
     return 0;
 }
 
-static void InitCpu()
-{
-}
-
 static void Task()
 {
     timer0_isr();
+}
+
+static void InitCpu()
+{
 }
 
 static void local_main()

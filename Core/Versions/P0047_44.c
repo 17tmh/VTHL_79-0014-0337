@@ -614,10 +614,6 @@ static void timer0_isr()
     }
 }
 
-static void InitCpu()
-{
-}
-
 static void Hs2InitVariables()
 {
     uint8_t* ubPtr;
@@ -2444,6 +2440,10 @@ static void Task()
 {
     timer0_isr();
     Hs2Adc_Update();
+}
+
+static void InitCpu()
+{
 }
 
 static void local_main()
