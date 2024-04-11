@@ -512,7 +512,6 @@ static uint8_t  ubHS2Flags2 = 0;
 static uint8_t  ubDilSwitch;
 static uint16_t uwRS232Data;
 static uint16_t uwRS232Checksum;
-static uint8_t  ubHs2MsgHandlerUbState;
 static uint8_t  ubHomeCounter;
 static uint8_t  ubMcCycle;
 static uint8_t  ubMcState;

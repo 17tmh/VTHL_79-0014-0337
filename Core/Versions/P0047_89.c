@@ -446,9 +446,6 @@ static void McycleStateMachine(uint8_t ubSignal);
 static void McycleBasicStateMachine(uint8_t ubSignal);
 static void McyclePunchStateMachine(uint8_t ubSignal);
 static void McycleFormStateMachine(uint8_t ubSignal);
-static void McycleHomeStateMachine(uint8_t ubSignal);
-static void McycleSeekStateMachine(uint8_t ubSignal);
-static void McycleJogStateMachine(uint8_t ubSignal);
 
 static void    Hs2InitVariables();
 static void    Hs2InitParameters();
@@ -1605,21 +1602,6 @@ static void McycleFormStateMachine(uint8_t ubSignal)
         break;
     }
 
-    return;
-}
-
-static void McycleHomeStateMachine(uint8_t ubSignal)
-{
-    return;
-}
-
-static void McycleSeekStateMachine(uint8_t ubSignal)
-{
-    return;
-}
-
-static void McycleJogStateMachine(uint8_t ubSignal)
-{
     return;
 }
 
