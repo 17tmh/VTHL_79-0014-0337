@@ -2122,6 +2122,12 @@ static void Asy232ComHandler()
     }
 }
 
+static void Task()
+{
+    timer0_isr();
+    Hs2Adc_Update();
+}
+
 static void local_main()
 {
     uint8_t ubSignal;

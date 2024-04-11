@@ -902,6 +902,11 @@ static void InitCpu()
 {
 }
 
+static void Task()
+{
+    timer0_isr();
+}
+
 static void local_main()
 {
     uint8_t ubCount;

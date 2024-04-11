@@ -2416,6 +2416,12 @@ static uint8_t SelftestComRS232()
     return 0;
 }
 
+static void Task()
+{
+    timer0_isr();
+    Hs2Adc_Update();
+}
+
 static void local_main()
 {
     uint8_t ubSignal;
