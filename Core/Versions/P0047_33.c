@@ -2304,6 +2304,15 @@ WarmStart:
         Hs2WriteDOUTs();
         Hs2GenerateBoosterSignal();
     }
+
+    UNUSED(ubTimerBoostLimit);
+    UNUSED(ubParm_res01);
+    UNUSED(ubParm_PARM0);
+    UNUSED(ubParm_res03);
+    UNUSED(ubParm_res04);
+    UNUSED(ubParm_SPC_DAT);
+    UNUSED(ubParm_TIME2);
+    UNUSED(uwParm_POS_OT);
 }
 
 void P0047_33_main()

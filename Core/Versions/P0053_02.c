@@ -842,6 +842,9 @@ static void local_main()
     {
         Selftest();
     }
+
+    UNUSED(ubSignal);
+    UNUSED(ubParm_BOOSTREQ);
 }
 
 void P0053_02_main()

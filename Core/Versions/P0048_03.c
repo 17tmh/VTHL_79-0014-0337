@@ -656,6 +656,8 @@ static void local_main()
     while (1)
     {
     };
+
+    UNUSED(uwParm_RAMPOS);
 }
 
 void P0048_03_main()
