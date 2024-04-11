@@ -1,0 +1,355 @@
+***  Installation Started 02/06/2023 17:41  ***
+Title: CCS C Installation
+Source: \\VBoxSvr\OracleVMs_share\3.179\CCSPCM\PcmUpd.exe
+Made Dir: C:\Program Files (x86)\PICC
+File Copy: C:\Program Files (x86)\PICC\UNWISE.EXE
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: PCM
+RegDB Name: DisplayName
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: C:\PROGRA~2\PICC\UNWISE.EXE C:\PROGRA~2\PICC\INSTALL.LOG
+RegDB Name: UninstallString
+RegDB Root: 2
+File Copy: C:\Program Files (x86)\PICC\Ccsc.exe
+File Copy: C:\Program Files (x86)\PICC\devices.dat
+File Copy: C:\Program Files (x86)\PICC\Default.pjt
+File Copy: C:\Program Files (x86)\PICC\Ccsc.chm
+File Copy: C:\Program Files (x86)\PICC\Readme.txt
+File Copy: C:\Program Files (x86)\PICC\Default.mcp
+Made Dir: C:\Program Files (x86)\PICC\DLL
+File Copy: C:\Program Files (x86)\PICC\DLL\pcm.dll
+Made Dir: C:\Program Files (x86)\PICC\Devices
+File Copy: C:\Program Files (x86)\PICC\Devices\12F629.h
+File Copy: C:\Program Files (x86)\PICC\Devices\12C671.h
+File Copy: C:\Program Files (x86)\PICC\Devices\12C672.h
+File Copy: C:\Program Files (x86)\PICC\Devices\12CE673.h
+File Copy: C:\Program Files (x86)\PICC\Devices\12CE674.h
+File Copy: C:\Program Files (x86)\PICC\Devices\12F675.h
+File Copy: C:\Program Files (x86)\PICC\Devices\14000.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C61.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR62.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C62.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C62A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C62B.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C63.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR63.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C63A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C64.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR64.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C64A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR65.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C65.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C65A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C65B.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C66.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C67.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C70.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C71.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F72.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C72.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR72.h
+File Overwrite: C:\Program Files (x86)\PICC\Devices\16F72.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C72A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C73.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F73.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C73A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C73B.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F74.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C74.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C74A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16LC74B.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C74B.h
+File Overwrite: C:\Program Files (x86)\PICC\Devices\16LC74B.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C76.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F76.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C77.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F77.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F83.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C83.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR83.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F84.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CR84.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C84.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F84A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C84A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16LF84A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F87.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F88.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C432.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C433.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C554.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C558.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C620.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C620A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C621.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C621A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C622.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C622A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CE623.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CE624.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16CE625.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F627.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F627A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F628.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F628A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F630.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C642.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F648A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C662.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F676.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C710.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C711.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C712.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C715.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C716.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C717.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C745.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C765.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C770.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C771.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C773.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C774.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C781.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C782.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F818.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F819.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F870.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F871.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F872.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F873.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F873A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F874.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F874A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F876.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F876A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F877.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16F877A.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C923.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C924.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C925.h
+File Copy: C:\Program Files (x86)\PICC\Devices\16C926.h
+Made Dir: C:\Program Files (x86)\PICC\Drivers
+File Copy: C:\Program Files (x86)\PICC\Drivers\14KCAL.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2401.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2402.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2404.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2408.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\24128.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2416.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\24256.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2432.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\2465.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\25160.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\25320.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\25640.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\25C080.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\68HC68R1.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\68HC68R2.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\74165.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\74595.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\9346.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\9356.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\9356SPI.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\9366.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\AD7715.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\AD8400.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\ADS8320.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\AT25256.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\CE51X.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\CE62X.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\CE67X.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\DS1302.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\DS1621.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\DS1868.C
+Made Dir: C:\Program Files (x86)\PICC\Examples
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_14KAD.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_1920.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_8PIN.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_92LCD.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_AD12.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_EXTEE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_CCP1S.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_CCPMP.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_DPOT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_EXPIO.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_ICD.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_FIXED.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_FLOAT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_FREQC.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_GLINT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_INTEE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_MACRO.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_LCDKB.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_LCDTH.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_LED.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_LOAD.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PULSE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PATG.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PBUSM.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PBUSR.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PGEN.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PSP.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_REACT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PWM.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_RTC.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_RMSDB.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SISR.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_RTCLK.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SINE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SPI.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SLAVE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SPEED.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SQW.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_TGETC.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_SRAM.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_STEP.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_STR.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_STWT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_TANK.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_TEMP.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_TONES.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_TOUCH.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_VOICE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_WAKUP.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_WDT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_X10.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\FLOATEE.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\INPUT.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\ISD4003.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\KBD.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\LCD.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\LTC1298.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\MAX517.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\MCP3208.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\NJU6355.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\PCF8570.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\STDIO.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\TONES.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\TOUCH.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\X10.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_ENCOD.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\SETJMP.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\LIMITS.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\FLOAT.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\LOCALE.H
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_ENCRY.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\ERRNO.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\ASSERT.H
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PBUTT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_MOUSE.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_CUST.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_STISR.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\MEMMGMT.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\CRC.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_CRC.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\AD7705.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_PLL.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\LMX2326.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_EMAIL.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_WEBSV.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\S7600.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\SMTP.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\DS1624.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\DS1631.C
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_usb_hid.c
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_usb_scope.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\USB.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\USBN960X.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\DNS.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\PIC_USB.H
+File Copy: C:\Program Files (x86)\PICC\Drivers\USB.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\USB_DESC.H
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_dnslookup.c
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_EXSIO.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\SC28L19X.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\DS1621M.C
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_logger.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\MAX7300.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\can-18xxx8.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\can-mcp2510.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\can-mcp2510.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\can-18xxx8.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\at29c1024.c
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_malloc.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\RTL8019.C
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_QSORT.C
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_comp.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\lcd420.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\loader.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\stdlibm.h
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_glcd.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\glcd.c
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_ADMM_STATS.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\math.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\adxl210.c
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_CAN.C
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_can_ccs_b.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\25080.c
+File Copy: C:\Program Files (x86)\PICC\Examples\EX_ADMM.C
+File Copy: C:\Program Files (x86)\PICC\Drivers\at2421.c
+File Copy: C:\Program Files (x86)\PICC\Drivers\stdlib.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\stddef.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\string.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\ctype.h
+File Copy: C:\Program Files (x86)\PICC\Drivers\ieeefloat.c
+File Copy: C:\Program Files (x86)\PICC\Examples\ex_dtmf.c
+Shell Link: C:\Users\user01\Desktop\PIC C Compiler.lnk
+Made Dir: C:\Users\user01\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PIC-C
+Shell Link: C:\Users\user01\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PIC-C\PIC C Help.lnk
+Shell Link: C:\Users\user01\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PIC-C\Compiler Version.lnk
+Shell Link: C:\Users\user01\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PIC-C\Suported Devices.lnk
+RegDB Key: SOFTWARE\CCS, Inc.\CCSWatch
+RegDB Val: C:\PROGRA~2\PICC\DLL\CCSWatch.dll
+RegDB Name: FullName
+RegDB Root: 2
+RegDB Key: SOFTWARE\CCS, Inc.\PCW
+RegDB Val: C:\PROGRA~2\PICC
+RegDB Name: InstallDir
+RegDB Root: 2
+RegDB Key: SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\PCW.EXE
+RegDB Val: C:\PROGRA~2\PICC\PCW.EXE
+RegDB Root: 2
+RegDB Key: SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\CCSC.EXE
+RegDB Val: C:\PROGRA~2\PICC\CCSC.EXE
+RegDB Root: 2
+Delete in-use files: On
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: 3
+RegDB Name: DisplayVersion
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: http://www.ccsinfo.com/techsupport.html
+RegDB Name: HelpLink
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: 262-797-0455 x32
+RegDB Name: HelpTelephone
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: Custom Computer Services, Inc.
+RegDB Name: Publisher
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: http://www.ccsinfo.com/techsupport.html
+RegDB Name: URLInfoAbout
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\PCM
+RegDB Val: C:\PROGRA~2\PICC\Ccsc.exe,-0
+RegDB Name: DisplayIcon
+RegDB Root: 2
+User Rights: Admin
+***  Installation Started 02/06/2023 17:41  ***
+Title: CCS C Compiler Plug-In for MPLAB 6 Installation
+Source: \\VBoxSvr\OracleVMs_share\3.179\CCSPCM\mplab6.exe
+File Overwrite: C:\Program Files (x86)\PICC\UNWISE.EXE
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\CCS C Compiler Plug-In for MPLAB 6
+RegDB Val: CCS C Compiler Plug-In for MPLAB 6
+RegDB Name: DisplayName
+RegDB Root: 2
+RegDB Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\CCS C Compiler Plug-In for MPLAB 6
+RegDB Val: C:\PROGRA~2\PICC\UNWISE.EXE C:\PROGRA~2\PICC\INSTALL.LOG
+RegDB Name: UninstallString
+RegDB Root: 2
+File Copy: C:\Program Files (x86)\PICC\Suite_CCSPic.dll
+Self-Register: C:\Program Files (x86)\PICC\Suite_CCSPic.dll
