@@ -1,6 +1,6 @@
 #include "Error.h"
 #include "stm32g0xx_hal.h"
-#include "assert.h"
+#include <assert.h>
 
 /**
  * @brief  This function is executed in case of error occurrence.
@@ -9,7 +9,7 @@
 void Error_Handler(void)
 {
     /* User can add his own implementation to report the HAL error return state */
-	assert(false);
+    assert(false);
 }
 
 #ifdef USE_FULL_ASSERT
@@ -22,9 +22,9 @@ void Error_Handler(void)
  */
 void assert_failed(uint8_t* file, uint32_t line)
 {
-	UNUSED(file);
-	UNUSED(line);
-	assert(false);
+    UNUSED(file);
+    UNUSED(line);
+    assert(false);
     /* USER CODE BEGIN 6 */
     /* User can add his own implementation to report the file name and line number,
        ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
