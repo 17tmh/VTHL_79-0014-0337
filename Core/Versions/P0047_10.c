@@ -458,8 +458,7 @@ static uint8_t ubHS2Flags2 = 0;
 static uint8_t ubMcCycle;
 static uint8_t ubMcState;
 
-static uint8_t Asy232Init(uint8_t ubBaudrate);
-static void    Asy232ComHandler();
+static void Asy232ComHandler();
 
 static void InitCpu();
 
@@ -494,11 +493,6 @@ static uint8_t SelftestDout014();
 static uint8_t SelftestDout235();
 static uint8_t SelftestDout67Ana0();
 static uint8_t SelftestComRS232();
-
-static uint8_t Asy232Init(uint8_t ubBaudrate)
-{
-    return 0;
-}
 
 static void Asy232ComHandler()
 {
@@ -2028,6 +2022,7 @@ static void McycleFormStateMachine(uint8_t ubSignal)
 
 static void McycleHomeStateMachine(uint8_t ubSignal)
 {
+    UNUSED(ubSignal);
     switch (ubMcState)
     {
     case MC_CYCLE_HOME_START:
@@ -2453,7 +2448,6 @@ WarmStart:
     InitCpu();
     Hs2InitVariables();
     Hs2MessageHandler(1);
-    Asy232Init(ASY_BAUD_9600_8_20MHZ);
     Hs2ReadDINs();
     if (objDir.ubParm_MODE == 0x0F)
         Selftest();

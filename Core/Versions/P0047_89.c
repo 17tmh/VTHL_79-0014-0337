@@ -439,8 +439,7 @@ static uint8_t ubDIN0_OLD;
 static uint8_t ubHS2Flags  = 0;
 static uint8_t ubDilSwitch = 0;
 
-static uint8_t Asy232Init(uint8_t ubBaudrate);
-static void    Asy232ComHandler();
+static void Asy232ComHandler();
 
 static void McycleStateMachine(uint8_t ubSignal);
 static void McycleBasicStateMachine(uint8_t ubSignal);
@@ -461,18 +460,12 @@ static uint8_t Hs2ParameterCheck();
 static void    Hs2ParmSet1();
 static void    Hs2ParmSet2();
 
-static void Selftest();
-
+static void    Selftest();
 static uint8_t SelftestBoost01();
-
 static uint8_t SelftestBoost23();
-
 static uint8_t SelftestDout014();
-
 static uint8_t SelftestDout235();
-
 static uint8_t SelftestDout67Ana0();
-
 static uint8_t SelftestComRS232();
 
 static void timer0_isr()
@@ -2066,11 +2059,6 @@ static uint8_t SendAndReceiveByte(uint8_t data)
     return 0;
 }
 
-static uint8_t Asy232Init(uint8_t ubBaudrate)
-{
-    return 0;
-}
-
 static void Asy232ComHandler()
 {
     if (Hs2Rs232_RxGotOverrun())
@@ -2157,7 +2145,6 @@ static void local_main()
 WarmStart:
     InitCpu();
     Hs2InitVariables();
-    Asy232Init(ASY_BAUD_9600_8_20MHZ);
     Hs2ReadDINs();
     if (objDir.ubParm_MODE == 0x0F)
         Selftest();

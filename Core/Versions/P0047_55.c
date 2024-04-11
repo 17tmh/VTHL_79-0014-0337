@@ -443,63 +443,37 @@ static uint8_t ubHS2Flags  = 0;
 static uint8_t ubHS2Flags2 = 0;
 static uint8_t ubDilSwitch = 0;
 
-static uint8_t Asy232Init(uint8_t ubBaudrate);
-static void    Asy232ComHandler();
+static void Asy232ComHandler();
 
-void McycleStateMachine(uint8_t ubSignal);
+static void McycleStateMachine(uint8_t ubSignal);
+static void McycleBasicStateMachine(uint8_t ubSignal);
+static void McyclePunchStateMachine(uint8_t ubSignal);
+static void McycleFormStateMachine(uint8_t ubSignal);
+static void McycleHomeStateMachine(uint8_t ubSignal);
+static void McycleSeekStateMachine(uint8_t ubSignal);
+static void McycleJogStateMachine(uint8_t ubSignal);
 
-void McycleBasicStateMachine(uint8_t ubSignal);
-
-void McyclePunchStateMachine(uint8_t ubSignal);
-
-void McycleFormStateMachine(uint8_t ubSignal);
-
-void McycleHomeStateMachine(uint8_t ubSignal);
-
-void McycleSeekStateMachine(uint8_t ubSignal);
-
-void McycleJogStateMachine(uint8_t ubSignal);
-
-static void Hs2InitVariables();
-
-static void Hs2InitParameters();
-
+static void    Hs2InitVariables();
+static void    Hs2InitParameters();
 static uint8_t Hs2MessageHandler(uint8_t);
-
 static uint8_t Hs2WriteData();
-
 static uint8_t Hs2ReadData();
-
-static void Hs2GenerateBoosterSignal();
-
-static void Hs2ReadDINs();
-
-static void Hs2WriteDOUTs();
-
-static void Hs2ReadAIN0();
-
+static void    Hs2GenerateBoosterSignal();
+static void    Hs2ReadDINs();
+static void    Hs2WriteDOUTs();
+static void    Hs2ReadAIN0();
 static uint8_t Hs2GetSignal();
-
 static uint8_t Hs2ParameterCheck();
+static void    Hs2ParmSet1();
+static void    Hs2ParmSet2();
+static void    Hs2ParmSet3();
 
-static void Hs2ParmSet1();
-
-static void Hs2ParmSet2();
-
-static void Hs2ParmSet3();
-
-static void Selftest();
-
+static void    Selftest();
 static uint8_t SelftestBoost01();
-
 static uint8_t SelftestBoost23();
-
 static uint8_t SelftestDout014();
-
 static uint8_t SelftestDout235();
-
 static uint8_t SelftestDout67Ana0();
-
 static uint8_t SelftestComRS232();
 
 static void timer0_isr()
@@ -1176,7 +1150,7 @@ static uint8_t Hs2ParameterCheck()
  *********************************************************************
  */
 
-void McycleStateMachine(uint8_t ubSignal)
+static void McycleStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal)
     {
@@ -1252,7 +1226,7 @@ void McycleStateMachine(uint8_t ubSignal)
     return;
 }
 
-void McycleBasicStateMachine(uint8_t ubSignal)
+static void McycleBasicStateMachine(uint8_t ubSignal)
 {
     uint8_t ubTmp1, ubTmp2;
 
@@ -1429,7 +1403,7 @@ void McycleBasicStateMachine(uint8_t ubSignal)
     return;
 }
 
-void McyclePunchStateMachine(uint8_t ubSignal)
+static void McyclePunchStateMachine(uint8_t ubSignal)
 {
     static uint8_t ubBoostTimeOld = 0;
 
@@ -1803,7 +1777,7 @@ void McyclePunchStateMachine(uint8_t ubSignal)
     }
 }
 
-void McycleFormStateMachine(uint8_t ubSignal)
+static void McycleFormStateMachine(uint8_t ubSignal)
 {
     static uint8_t ubBoostTimeOld = 0;
 
@@ -2131,8 +2105,9 @@ void McycleFormStateMachine(uint8_t ubSignal)
     }
 }
 
-void McycleHomeStateMachine(uint8_t ubSignal)
+static void McycleHomeStateMachine(uint8_t ubSignal)
 {
+    UNUSED(ubSignal);
     if (mHS2_GET_HS2_FLAG_ECO_POTI)
     {
         switch (ubMcState)
@@ -2324,7 +2299,7 @@ void McycleHomeStateMachine(uint8_t ubSignal)
     }
 }
 
-void McycleSeekStateMachine(uint8_t ubSignal)
+static void McycleSeekStateMachine(uint8_t ubSignal)
 {
     static uint8_t ubCounter = 0;
     uint8_t        ubTmp;
@@ -2510,7 +2485,7 @@ void McycleSeekStateMachine(uint8_t ubSignal)
     return;
 }
 
-void McycleJogStateMachine(uint8_t ubSignal)
+static void McycleJogStateMachine(uint8_t ubSignal)
 {
     switch (ubSignal)
     {
@@ -2567,11 +2542,6 @@ void McycleJogStateMachine(uint8_t ubSignal)
         break;
     }
     return;
-}
-
-static uint8_t Asy232Init(uint8_t ubBaudrate)
-{
-    return 0;
 }
 
 static void Asy232ComHandler()
@@ -3121,7 +3091,6 @@ static void local_main()
 WarmStart:
     InitCpu();
     Hs2InitVariables();
-    Asy232Init(ASY_BAUD_9600_8_20MHZ);
     Hs2ReadDINs();
 
     if (objDir.ubParm_MODE == 0x0F)
