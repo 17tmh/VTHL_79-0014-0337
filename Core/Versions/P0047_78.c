@@ -2581,6 +2581,27 @@ static void Task()
 
 static void InitCpu()
 {
+    Hs2DIn_Init();
+
+    Hs2DipSwitch_Init();
+
+    Hs2DOut_Init();
+    Hs2DOut_Reset();
+
+    Hs2BoostOut_Init();
+    Hs2BoostOut_Reset();
+
+    Hs2TaskHelper_Stop();
+    Hs2TaskHelper_DeInit();
+
+    Hs2Rs232_DeInit();
+    Hs2Rs232_Init();
+
+    Hs2Adc_DeInit();
+    Hs2Adc_Init();
+
+    Hs2TaskHelper_Init();
+    Hs2TaskHelper_Start(Task);
 }
 
 static void local_main()
