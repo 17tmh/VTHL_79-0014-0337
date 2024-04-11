@@ -849,4 +849,5 @@ static void local_main()
 
 void P0053_02_main()
 {
+    local_main();
 }

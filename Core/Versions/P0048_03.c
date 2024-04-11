@@ -662,4 +662,5 @@ static void local_main()
 
 void P0048_03_main()
 {
+    local_main();
 }

@@ -2317,4 +2317,5 @@ WarmStart:
 
 void P0047_33_main()
 {
+    local_main();
 }

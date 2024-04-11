@@ -930,4 +930,5 @@ static void local_main()
 
 void P0048_25_main()
 {
+    local_main();
 }
