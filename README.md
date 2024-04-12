@@ -49,8 +49,12 @@
 	- For different value, e.g. 4: `make -j all HS2_FW_VERSION=3`
   - For release build, append `RELEASE=1` as well
   - Use script `MakeAllVersions.ps1` to build all firmwares in one go (with or without `-ReleaseSwitch`)
-  - In Eclipse: Use defined *Build Targets* (green circle) and corresponding *Debug Configurations*
-
+  - In Eclipse: Use defined *Build Targets* (green circle) and corresponding *Debug Configurations* for flashing/debugging
+    - Check out `pics/HS2-A3_with_Debugger_via_SWD-Adapter.jpg` to see how to connect JLing (mind coloring of the SWD-cable)
+- Purpose of `config_filter_eclipse_env_hash.ps1`:
+  - Eclipse regularly updates the file `.settings/language.settings.xml` which is sort of a bug and should be ignored.
+  - Therefore, change the local git settings once by running `config_filter_eclipse_env_hash.ps1` when the file appears as changed
+  - Upon staging the file, the configured filter is activated, so that the file should immediatly disappear from the staged-list
 
 ## ADC
 
