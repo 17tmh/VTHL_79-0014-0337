@@ -39,7 +39,7 @@ else
     $(error Unsupported HS2_FW_VERSION: $(HS2_FW_VERSION))
 endif
 
-TARGET := $(BUILDFOLDER)/Hs2A3_$(TARGET)
+TARGET := $(BUILDFOLDER)/HS2A3_$(TARGET)
 
 $(info TARGET: $(TARGET))
 
