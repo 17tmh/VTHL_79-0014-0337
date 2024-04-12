@@ -67,19 +67,17 @@
 - `Core/P0048_xx_alt/`: The alternative (_alt) versions of P0048-25 and P0048-03, based on an abstraction of the booster logic
 - `Core/`: Basic things like main, partly inserted by STM32CubeIDE and later adapted; the testing module
 
+## Transparent porting process
+
+- As mentioned above, the repository contains the firmwares for HS2-A2 as well.
+- 
+
 ## ADC
 
 - Extensive tests have shown that the use of DMA leads to voltage changes on the analog input pins. 
 - ADC results are correct with respect to the input pins, but incorrect with respect to the analog input pins of the HS2
 - It looks like the analog input circuit is unsuitable for this application
 - Solution: Do not use DMA!
-
-## TEST-Pins
-
-- Since no external oscillator is used, wires can be soldered to the dedicated pads. See pictures in directory `TestPins/`
-  - test_pin0  = PF0
-  - test_pin1  = PF1
-  - Note: Configuration of TEST0 and TEST1 is not part of the configuration in `HS2_A3_Firmware.ioc`
 
 ## Stopwatch
 
