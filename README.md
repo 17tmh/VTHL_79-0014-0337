@@ -69,7 +69,7 @@
 
 ## Transparent porting process
 
-- As mentioned above, the repository contains the firmwares for HS2-A2 as well.
+- As mentioned above, the repository contains the firmwares for HS2-A2 as well, in `HS2_A2/`
 - 
 
 ## ADC
