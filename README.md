@@ -66,11 +66,69 @@
 - `Core/Versions/`: A single module for each ported firmware (from HS2-A2 to HS2-A3)
 - `Core/P0048_xx_alt/`: The alternative (_alt) versions of P0048-25 and P0048-03, based on an abstraction of the booster logic
 - `Core/`: Basic things like main, partly inserted by STM32CubeIDE and later adapted; the testing module
+- `STM32G030C8TX_FLASH.ld`: Linker script, slightly modified to complie without warning with gcc 13.2.1
 
 ## Transparent porting process
 
 - As mentioned above, the repository contains the firmwares for HS2-A2 as well, in `HS2_A2/`
-- 
+- Steps of the porting process
+  - Collecting source code of firmwares to port
+  - Compiling it to check binary identity with once created hex-files
+  - Refactoring the source code for easy porting wile staying binary identical.
+    - In particular, this involved moving all the code into a single file (per firmware)
+  - Writing a script `HS2_A2/replace.ps1` to document further changes to the code
+  - Using the code that results after executing the script ...
+    - porting starts at branch `longlived/PortingFirmware_Start`
+	- porting ends at branch `longlived/PortingFirmware_End`
+
+### asdf
+
+
+- Projekt-Datei öffnen (.mcp : MPLAB IDE Project File)
+
+- Zwei Möglichkeiten
+  - Quellcode-Datei hinzufügen
+  - Direkt hex-file importieren  
+
+
+
+
+## Build
+- Compiler:
+  - CCS 3.179
+  - Path: `$env:PORTABLEAPPS\PIC_Compiler_CCS_3.179\Ccsc.exe`
+- Default compiler options with MPLAB 8.92 (replace `main-file.c`):
+  `Ccsc.exe main-file.c +FM +DF +LN +T -A +M +Z +Y=9 +EA`
+- From docs:
+  - `+FM`: Select PCM (14 bit)
+  - `+DF`: COFF Debug file
+  - `+LNxxx`: Normal list file (The xxx in the following are optional.  If included it sets the file extension.)
+  - `+T`: Create call tree (.TRE)
+  - `-A`: Do not generate a statistics file
+  - `+M`: Generate a symbol file (.SYM)
+  - `+Z`: Keep scratch files on disk after compile
+  - `+Y=9`: Optimization level x (0-9) (In docs: `+Yx`, 0=Low, 9=High)
+  - `+EA`: Show all error messages and all warnings
+
+## MPLAB IDE v8.92
+
+- Start Program
+- Create and build project
+  - Project -> Project Wizard
+  - Device = PIC16F877
+  - Check "Show all installed toolsuits"
+  - Select Active Toolsuite = CCS C Compiler ...
+  - Check the executable location
+  - Create Project File in code directory
+  - Add the main source file (now or later)
+  - Build with button "Build All"
+- Flash
+  - Make Sure Microchip MPLAB ICD 2 is connected
+  - Programmer -> Select Programmer -> MPLAB ICD 2
+  - Click Red/Blue button "Reset and connect to ICD"
+  - Afterwards, use buttons to the left for erasing/flashing etc.
+
+
 
 ## ADC
 
