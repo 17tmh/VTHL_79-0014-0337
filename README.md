@@ -53,8 +53,19 @@
     - Check out `pics/HS2-A3_with_Debugger_via_SWD-Adapter.jpg` to see how to connect JLing (mind coloring of the SWD-cable)
 - Purpose of `config_filter_eclipse_env_hash.ps1`:
   - Eclipse regularly updates the file `.settings/language.settings.xml` which is sort of a bug and should be ignored.
-  - Therefore, change the local git settings by running one `config_filter_eclipse_env_hash.ps1` (**run with PowerShell Core, not not Windows PowerShell since the script is UTF8-encoded**) when the file appears as changed
+  - Therefore, change the local git settings by running one `config_filter_eclipse_env_hash.ps1` (**run in PowerShell Core, not in Windows PowerShell since the script is UTF8-encoded!**) when the file appears as changed
   - Upon staging the file, the configured filter is activated, so that the file should immediatly disappear from the staged-list
+
+## Source code organisation
+
+- `Drivers/`: HAL-drivers from STM/CMSIS (inserted by STM32CubeIDE, never changed)
+- `Core/Startup/`: Startup code (inserted by STM32CubeIDE, never changed)
+- `Core/HS2_A3/`: Drivers for interacting with hardware of HS2-A3, based on HAL-drivers
+- `Core/Utils/`: Hardware-independent utilities, partly unused
+- `Core/Adapters/`: Hardware-dependent stuff
+- `Core/Versions/`: A single module for each ported firmware (from HS2-A2 to HS2-A3)
+- `Core/P0048_xx_alt/`: The alternative (_alt) versions of P0048-25 and P0048-03, based on an abstraction of the booster logic
+- `Core/`: Basic things like main, partly inserted by STM32CubeIDE and later adapted; the testing module
 
 ## ADC
 
