@@ -105,6 +105,8 @@
 
 ## Testing
 
+### ...in the lab
+
 - Use firmware `HS2A3_Testing` (`HS2_FW_VERSION = 0`) for testing HS2-A3 hardware features.
   - It also makes it possible to convert the HS2-A3 into a Fanuc controller. See pictures in `Doc/Fanuc` for the setup.
 - Scripts in `Rs232WithPython` allow to communicate with HS-A3 via H+L protocol, if implemented in firmware.
@@ -112,6 +114,26 @@
   - Run `read_objDir.py <COMx>` to read the entire object directory.
   - Run `read_adc.py <COMx> -m` to poll ADC (rampos) and show values in a plot.
 - See `Doc/HS2-A3_vs_HS2-A2_PunchComparison` for detailed punch comparison between HS2-A3 and HS2-A2.
+
+### ...in production using HS2A3_P0053-02
+
+- Principally, everything functions as usual (i.e. HS2-A3 with firmware P0053-02), but we've incorporated a bit more feedback for the user.
+- For this purpose, DO6 (X3-9) and DO7 (X3-10) are utilized.
+- **NEW:** Immediately after startup, DO6+DO7 briefly (50ms) blink (=**SuccessSignal**), three times.
+- After that, it begins. As before, depending on the switch position at the start, the tests are run in a continuous loop:
+  - Switch set to E:
+    - SelftestBoost01 (Test1)
+    - SelftestDout014 (Test2)
+    - SelftestBoost23 (Test3)
+    - SelftestDout235 (Test4)
+  - Switch set to F:
+    - All tests mentioned above
+    - SelftestDout67Ana0 (Test5)
+    - SelftestComRS232 (Test6)
+- **NEW:** After each successful sub-test, there's a SuccessSignal (see above) before the next sub-test starts.
+- In the ideal scenario, we let it run for the usual time and then end the successful test.
+- However, if a sub-test fails, DO6+DO7 will blink for a long (500ms) time (=**ErrorSignal**) (also NEW). Then, all outputs are turned off.
+- If the control is encountered in this state, we can switch to a continuous loop with only this sub-test by turning the switch to the corresponding position (1 to 6). By evaluating SuccessSignal or ErrorSignal, it's then easy to determine which sub-test isn't functioning.
 
 ## Further notes
 
