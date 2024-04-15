@@ -103,24 +103,27 @@
     - Afterwards, use buttons to the left for erasing/flashing etc.
   - Use Import... to directly load a hex-file
 
-## ADC
+### Notes
 
-- Extensive tests have shown that the use of DMA leads to voltage changes on the analog input pins. 
-- ADC results are correct with respect to the input pins, but incorrect with respect to the analog input pins of the HS2
-- It looks like the analog input circuit is unsuitable for this application
-- Solution: Do not use DMA!
+#### ADC configuration
 
-## Stopwatch
+- Extensive testing revealed that utilizing DMA induces voltage fluctuations on the analog input pins.
+- While ADC results remain accurate concerning the input pins, discrepancies arise regarding the analog input pins of the HS2.
+- This suggests that the analog input circuit may not be suitable for this particular application.
+- Solution: DMA for ADC not used here!
 
-- Init stopwatch functionality by calling `InitStopWatchHelper()`
-  - Uses `TIM16` for StopwatchCoarse
-  - Uses `TIM17` for StopwatchFine
-  - Note: Configuration of TIM16 and TIM17 is not part of the configuration in `HS2_A3_Firmware.ioc`
+#### Stopwatch module
 
-## Regardin linker warning:
+- Initialize stopwatch functionality by invoking `InitStopWatchHelper()` of `Stopwatches_Init()`
+  - Utilizes `TIM16` for StopwatchCoarse.
+  - Utilizes `TIM17` for StopwatchFine.
+  - Note: The configuration of TIM16 and TIM17 is not integrated into the configuration in `HS2_A3_Firmware.ioc`.
 
-- Probably theres a better solution than using `READONLY` in linker script...
-- Further information:
-  - https://stackoverflow.com/questions/73429929/gnu-linker-elf-has-a-load-segment-with-rwx-permissions-embedded-arm-project
-  - https://wiki.st.com/stm32mcu/wiki/STM32CubeIDE:STM32CubeIDE_errata_1.15.0
-  - https://www.redhat.com/en/blog/linkers-warnings-about-executable-stacks-and-segments
+#### Linker warning `ELF has a LOAD segment with RWX permissions`
+
+- There might be a preferable solution to utilizing `READONLY` in the linker script.
+- Additional resources:
+  - [Stack Overflow Discussion](https://stackoverflow.com/questions/73429929/gnu-linker-elf-has-a-load-segment-with-rwx-permissions-embedded-arm-project)
+  - [STM32CubeIDE Errata](https://wiki.st.com/stm32mcu/wiki/STM32CubeIDE:STM32CubeIDE_errata_1.15.0)
+  - [Red Hat Blog](https://www.redhat.com/en/blog/linkers-warnings-about-executable-stacks-and-segments)
+
