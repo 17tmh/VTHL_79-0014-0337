@@ -2433,7 +2433,7 @@ static uint8_t Hs2MessageHandler(uint8_t ubSignal)
             ubHS2MsgHandlerState = HS2_MSG_CONFIRM;
         }
 
-        else if (uwRS232Data >= HS2_TELE_POS1)
+        else // condition is always true: if (uwRS232Data >= HS2_TELE_POS1)
         {
             objDir.uwParm_POS1 = uwRS232Data - HS2_TELE_POS1;
             if (Hs2ParameterCheck())
@@ -2443,10 +2443,10 @@ static uint8_t Hs2MessageHandler(uint8_t ubSignal)
             ubHS2MsgHandlerState = HS2_MSG_CONFIRM;
         }
 
-        else
-        {
-            ubHS2MsgHandlerState = HS2_MSG_REJECT;
-        }
+        // else
+        // {
+        //     ubHS2MsgHandlerState = HS2_MSG_REJECT;
+        // }
 
         break;
 
