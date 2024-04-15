@@ -1,18 +1,18 @@
-# 79-0014-0337 / ARM Cortex-M0+ STM32G030C8: Firmware for HS2-A3
+# 79-0014-0337 / ARM Cortex-M0+ STM32G030C8: Firmware versions for HS2-A3
 
 ## Introduction
 
-- This repository contains the source code of all firmwares for the HS2-A3 punch controller.
+- This repository contains the source code of all firmware versions for the HS2-A3 punch controller.
 - Each firmware turns HS2-A3 hardware into a different HS2-device.
 - The predecessor of HS2-A3 is/was HS2-A2.
-- All firmwares for HS2-A3 are the result of a porting process from the former hardware platform (HS2-A2) to the current system (HS2-A3).
-- In order to make this process as transparent as possible, this repository also contains the firmwares for HS2-A2.
+- All firmware versions for HS2-A3 are the result of a porting process from the former hardware platform (HS2-A2) to the current system (HS2-A3).
+- In order to make this process as transparent as possible, this repository also contains the firmware versions for HS2-A2.
 
-## Different firmwares for HS2-A3
+## Different firmware versions for HS2-A3
 
 - Depending on the compile macro `HS2_FW_VERSION`, the `makefile` builds a different firmware.
-- As can be seen from the following table, not all firmwares have a direct correspondence to a firmware for HS2-A2.
-- However, for all firmwares commented with **Productive device firmware**, there is a 1:1 correspondence.
+- As can be seen from the following table, not all firmware versions have a direct correspondence to a firmware for HS2-A2.
+- However, for all firmware versions commented with **Productive device firmware**, there is a 1:1 correspondence.
 
 | HS2_FW_VERSION | Firmware for HS2-A2  | Firmware for HS2-A3  | HS2-Device        | Comment                               |
 |----------------|----------------------|----------------------|-------------------|---------------------------------------|
@@ -48,7 +48,7 @@
     - Uses default `HS2_FW_VERSION=0`
 	- For different value, e.g. 4: `make -j all HS2_FW_VERSION=3`
   - For release build, append `RELEASE=1` as well
-  - Use script `MakeAllVersions.ps1` to build all firmwares in one go (with or without `-ReleaseSwitch`)
+  - Use script `MakeAllVersions.ps1` to build all firmware versions in one go (with or without `-ReleaseSwitch`)
   - In Eclipse: Use defined *Build Targets* (green circle) and corresponding *Debug Configurations* for flashing/debugging
     - Check out `Doc/Debugger/HS2-A3_with_Debugger_via_SWD-Adapter.jpg` to see how to connect JLing (mind coloring of the SWD-cable)
 - Purpose of `config_filter_eclipse_env_hash.ps1`:
@@ -70,9 +70,9 @@
 
 ## Transparent porting process
 	
-- As mentioned above, the repository contains the firmwares for HS2-A2 as well, located in the directory `HS2_A2/`.
+- As mentioned above, the repository contains the firmware versions for HS2-A2 as well, located in the directory `HS2_A2/`.
 - Steps of the porting process:
-  1. **Collecting Source Code**: Gather the source code of firmwares to port.
+  1. **Collecting Source Code**: Gather the source code of all firmware versions to port.
   2. **Compilation Check**: Compile (compiler: `tools/PIC_Compiler_CCS_3.179`) to verify binary identity against the once-created hex-files `*_orig.HEX`.
   3. **Refactoring for Porting**: Refactor the source code for easier porting while ensuring binary identity.
      - This involves consolidating all code into a single file per firmware.
@@ -103,7 +103,6 @@
     - Afterwards, use buttons to the left for erasing/flashing etc.
   - Use Import... to directly load a hex-file
 
-
 ## Testing
 
 - Use firmware `HS2A3_Testing` (`HS2_FW_VERSION = 0`) for testing HS2-A3 hardware features.
@@ -114,28 +113,26 @@
   - Run `read_adc.py <COMx> -m` to poll ADC (rampos) and show values in a plot.
 - See `Doc/HS2-A3_vs_HS2-A2_PunchComparison` for detailed punch comparison between HS2-A3 and HS2-A2.
 
+## Further notes
 
-### Further notes
-
-#### ADC configuration
+### ADC configuration
 
 - Extensive testing revealed that utilizing DMA induces voltage fluctuations on the analog input pins.
 - While ADC results remain accurate concerning the input pins, discrepancies arise regarding the analog input pins of the HS2.
 - This suggests that the analog input circuit may not be suitable for this particular application.
 - Solution: DMA for ADC not used here!
 
-#### Stopwatch module
+### Stopwatch module
 
 - Initialize stopwatch functionality by invoking `InitStopWatchHelper()` of `Stopwatches_Init()`
   - Utilizes `TIM16` for StopwatchCoarse.
   - Utilizes `TIM17` for StopwatchFine.
   - Note: The configuration of TIM16 and TIM17 is not integrated into the configuration in `HS2_A3_Firmware.ioc`.
 
-#### Linker warning `ELF has a LOAD segment with RWX permissions`
+### Linker warning `ELF has a LOAD segment with RWX permissions`
 
 - There might be a preferable solution to utilizing `READONLY` in the linker script.
 - Additional resources:
   - [Stack Overflow Discussion](https://stackoverflow.com/questions/73429929/gnu-linker-elf-has-a-load-segment-with-rwx-permissions-embedded-arm-project)
   - [STM32CubeIDE Errata](https://wiki.st.com/stm32mcu/wiki/STM32CubeIDE:STM32CubeIDE_errata_1.15.0)
   - [Red Hat Blog](https://www.redhat.com/en/blog/linkers-warnings-about-executable-stacks-and-segments)
-
