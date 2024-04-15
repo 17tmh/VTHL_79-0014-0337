@@ -1,12 +1,12 @@
 function Compile {
-    param($prog)
+    param($firmware)
     
-    Set-Location "$PSScriptRoot/$prog"
-    $prog_lower = $prog.ToLower()
-    $hex_new = "$prog_lower" + ".HEX"
+    Set-Location "$PSScriptRoot/$firmware"
+    $firmware_lower = $firmware.ToLower()
+    $hex_new = "$firmware_lower" + ".HEX"
     Remove-Item $hex_new 2> $null
-    & ../PIC_Compiler_CCS_3.179/Ccsc.exe "$prog_lower.c" +FM +DF +LN +T -A +M +Z +Y=9 +EA | Write-Host -ForegroundColor Red
-    $hex_old = "$prog_lower" + "_orig.HEX"
+    & ../PIC_Compiler_CCS_3.179/Ccsc.exe "$firmware_lower.c" +FM +DF +LN +T -A +M +Z +Y=9 +EA | Write-Host -ForegroundColor Red
+    $hex_old = "$firmware_lower" + "_orig.HEX"
     $fcOutput = & fc.exe /b $hex_new $hex_old
     
     $fcOutputLines = $fcOutput -split "`n"
@@ -24,7 +24,7 @@ function Compile {
     Set-Location $PSScriptRoot
 }
 
-$programs = @(
+$firmwares = @(
     "P0047-10"
     "P0047-33"
     "P0047-44"
@@ -38,7 +38,7 @@ $programs = @(
 
 Write-Host -ForegroundColor green "Starting build"
 
-foreach ($program in $programs) {
-    Write-Host -ForegroundColor green "Building: $program"
-    Compile $program
+foreach ($firmware in $firmwares) {
+    Write-Host -ForegroundColor green "Building: $firmware"
+    Compile $firmware
 }
