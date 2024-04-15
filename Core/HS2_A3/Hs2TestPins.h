@@ -1,7 +1,7 @@
 /*
 Check out
-pics/TestPins1.png
-pics/TestPins2.png
+Doc/TestPins/TestPins1.png
+Doc/TestPins/TestPins2.png
 to locate the test pins of HS2-A3
 */
 

@@ -48,9 +48,9 @@
     - Uses default `HS2_FW_VERSION=0`
 	- For different value, e.g. 4: `make -j all HS2_FW_VERSION=3`
   - For release build, append `RELEASE=1` as well
-  - Use script `MakeAllVersions.ps1` to build all firmwares in one go (with or without `-ReleaseSwitch`)
+  - Use script `MakeAllVersions.ps1` to build all firmwares in one go (with or without `-ReleaseSwitch`)
   - In Eclipse: Use defined *Build Targets* (green circle) and corresponding *Debug Configurations* for flashing/debugging
-    - Check out `pics/HS2-A3_with_Debugger_via_SWD-Adapter.jpg` to see how to connect JLing (mind coloring of the SWD-cable)
+    - Check out `Doc/Debugger/HS2-A3_with_Debugger_via_SWD-Adapter.jpg` to see how to connect JLing (mind coloring of the SWD-cable)
 - Purpose of `config_filter_eclipse_env_hash.ps1`:
   - Eclipse regularly updates the file `.settings/language.settings.xml` which is sort of a bug and should be ignored.
   - Therefore, change the local git settings by running one `config_filter_eclipse_env_hash.ps1` (**run in PowerShell Core, not in Windows PowerShell since the script is UTF8-encoded!**) when the file appears as changed
@@ -97,7 +97,7 @@
     - Build with button "Build All"
   - Flashing PIC device with firmware:
     - Make Sure Microchip MPLAB ICD 2 is connected (driver comes with the IDE installer)
-	  - see `pics/HS2-A2_with_Debugger_MPLAB-ICD-2.jpg`
+	  - see `Doc/Debugger/HS2-A2_with_Debugger_MPLAB-ICD-2.jpg`
     - Programmer -> Select Programmer -> MPLAB ICD 2
     - Click Red/Blue button "Reset and connect to ICD"
     - Afterwards, use buttons to the left for erasing/flashing etc.
