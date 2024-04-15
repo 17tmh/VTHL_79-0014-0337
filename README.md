@@ -69,17 +69,19 @@
 - `STM32G030C8TX_FLASH.ld`: Linker script, slightly modified to complie without warning with gcc 13.2.1
 
 ## Transparent porting process
-
-- As mentioned above, the repository contains the firmwares for HS2-A2 as well, in directory `HS2_A2/`
-- Steps of the porting process
-  - Collecting source code of firmwares to port
-  - Compiling it to check binary identity with once created hex-files
-  - Refactoring the source code for easy porting wile staying binary identical.
-    - In particular, this involved moving all the code into a single file (per firmware)
-  - Writing a script `HS2_A2/replace.ps1` to document further changes to the code
-  - Using the code that results after executing the script ...
-    - porting starts at branch `longlived/PortingFirmware_Start`
-	- porting ends at branch `longlived/PortingFirmware_End`
+	
+- As mentioned above, the repository contains the firmwares for HS2-A2 as well, located in the directory `HS2_A2/`.
+- Steps of the porting process:
+  1. **Collecting Source Code**: Gather the source code of firmwares to port.
+  2. **Compilation Check**: Compile (compiler: CCS 3.179) to verify binary identity against the once-created hex-files `*_orig.HEX`.
+  3. **Refactoring for Porting**: Refactor the source code for easier porting while ensuring binary identity.
+     - This involves consolidating all code into a single file per firmware.
+     - Compilation and comparison against `*_orig.HEX` can be executed using the script `HS2_A2/build.ps1`.
+  4. **Documentation of Changes**: Write a script `HS2_A2/replace.ps1` to document further changes to the code (while losing compilability).
+  5. **Porting Process**:
+     - Begin porting at branch `longlived/PortingFirmware_Start`.
+     - Complete porting at branch `longlived/PortingFirmware_End`.
+- The original IDE for HS2-A2 is MPLAB v8.92 ()
 
 ### asdf
 
@@ -92,23 +94,6 @@
 
 
 
-
-## Build
-- Compiler:
-  - CCS 3.179
-  - Path: `$env:PORTABLEAPPS\PIC_Compiler_CCS_3.179\Ccsc.exe`
-- Default compiler options with MPLAB 8.92 (replace `main-file.c`):
-  `Ccsc.exe main-file.c +FM +DF +LN +T -A +M +Z +Y=9 +EA`
-- From docs:
-  - `+FM`: Select PCM (14 bit)
-  - `+DF`: COFF Debug file
-  - `+LNxxx`: Normal list file (The xxx in the following are optional.  If included it sets the file extension.)
-  - `+T`: Create call tree (.TRE)
-  - `-A`: Do not generate a statistics file
-  - `+M`: Generate a symbol file (.SYM)
-  - `+Z`: Keep scratch files on disk after compile
-  - `+Y=9`: Optimization level x (0-9) (In docs: `+Yx`, 0=Low, 9=High)
-  - `+EA`: Show all error messages and all warnings
 
 ## MPLAB IDE v8.92
 
