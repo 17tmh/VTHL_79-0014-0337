@@ -103,6 +103,16 @@
     - Afterwards, use buttons to the left for erasing/flashing etc.
   - Use Import... to directly load a hex-file
 
+## Testing
+
+- Use firmware `HS2A3_Testing` (`HS2_FW_VERSION = 0`) for testing HS2-A3 hardware features
+  - It also makes it possible to convert the HS2-A3 into a Fanuc controller. See pictures in `Doc/Fanuc` for the setup.
+- Scipts in `Rs232WithPython` allow to communicate with HS-A3 via H+L protocol, if implemented in firmware.
+  - Create python evnironment with script `CreateEnv.ps1`
+  - Run `read_objDir.py <COMx>` to read the entire object directory
+  - Run `read_adc.py <COMx> -m` to poll ADC (rampos) and show values in a plot
+- See `Doc/HS2-A3_vs_HS2-A2_PunchComparison` for detailed punch comparison between HS2-A3 and HS2-A2
+
 ### Notes
 
 #### ADC configuration

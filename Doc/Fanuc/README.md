@@ -1,0 +1,8 @@
+- Cable connections
+  - REQ: brown
+  - ACK: grey
+  - RS232: black
+- Scope:
+  - REQ: yellow (C1)
+  - ACK: green (C2)
+  - RS232: orange (C3)
