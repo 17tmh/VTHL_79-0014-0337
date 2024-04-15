@@ -73,7 +73,7 @@
 - As mentioned above, the repository contains the firmwares for HS2-A2 as well, located in the directory `HS2_A2/`.
 - Steps of the porting process:
   1. **Collecting Source Code**: Gather the source code of firmwares to port.
-  2. **Compilation Check**: Compile (compiler: CCS 3.179) to verify binary identity against the once-created hex-files `*_orig.HEX`.
+  2. **Compilation Check**: Compile (compiler: `tools/PIC_Compiler_CCS_3.179`) to verify binary identity against the once-created hex-files `*_orig.HEX`.
   3. **Refactoring for Porting**: Refactor the source code for easier porting while ensuring binary identity.
      - This involves consolidating all code into a single file per firmware.
      - Compilation and comparison against `*_orig.HEX` can be executed using the script `HS2_A2/build.ps1`.
@@ -81,7 +81,10 @@
   5. **Porting Process**:
      - Begin porting at branch `longlived/PortingFirmware_Start`.
      - Complete porting at branch `longlived/PortingFirmware_End`.
-- The original IDE for HS2-A2 is MPLAB v8.92 ()
+- The original IDE for HS2-A2 is MPLAB v8.92, available via...
+  - HL-EL: `000_HL\0014\0337\00\IDE\` (extract zip-file and execute `setup.exe`)
+  - download https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem (go to MPLAB IDE Archives and search for `8.92`)
+  - 
 
 ### asdf
 
