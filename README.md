@@ -3,7 +3,7 @@
 ## Introduction
 
 - This repository contains the source code of all firmwares for the HS2-A3 punch controller.
-- Each firmware turns HS2-A3 hardware into a different HS2-device
+- Each firmware turns HS2-A3 hardware into a different HS2-device.
 - The predecessor of HS2-A3 is/was HS2-A2.
 - All firmwares for HS2-A3 are the result of a porting process from the former hardware platform (HS2-A2) to the current system (HS2-A3).
 - In order to make this process as transparent as possible, this repository also contains the firmwares for HS2-A2.
@@ -39,7 +39,7 @@
   - git
   - Segger JLink with corresponding drivers/tools for flashing/debugging
 - IDE integration: Parallel opening in VSCode and Eclipse is recommended:
-  - Open directory in VSCode. Workspace settings in `.vscode\settings.json
+  - Open directory in VSCode. Workspace settings in `.vscode\settings.json`
   - Import project in Eclipse: 
     - Open Eclipse workspace (anywhere)
 	- File -> Import -> Existing Projects into Workspace
@@ -54,7 +54,7 @@
 - Purpose of `config_filter_eclipse_env_hash.ps1`:
   - Eclipse regularly updates the file `.settings/language.settings.xml` which is sort of a bug and should be ignored.
   - Therefore, change the local git settings by running one `config_filter_eclipse_env_hash.ps1` (**run in PowerShell Core, not in Windows PowerShell since the script is UTF8-encoded!**) when the file appears as changed
-  - Upon staging the file, the configured filter is activated, so that the file should immediatly disappear from the staged-list
+  - Upon staging the file, the configured filter is activated, so that the file should immediately disappear from the staged-list
 
 ## Source code organisation
 
@@ -66,7 +66,7 @@
 - `Core/Versions/`: A single module for each ported firmware (from HS2-A2 to HS2-A3)
 - `Core/P0048_xx_alt/`: The alternative (_alt) versions of P0048-25 and P0048-03, based on an abstraction of the booster logic
 - `Core/`: Basic things like main, partly inserted by STM32CubeIDE and later adapted; the testing module
-- `STM32G030C8TX_FLASH.ld`: Linker script, slightly modified to complie without warning with gcc 13.2.1
+- `STM32G030C8TX_FLASH.ld`: Linker script, slightly modified to compile without warning with gcc 13.2.1
 
 ## Transparent porting process
 	
@@ -83,25 +83,26 @@
      - Complete porting at branch `longlived/PortingFirmware_End`.
 - The original IDE for HS2-A2 is MPLAB v8.92, available via...
   - HL-EL: `000_HL\0014\0337\00\IDE\` (extract zip-file and execute `setup.exe`)
-  - download https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem (go to MPLAB IDE Archives and search for `8.92`)-
-- The following steps help you to get started with MPLAB v8.92
+  - download from [MPLAB Ecosystem](https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem) (go to MPLAB IDE Archives and search for `8.92`)
+- The following steps help you to get started with MPLAB v8.92:
   - Start the program
   - Creating and building a firmware project:
     - Project -> Project Wizard
     - Device = PIC16F877 (or adapt)
     - Check "Show all installed toolsuits"
     - Select Active Toolsuite = CCS C Compiler ...
-    - Check the executable location (whereever your repository with the comiler lies)
+    - Check the executable location (wherever your repository with the compiler lies)
     - Create the Project File (.mcp) in the code directory (or somewhere else)
     - Add the main source file (now or later)
     - Build with button "Build All"
   - Flashing PIC device with firmware:
     - Make Sure Microchip MPLAB ICD 2 is connected (driver comes with the IDE installer)
-	  - see `Doc/Debugger/HS2-A2_with_Debugger_MPLAB-ICD-2.jpg`
+      - see `Doc/Debugger/HS2-A2_with_Debugger_MPLAB-ICD-2.jpg`
     - Programmer -> Select Programmer -> MPLAB ICD 2
     - Click Red/Blue button "Reset and connect to ICD"
     - Afterwards, use buttons to the left for erasing/flashing etc.
   - Use Import... to directly load a hex-file
+
 
 ## Testing
 
@@ -113,7 +114,7 @@
   - Run `read_adc.py <COMx> -m` to poll ADC (rampos) and show values in a plot
 - See `Doc/HS2-A3_vs_HS2-A2_PunchComparison` for detailed punch comparison between HS2-A3 and HS2-A2
 
-### Notes
+### Further notes
 
 #### ADC configuration
 
