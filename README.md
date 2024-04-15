@@ -70,7 +70,7 @@
 
 ## Transparent porting process
 
-- As mentioned above, the repository contains the firmwares for HS2-A2 as well, in `HS2_A2/`
+- As mentioned above, the repository contains the firmwares for HS2-A2 as well, in directory `HS2_A2/`
 - Steps of the porting process
   - Collecting source code of firmwares to port
   - Compiling it to check binary identity with once created hex-files
