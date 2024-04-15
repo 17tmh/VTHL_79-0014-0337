@@ -83,40 +83,25 @@
      - Complete porting at branch `longlived/PortingFirmware_End`.
 - The original IDE for HS2-A2 is MPLAB v8.92, available via...
   - HL-EL: `000_HL\0014\0337\00\IDE\` (extract zip-file and execute `setup.exe`)
-  - download https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem (go to MPLAB IDE Archives and search for `8.92`)
-  - 
-
-### asdf
-
-
-- Projekt-Datei öffnen (.mcp : MPLAB IDE Project File)
-
-- Zwei Möglichkeiten
-  - Quellcode-Datei hinzufügen
-  - Direkt hex-file importieren  
-
-
-
-
-## MPLAB IDE v8.92
-
-- Start Program
-- Create and build project
-  - Project -> Project Wizard
-  - Device = PIC16F877
-  - Check "Show all installed toolsuits"
-  - Select Active Toolsuite = CCS C Compiler ...
-  - Check the executable location
-  - Create Project File in code directory
-  - Add the main source file (now or later)
-  - Build with button "Build All"
-- Flash
-  - Make Sure Microchip MPLAB ICD 2 is connected
-  - Programmer -> Select Programmer -> MPLAB ICD 2
-  - Click Red/Blue button "Reset and connect to ICD"
-  - Afterwards, use buttons to the left for erasing/flashing etc.
-
-
+  - download https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem (go to MPLAB IDE Archives and search for `8.92`)-
+- The following steps help you to get started with MPLAB v8.92
+  - Start the program
+  - Creating and building a firmware project:
+    - Project -> Project Wizard
+    - Device = PIC16F877 (or adapt)
+    - Check "Show all installed toolsuits"
+    - Select Active Toolsuite = CCS C Compiler ...
+    - Check the executable location (whereever your repository with the comiler lies)
+    - Create the Project File (.mcp) in the code directory (or somewhere else)
+    - Add the main source file (now or later)
+    - Build with button "Build All"
+  - Flashing PIC device with firmware:
+    - Make Sure Microchip MPLAB ICD 2 is connected (driver comes with the IDE installer)
+	  - see `pics/HS2-A2_with_Debugger_MPLAB-ICD-2.jpg`
+    - Programmer -> Select Programmer -> MPLAB ICD 2
+    - Click Red/Blue button "Reset and connect to ICD"
+    - Afterwards, use buttons to the left for erasing/flashing etc.
+  - Use Import... to directly load a hex-file
 
 ## ADC
 
