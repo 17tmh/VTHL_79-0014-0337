@@ -6,7 +6,7 @@ function Compile {
     $hex_new = "$firmware_lower" + ".HEX"
     Remove-Item $hex_new 2> $null
     # Regarding the hex output file, theses options have the same effect as the default options (see `Ccsc.ex +?`)
-    & ../PIC_Compiler_CCS_3.179/Ccsc.exe "$firmware_lower.c" +FM +DF +LN +T -A +M +Z +Y=9 +EA | Write-Host -ForegroundColor Red
+    & ../tools/PIC_Compiler_CCS_3.179/Ccsc.exe "$firmware_lower.c" +FM +DF +LN +T -A +M +Z +Y=9 +EA | Write-Host -ForegroundColor Red
     $hex_old = "$firmware_lower" + "_orig.HEX"
     $fcOutput = & fc.exe /b $hex_new $hex_old
     
