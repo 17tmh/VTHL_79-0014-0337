@@ -96,7 +96,7 @@
     - Add the main source file (now or later)
     - Build with button "Build All"
   - Flashing PIC device with firmware:
-    - Make Sure Microchip MPLAB ICD 2 is connected (driver comes with the IDE installer)
+    - Make Sure Microchip MPLAB ICD 2 (Debugger) is connected (driver comes with the IDE installer)
       - see `Doc/Debugger/HS2-A2_with_Debugger_MPLAB-ICD-2.jpg`
     - Programmer -> Select Programmer -> MPLAB ICD 2
     - Click Red/Blue button "Reset and connect to ICD"
