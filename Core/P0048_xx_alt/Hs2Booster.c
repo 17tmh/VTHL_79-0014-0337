@@ -62,6 +62,7 @@ void Hs2Booster_Run(BoosterNumber_t number)
         BoosterRun(&booster1);
         BoosterRun(&booster2);
         BoosterRun(&booster3);
+        break;
     default:
         break;
     }
