@@ -81,10 +81,10 @@
   5. **Porting Process**:
      - Begin porting at branch `longlived/PortingFirmware_Start`.
      - Complete porting at branch `longlived/PortingFirmware_End`.
-- The original IDE for HS2-A2 is MPLAB v8.92, available via...
+- The original IDE for HS2-A2 is MPLAB IDE v8.92, available via...
   - HL-EL: `000_HL\0014\0337\00\DEV\IDE\` (extract zip-file and execute `setup.exe`)
   - download from [MPLAB Ecosystem](https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem) (go to MPLAB IDE Archives and search for `8.92`)
-- The following steps help you to get started with MPLAB v8.92:
+- The following steps help you to get started with MPLAB IDE v8.92:
   - Start the program
   - Creating and building a firmware project:
     - Project -> Project Wizard
