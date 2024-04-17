@@ -77,6 +77,7 @@
   3. **Refactoring for Porting**: Refactor the source code for easier porting while ensuring binary identity.
      - This involves consolidating all code into a single file per firmware.
      - Compilation and comparison against `*_orig.HEX` can be executed using the script `HS2_A2/build.ps1`.
+     - Attention! Compiling may fail if the compiler executable is deeply nested within the file system. To resolve this issue, consider relocating your repository to a more accessible location.
   4. **Documentation of Changes**: Write a script `HS2_A2/replace.ps1` to document further changes to the code (while losing compilability).
   5. **Porting Process**:
      - Begin porting at branch `longlived/PortingFirmware_Start`.
