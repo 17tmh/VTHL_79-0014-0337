@@ -118,6 +118,7 @@
 
 ### ...in production using HS2A3_P0053-02
 
+- Test-Hardware: `Doc/ProductionTest_P0053-02/79-3003-0045-00-lpe5.pdf`
 - Principally, everything functions as usual (i.e. HS2-A3 with firmware P0053-02), but we've incorporated a bit more feedback for the user.
 - For this purpose, DO6 (X3-9) and DO7 (X3-10) are utilized.
 - **NEW:** Immediately after startup, DO6+DO7 briefly (50ms) blink (=**SuccessSignal**), three times.
