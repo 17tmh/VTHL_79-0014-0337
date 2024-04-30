@@ -28,13 +28,13 @@ typedef enum Version_t_tag
 {
     HS2A3_Testing = 0,
     P0337_00      = 1,
-    P0337_20      = 2,
-    P0337_40      = 3,
-    P0337_70      = 4,
-    P0337_30      = 5,
-    P0337_60      = 6,
-    P0337_50      = 7,
     P0337_10      = 8,
+    P0337_20      = 2,
+    P0337_30      = 5,
+    P0337_40      = 3,
+    P0337_50      = 7,
+    P0337_60      = 6,
+    P0337_70      = 4,
     P0337_10_alt  = 10, // 4 channel booster with alternative code-design
 } Version_t;
 
