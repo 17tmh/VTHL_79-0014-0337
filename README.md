@@ -17,17 +17,15 @@
 | HS2_FW_VERSION | Firmware for HS2-A2  | Firmware for HS2-A3  | HS2-Device        | Comment                               |
 |----------------|----------------------|----------------------|-------------------|---------------------------------------|
 | 0              |                      | HS2A3_Testing        |                   | For testing/debugging in the lab      |
-| 1              | P0053-02             | HS2A3_P0053-02       |                   | For testing in production             |
-| 2              | P0047-10             | HS2A3_P0047-10       | 79-0000-0007-00   | Productive device firmware            |
-| 3              | P0047-33             | HS2A3_P0047-33       | 79-0000-0007-20   | Productive device firmware            |
-| 4              | P0047-44             | HS2A3_P0047-44       | 79-0000-0007-50   | Productive device firmware            |
-| 5              | P0047-55             | HS2A3_P0047-55       | 79-0000-0007-10   | Productive device firmware            |
-| 6              | P0047-78             | HS2A3_P0047-78       | 79-0000-0007-40   | Productive device firmware            |
-| 7              | P0047-89             | HS2A3_P0047-89       | 79-0000-0007-30   | Productive device firmware            |
-| 8              | P0048-25             | HS2A3_P0048-25       | 79-0000-0006-02   | Productive device firmware            |
-| 9              | P0048-03             | HS2A3_P0048-03       | 79-0000-0006-01   | Productive device firmware            |
-| 10             |                      | HS2A3_P0048-25_alt   |                   | Alternative version to HS2A3_P0048-25 |
-| 11             |                      | HS2A3_P0048-03_alt   |                   | Alternative version to HS2A3_P0048-03 |
+| 1              | P0053-02             | P0337-00             |                   | For testing in production             |
+| 2              | P0047-10             | P0337-20             | 79-0000-0007-00   | Productive device firmware            |
+| 3              | P0047-33             | P0337-40             | 79-0000-0007-20   | Productive device firmware            |
+| 4              | P0047-44             | P0337-70             | 79-0000-0007-50   | Productive device firmware            |
+| 5              | P0047-55             | P0337-30             | 79-0000-0007-10   | Productive device firmware            |
+| 6              | P0047-78             | P0337-60             | 79-0000-0007-40   | Productive device firmware            |
+| 7              | P0047-89             | P0337-50             | 79-0000-0007-30   | Productive device firmware            |
+| 8              | P0048-25             | P0337-10             | 79-0000-0006-02   | Productive device firmware            |
+| 10             |                      | P0337-10_alt         |                   | Alternative version to HS2A3_P0048-25 |
 
 ## Tools and building
 
