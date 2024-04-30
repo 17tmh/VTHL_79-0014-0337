@@ -35,9 +35,7 @@ typedef enum Version_t_tag
     P0047_78     = 6,
     P0047_89     = 7,
     P0048_25     = 8,
-    P0048_03     = 9,
     P0048_25_alt = 10, // 4 channel booster with alternative code-design
-    P0048_03_alt = 11, // 2 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -116,16 +114,8 @@ static void SetVersion()
         VersionMajor = P0048_25_GetVersionMajor();
         VersionMinor = P0048_25_GetVersionMinor();
         break;
-    case P0048_03:
-        Version_main = P0048_03_main;
-        VersionMajor = P0048_03_GetVersionMajor();
-        VersionMinor = P0048_03_GetVersionMinor();
-        break;
     case P0048_25_alt:
         Version_main = P0048_25_main_alt;
-        break;
-    case P0048_03_alt:
-        Version_main = P0048_03_main_alt;
         break;
     default:
         assert(false);
