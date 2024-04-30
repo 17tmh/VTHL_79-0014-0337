@@ -18,14 +18,14 @@
 |----------------|----------------------|----------------------|-------------------|-----------------------------------|
 | 0              |                      | HS2A3_Testing        |                   | For testing/debugging in the lab  |
 | 1              | P0053-02             | P0337-00             |                   | For testing in production         |
-| 8              | P0048-25             | P0337-10             | 79-0000-0006-02   | Productive device firmware        |
-| 2              | P0047-10             | P0337-20             | 79-0000-0007-00   | Productive device firmware        |
-| 5              | P0047-55             | P0337-30             | 79-0000-0007-10   | Productive device firmware        |
-| 3              | P0047-33             | P0337-40             | 79-0000-0007-20   | Productive device firmware        |
-| 7              | P0047-89             | P0337-50             | 79-0000-0007-30   | Productive device firmware        |
-| 6              | P0047-78             | P0337-60             | 79-0000-0007-40   | Productive device firmware        |
-| 4              | P0047-44             | P0337-70             | 79-0000-0007-50   | Productive device firmware        |
-| 10             |                      | P0337-10_alt         |                   | Alternative version to P0337-10   |
+| 2              | P0048-25             | P0337-10             | 79-0000-0006-02   | Productive device firmware        |
+| 3              | P0047-10             | P0337-20             | 79-0000-0007-00   | Productive device firmware        |
+| 4              | P0047-55             | P0337-30             | 79-0000-0007-10   | Productive device firmware        |
+| 5              | P0047-33             | P0337-40             | 79-0000-0007-20   | Productive device firmware        |
+| 6              | P0047-89             | P0337-50             | 79-0000-0007-30   | Productive device firmware        |
+| 7              | P0047-78             | P0337-60             | 79-0000-0007-40   | Productive device firmware        |
+| 8              | P0047-44             | P0337-70             | 79-0000-0007-50   | Productive device firmware        |
+| 9              |                      | P0337-10_alt         |                   | Alternative version to P0337-10   |
 
 ## Tools and building
 
