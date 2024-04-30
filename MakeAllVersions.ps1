@@ -12,9 +12,7 @@ if ($ReleaseSwitch) {
     & make -j all HS2_FW_VERSION=6 RELEASE=1
     & make -j all HS2_FW_VERSION=7 RELEASE=1
     & make -j all HS2_FW_VERSION=8 RELEASE=1
-    & make -j all HS2_FW_VERSION=9 RELEASE=1
     & make -j all HS2_FW_VERSION=10 RELEASE=1
-    & make -j all HS2_FW_VERSION=11 RELEASE=1
 }
 else {
     & make -j all HS2_FW_VERSION=0
@@ -26,8 +24,6 @@ else {
     & make -j all HS2_FW_VERSION=6 
     & make -j all HS2_FW_VERSION=7 
     & make -j all HS2_FW_VERSION=8 
-    & make -j all HS2_FW_VERSION=9 
     & make -j all HS2_FW_VERSION=10 
-    & make -j all HS2_FW_VERSION=11 
 }
 
