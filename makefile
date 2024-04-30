@@ -60,11 +60,11 @@ Core/stm32g0xx_it.c \
 Core/syscalls.c \
 Core/sysmem.c \
 Core/system_stm32g0xx.c \
-Core/Testing.c \
 Core/Utils/float_helper.c \
 Core/Utils/OverUnderFlow.c \
 Core/Utils/stopwatch.c \
 Core/Utils/Stopwatches.c \
+Core/Versions/Testing.c \
 Core/Versions/P0047_10.c \
 Core/Versions/P0047_33.c \
 Core/Versions/P0047_44.c \
