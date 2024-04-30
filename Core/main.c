@@ -26,16 +26,16 @@
 
 typedef enum Version_t_tag
 {
-    Testing      = 0,
-    P0053_02     = 1,
-    P0047_10     = 2,
-    P0047_33     = 3,
-    P0047_44     = 4,
-    P0047_55     = 5,
-    P0047_78     = 6,
-    P0047_89     = 7,
-    P0048_25     = 8,
-    P0048_25_alt = 10, // 4 channel booster with alternative code-design
+    HS2A3_Testing = 0,
+    P0337_00      = 1,
+    P0337_20      = 2,
+    P0337_40      = 3,
+    P0337_70      = 4,
+    P0337_30      = 5,
+    P0337_60      = 6,
+    P0337_50      = 7,
+    P0337_10      = 8,
+    P0337_10_alt  = 10, // 4 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -71,50 +71,50 @@ static void SetVersion()
 {
     switch (HS2_FW_VERSION)
     {
-    case Testing:
+    case HS2A3_Testing:
         Version_main = Testing_main;
         break;
-    case P0053_02:
+    case P0337_00:
         Version_main = P0053_02_main;
         VersionMajor = P0053_02_GetVersionMajor();
         VersionMinor = P0053_02_GetVersionMinor();
         break;
-    case P0047_10:
+    case P0337_20:
         Version_main = P0047_10_main;
         VersionMajor = P0047_10_GetVersionMajor();
         VersionMinor = P0047_10_GetVersionMinor();
         break;
-    case P0047_33:
+    case P0337_40:
         Version_main = P0047_33_main;
         VersionMajor = P0047_33_GetVersionMajor();
         VersionMinor = P0047_33_GetVersionMinor();
         break;
-    case P0047_44:
+    case P0337_70:
         Version_main = P0047_44_main;
         VersionMajor = P0047_44_GetVersionMajor();
         VersionMinor = P0047_44_GetVersionMinor();
         break;
-    case P0047_55:
+    case P0337_30:
         Version_main = P0047_55_main;
         VersionMajor = P0047_55_GetVersionMajor();
         VersionMinor = P0047_55_GetVersionMinor();
         break;
-    case P0047_78:
+    case P0337_60:
         Version_main = P0047_78_main;
         VersionMajor = P0047_78_GetVersionMajor();
         VersionMinor = P0047_78_GetVersionMinor();
         break;
-    case P0047_89:
+    case P0337_50:
         Version_main = P0047_89_main;
         VersionMajor = P0047_89_GetVersionMajor();
         VersionMinor = P0047_89_GetVersionMinor();
         break;
-    case P0048_25:
+    case P0337_10:
         Version_main = P0048_25_main;
         VersionMajor = P0048_25_GetVersionMajor();
         VersionMinor = P0048_25_GetVersionMinor();
         break;
-    case P0048_25_alt:
+    case P0337_10_alt:
         Version_main = P0048_25_main_alt;
         break;
     default:
