@@ -4,7 +4,6 @@
 #include <stdbool.h>
 
 #include "Testing.h"
-
 #include "P0053_02.h"
 #include "P0047_10.h"
 #include "P0047_33.h"
@@ -13,8 +12,6 @@
 #include "P0047_78.h"
 #include "P0047_89.h"
 #include "P0048_25.h"
-#include "P0048_03.h"
-
 #include "P0048_xx_alt.h"
 
 #include "Error.h"
