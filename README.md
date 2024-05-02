@@ -100,6 +100,9 @@
     - Click Red/Blue button "Reset and connect to ICD"
     - Afterwards, use buttons to the left for erasing/flashing etc.
   - Use Import... to directly load a hex-file
+  6. **Versioning**: The final versioning of the firmware took place later resulting in the changes made in between branches
+    - `longlived/Versioning_Start`
+    - `longlived/Versioning_End`
 
 ## Testing
 
