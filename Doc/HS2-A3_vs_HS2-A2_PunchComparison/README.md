@@ -1,7 +1,7 @@
 # 2024-03-19: Vergleich HS2-A3 vs. HS2-A2
 
 - Gerät `79-0000-0007-20`
-- Firmware P0047-33
+- Firmware: P0337-40 / P0047-33
 - Betriebsart 3: Stanzeinheit ECO mit el. OT und el. UT
 
 ## Vergleich 1
