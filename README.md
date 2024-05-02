@@ -8,6 +8,20 @@
 - All firmware versions for HS2-A3 are the result of a porting process from the former hardware platform (HS2-A2) to the current system (HS2-A3).
 - In order to make this process as transparent as possible, this repository also contains the firmware versions for HS2-A2.
 
+## HS2-A3 features
+
+- CPU: STM32G030C8
+  - Architecture: Arm 32-bit Cortex M0
+  - frequency up to 64 MHz
+  - 64 kByte flash memory
+  - 8 kByte RAM
+  - *no* FPU
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32g030c8.html
+- 8 digital outputs, 4 can as booster (100V)
+- 6 digital inputs
+- 4 analog outputs
+- 1 RS232
+ 
 ## Different firmware versions for HS2-A3
 
 - Depending on the compile macro `HS2_FW_VERSION`, the `makefile` builds a different firmware.
