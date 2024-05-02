@@ -12,7 +12,6 @@
 #include "P0337_60.h"
 #include "P0337_50.h"
 #include "P0337_10.h"
-#include "P0048_xx_alt.h"
 
 #include "Error.h"
 #include "stm32g0xx_hal.h"
@@ -32,7 +31,6 @@ typedef enum Version_t_tag
     P0337_50      = 6,
     P0337_60      = 7,
     P0337_70      = 8,
-    P0337_10_alt  = 9, // 4 channel booster with alternative code-design
 } Version_t;
 
 static void SystemClock_Config(void);
@@ -110,9 +108,6 @@ static void SetVersion()
         Version_main = P0337_10_main;
         VersionMajor = P0337_10_GetVersionMajor();
         VersionMinor = P0337_10_GetVersionMinor();
-        break;
-    case P0337_10_alt:
-        Version_main = P0048_25_main_alt;
         break;
     default:
         assert(false);

@@ -25,7 +25,6 @@
 | 6              | P0047-89             | P0337-50             | 79-0000-0007-30   | Productive device firmware        |
 | 7              | P0047-78             | P0337-60             | 79-0000-0007-40   | Productive device firmware        |
 | 8              | P0047-44             | P0337-70             | 79-0000-0007-50   | Productive device firmware        |
-| 9              |                      | P0337-10_alt         |                   | Alternative version to P0337-10   |
 
 ## Tools and building
 
@@ -62,7 +61,7 @@
 - `Core/Utils/`: Hardware-independent utilities, partly unused
 - `Core/Adapters/`: Hardware-dependent stuff
 - `Core/Versions/`: A single module for each ported firmware (from HS2-A2 to HS2-A3)
-- `Core/P0048_xx_alt/`: The alternative (_alt) versions of P0048-25 and P0048-03, based on an abstraction of the booster logic
+- `Core/P0048_xx_alt/`: Alternative (_alt) portations of P0048-25 and P0048-03 based on an abstraction of the booster logic. This solution was abandoned in favour of the porting process described below. P0048-03 was discontinued anyway. However, the code has not been removed and this solution can be tested at any time by using the functions `P0048_25_main_alt` or `P0048_03_main_alt`.
 - `Core/`: Basic things like main, partly inserted by STM32CubeIDE and later adapted; the testing module
 - `STM32G030C8TX_FLASH.ld`: Linker script, slightly modified to compile without warning with gcc 13.2.1
 

@@ -29,8 +29,6 @@ else ifeq ($(HS2_FW_VERSION),7)
 TARGET := P0337-60
 else ifeq ($(HS2_FW_VERSION),8)
 TARGET := P0337-70
-else ifeq ($(HS2_FW_VERSION),9)
-TARGET := P0337-10_alt
 else
     $(error Unsupported HS2_FW_VERSION: $(HS2_FW_VERSION))
 endif
