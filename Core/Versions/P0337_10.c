@@ -16,12 +16,12 @@
 #define HS2A3_FW_VERSION_MAJOR 37 // actually 337, but does not fit in uint8_t
 #define HS2A3_FW_VERSION_MINOR 10
 
-uint8_t P0048_25_GetVersionMajor()
+uint8_t P0337_10_GetVersionMajor()
 {
     return HS2A2_FW_VERSION_MAJOR;
 }
 
-uint8_t P0048_25_GetVersionMinor()
+uint8_t P0337_10_GetVersionMinor()
 {
     return HS2A2_FW_VERSION_MINOR;
 }
@@ -954,7 +954,7 @@ static void local_main()
     UNUSED(uwParm_RAMPOS);
 }
 
-void P0048_25_main()
+void P0337_10_main()
 {
     local_main();
 }

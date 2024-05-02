@@ -15,12 +15,12 @@
 #define HS2A2_FW_VERSION_MAJOR 53
 #define HS2A2_FW_VERSION_MINOR 02
 
-uint8_t P0053_02_GetVersionMajor()
+uint8_t P0337_00_GetVersionMajor()
 {
     return HS2A2_FW_VERSION_MAJOR;
 }
 
-uint8_t P0053_02_GetVersionMinor()
+uint8_t P0337_00_GetVersionMinor()
 {
     return HS2A2_FW_VERSION_MINOR;
 }
@@ -893,7 +893,7 @@ static void local_main()
     UNUSED(ubParm_BOOSTREQ);
 }
 
-void P0053_02_main()
+void P0337_00_main()
 {
     local_main();
 }

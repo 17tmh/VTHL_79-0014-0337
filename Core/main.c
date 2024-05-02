@@ -72,44 +72,44 @@ static void SetVersion()
         Version_main = Testing_main;
         break;
     case P0337_00:
-        Version_main = P0053_02_main;
-        VersionMajor = P0053_02_GetVersionMajor();
-        VersionMinor = P0053_02_GetVersionMinor();
+        Version_main = P0337_00_main;
+        VersionMajor = P0337_00_GetVersionMajor();
+        VersionMinor = P0337_00_GetVersionMinor();
         break;
     case P0337_20:
-        Version_main = P0047_10_main;
-        VersionMajor = P0047_10_GetVersionMajor();
-        VersionMinor = P0047_10_GetVersionMinor();
+        Version_main = P0337_20_main;
+        VersionMajor = P0337_20_GetVersionMajor();
+        VersionMinor = P0337_20_GetVersionMinor();
         break;
     case P0337_40:
-        Version_main = P0047_33_main;
-        VersionMajor = P0047_33_GetVersionMajor();
-        VersionMinor = P0047_33_GetVersionMinor();
+        Version_main = P0337_40_main;
+        VersionMajor = P0337_40_GetVersionMajor();
+        VersionMinor = P0337_40_GetVersionMinor();
         break;
     case P0337_70:
-        Version_main = P0047_44_main;
-        VersionMajor = P0047_44_GetVersionMajor();
-        VersionMinor = P0047_44_GetVersionMinor();
+        Version_main = P0337_70_main;
+        VersionMajor = P0337_70_GetVersionMajor();
+        VersionMinor = P0337_70_GetVersionMinor();
         break;
     case P0337_30:
-        Version_main = P0047_55_main;
-        VersionMajor = P0047_55_GetVersionMajor();
-        VersionMinor = P0047_55_GetVersionMinor();
+        Version_main = P0337_30_main;
+        VersionMajor = P0337_30_GetVersionMajor();
+        VersionMinor = P0337_30_GetVersionMinor();
         break;
     case P0337_60:
-        Version_main = P0047_78_main;
-        VersionMajor = P0047_78_GetVersionMajor();
-        VersionMinor = P0047_78_GetVersionMinor();
+        Version_main = P0337_60_main;
+        VersionMajor = P0337_60_GetVersionMajor();
+        VersionMinor = P0337_60_GetVersionMinor();
         break;
     case P0337_50:
-        Version_main = P0047_89_main;
-        VersionMajor = P0047_89_GetVersionMajor();
-        VersionMinor = P0047_89_GetVersionMinor();
+        Version_main = P0337_50_main;
+        VersionMajor = P0337_50_GetVersionMajor();
+        VersionMinor = P0337_50_GetVersionMinor();
         break;
     case P0337_10:
-        Version_main = P0048_25_main;
-        VersionMajor = P0048_25_GetVersionMajor();
-        VersionMinor = P0048_25_GetVersionMinor();
+        Version_main = P0337_10_main;
+        VersionMajor = P0337_10_GetVersionMajor();
+        VersionMinor = P0337_10_GetVersionMinor();
         break;
     case P0337_10_alt:
         Version_main = P0048_25_main_alt;

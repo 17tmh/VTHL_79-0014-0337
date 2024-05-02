@@ -18,11 +18,11 @@
 #define HS2A3_FW_VERSION_MAJOR 37 // actually 337, but does not fit in uint8_t
 #define HS2A3_FW_VERSION_MINOR 40
 
-uint8_t P0047_33_GetVersionMajor()
+uint8_t P0337_40_GetVersionMajor()
 {
     return HS2A2_FW_VERSION_MAJOR;
 }
-uint8_t P0047_33_GetVersionMinor()
+uint8_t P0337_40_GetVersionMinor()
 {
     return HS2A2_FW_VERSION_MINOR;
 }
@@ -2374,7 +2374,7 @@ WarmStart:
     UNUSED(uwParm_POS_OT);
 }
 
-void P0047_33_main()
+void P0337_40_main()
 {
     local_main();
 }

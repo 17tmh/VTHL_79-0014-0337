@@ -1,10 +1,10 @@
-#ifndef P0047_44_H_
-#define P0047_44_H_
+#ifndef P0337_70_H_
+#define P0337_70_H_
 
 #include <stdint.h>
 
-uint8_t P0047_44_GetVersionMajor();
-uint8_t P0047_44_GetVersionMinor();
-void    P0047_44_main();
+uint8_t P0337_70_GetVersionMajor();
+uint8_t P0337_70_GetVersionMinor();
+void    P0337_70_main();
 
-#endif /* P0047_44_H_ */
+#endif /* P0337_70_H_ */
