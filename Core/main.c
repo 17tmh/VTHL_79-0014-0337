@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#include "Testing.h"
+#include "HS2A3_Testing.h"
 #include "P0337_00.h"
 #include "P0337_10.h"
 #include "P0337_20.h"
@@ -67,7 +67,7 @@ static void SetVersion()
     switch (HS2_FW_VERSION)
     {
     case HS2A3_Testing:
-        Version_main = Testing_main;
+        Version_main = HS2A3_Testing_main;
         break;
     case P0337_00:
         Version_main = P0337_00_main;

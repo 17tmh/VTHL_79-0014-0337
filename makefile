@@ -62,7 +62,7 @@ Core/Utils/float_helper.c \
 Core/Utils/OverUnderFlow.c \
 Core/Utils/stopwatch.c \
 Core/Utils/Stopwatches.c \
-Core/Versions/Testing.c \
+Core/Versions/HS2A3_Testing.c \
 Core/Versions/P0337_00.c \
 Core/Versions/P0337_10.c \
 Core/Versions/P0337_20.c \

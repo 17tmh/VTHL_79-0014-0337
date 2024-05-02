@@ -1,6 +1,6 @@
-#ifndef TESTING_H_
-#define TESTING_H_
+#ifndef HS2A3_TESTING_H_
+#define HS2A3_TESTING_H_
 
-void Testing_main();
+void HS2A3_Testing_main();
 
-#endif /* TESTING_H_ */
+#endif /* HS2A3_TESTING_H_ */

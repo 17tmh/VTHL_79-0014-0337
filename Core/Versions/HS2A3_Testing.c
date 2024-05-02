@@ -1,4 +1,4 @@
-#include "Testing.h"
+#include "HS2A3_Testing.h"
 #include "Hs2DOut.h"
 #include "Hs2DIn.h"
 #include "Hs2DipSwitsch.h"
@@ -70,7 +70,7 @@ static void        REQ_SET();
 static void        REQ_RESET();
 static bool        ACK_GET();
 
-void Testing_main()
+void HS2A3_Testing_main()
 {
     Init();
 
