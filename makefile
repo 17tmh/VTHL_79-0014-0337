@@ -71,7 +71,6 @@ Core/Versions/P0047_44.c \
 Core/Versions/P0047_55.c \
 Core/Versions/P0047_78.c \
 Core/Versions/P0047_89.c \
-Core/Versions/P0048_03.c \
 Core/Versions/P0048_25.c \
 Core/Versions/P0053_02.c \
 Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal.c \
