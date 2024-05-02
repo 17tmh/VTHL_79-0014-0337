@@ -1,5 +1,10 @@
 # HS2-A3
 
+## Branch `longlived/2024-02-15_Versuch_Stefan_Faass`
+
+- Binary: `longlived_2024-02-15_Versuch_Stefan_Faass.hex`
+- For building and debugging, import project into STMCubeIDE
+
 ## Debug configuration
 
 - STM32CubeIDE:
