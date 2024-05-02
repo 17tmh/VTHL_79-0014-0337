@@ -69,7 +69,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=0" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=0 (HS2A3_Testing)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=0</buildTarget>
@@ -77,7 +77,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=1" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=1 (P0337-00)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=1</buildTarget>
@@ -85,7 +85,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=2" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=2 (P0337-10)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=2</buildTarget>
@@ -93,7 +93,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=3" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=3 (P0337-20)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=3</buildTarget>
@@ -101,7 +101,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=4" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=4 (P0337-30)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=4</buildTarget>
@@ -109,7 +109,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=5" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=5 (P0337-40)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=5</buildTarget>
@@ -117,7 +117,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=6" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=6 (P0337-50)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=6</buildTarget>
@@ -125,7 +125,7 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=7" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=7 (P0337-60)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=7</buildTarget>
@@ -133,34 +133,10 @@
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
 			</target>
-			<target name="make -j all HS2_FW_VERSION=8" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+			<target name="make -j all HS2_FW_VERSION=8 (P0337-70)" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
 				<buildArguments>-j</buildArguments>
 				<buildTarget>all HS2_FW_VERSION=8</buildTarget>
-				<stopOnError>true</stopOnError>
-				<useDefaultCommand>false</useDefaultCommand>
-				<runAllBuilders>true</runAllBuilders>
-			</target>
-			<target name="make -j all HS2_FW_VERSION=9" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
-				<buildCommand>make</buildCommand>
-				<buildArguments>-j</buildArguments>
-				<buildTarget>all HS2_FW_VERSION=9</buildTarget>
-				<stopOnError>true</stopOnError>
-				<useDefaultCommand>false</useDefaultCommand>
-				<runAllBuilders>true</runAllBuilders>
-			</target>
-			<target name="make -j all HS2_FW_VERSION=10" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
-				<buildCommand>make</buildCommand>
-				<buildArguments>-j</buildArguments>
-				<buildTarget>all HS2_FW_VERSION=10</buildTarget>
-				<stopOnError>true</stopOnError>
-				<useDefaultCommand>false</useDefaultCommand>
-				<runAllBuilders>true</runAllBuilders>
-			</target>
-			<target name="make -j all HS2_FW_VERSION=11" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
-				<buildCommand>make</buildCommand>
-				<buildArguments>-j</buildArguments>
-				<buildTarget>all HS2_FW_VERSION=11</buildTarget>
 				<stopOnError>true</stopOnError>
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
@@ -182,7 +158,6 @@
 			<target name="powershell.exe -File MakeAllVersions.ps1 -ReleaseSwitch" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>powershell.exe</buildCommand>
 				<buildArguments>-File MakeAllVersions.ps1 -ReleaseSwitch</buildArguments>
-				<buildTarget/>
 				<stopOnError>true</stopOnError>
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
