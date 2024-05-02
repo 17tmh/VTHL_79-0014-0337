@@ -15,6 +15,9 @@
 #define HS2A2_FW_VERSION_MAJOR 47
 #define HS2A2_FW_VERSION_MINOR 89
 
+#define HS2_FW_VERSION_MAJOR 37 // actually 337, but does not fit in uint8_t
+#define HS2_FW_VERSION_MINOR 50
+
 uint8_t P0047_89_GetVersionMajor()
 {
     return HS2A2_FW_VERSION_MAJOR;
