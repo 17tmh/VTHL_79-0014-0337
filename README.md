@@ -40,6 +40,13 @@
 | 7              | P0047-78             | P0337-60             | 79-0000-0007-40   | Productive device firmware        |
 | 8              | P0047-44             | P0337-70             | 79-0000-0007-50   | Productive device firmware        |
 
+## Repository branches
+
+- `main`: Current state of development
+- `release/Vxxx`: release branch including binaries (*.elf, *.hex, *.map) where xxx = 001, 002, 003 ...
+- `longlived/*`: general longliving branches
+- `longlived/versions/*`: mainly intermediate statuses for porting individual versions
+
 ## Tools and building
 
 - Tools
@@ -154,11 +161,12 @@
 ## Updating
 
 - Increment the trailing 2-digit number of the updated version(s)
+- Create a new release branch with incremented 3-digit number
 - Update this README.md accordingly
 - In HL-EL (79-0014-0337-xx)
   - Update the data sheet in `DOC` (for checksums, use `GetHexChecksums.py`)
   - Update the doc ref in `DOC` (for checksums, use `GetHexChecksums.py`)
-  - Copy binaries to the correct location 
+  - Copy release-binaries to the correct location 
 
 ## Further notes
 
