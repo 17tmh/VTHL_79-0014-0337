@@ -12,17 +12,17 @@
 #include <stdbool.h>
 #include "stm32g0xx_hal.h"
 
-#define HS2_FW_VERSION_MAJOR 53
-#define HS2_FW_VERSION_MINOR 02
+#define HS2A2_FW_VERSION_MAJOR 53
+#define HS2A2_FW_VERSION_MINOR 02
 
 uint8_t P0053_02_GetVersionMajor()
 {
-    return HS2_FW_VERSION_MAJOR;
+    return HS2A2_FW_VERSION_MAJOR;
 }
 
 uint8_t P0053_02_GetVersionMinor()
 {
-    return HS2_FW_VERSION_MINOR;
+    return HS2A2_FW_VERSION_MINOR;
 }
 
 #define mTIMER_GET_TMR0RUN (ubTimerFlag & 0x01)

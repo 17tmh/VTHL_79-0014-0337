@@ -12,16 +12,16 @@
 #include <stdbool.h>
 #include "stm32g0xx_hal.h"
 
-#define HS2_FW_VERSION_MAJOR 47
-#define HS2_FW_VERSION_MINOR 89
+#define HS2A2_FW_VERSION_MAJOR 47
+#define HS2A2_FW_VERSION_MINOR 89
 
 uint8_t P0047_89_GetVersionMajor()
 {
-    return HS2_FW_VERSION_MAJOR;
+    return HS2A2_FW_VERSION_MAJOR;
 }
 uint8_t P0047_89_GetVersionMinor()
 {
-    return HS2_FW_VERSION_MINOR;
+    return HS2A2_FW_VERSION_MINOR;
 }
 
 #define ASY_BAUD_1200_8_20MHZ  0
@@ -761,12 +761,12 @@ static uint8_t Hs2MessageHandler(uint8_t ubNewState)
                         {
                         case HS2_CMD_GETDA_FWREV_MIN:
 
-                            objDir.ubParm_SPC_DAT = HS2_FW_VERSION_MINOR;
+                            objDir.ubParm_SPC_DAT = HS2A2_FW_VERSION_MINOR;
                             break;
 
                         case HS2_CMD_GETDA_FWREV_MAJ:
 
-                            objDir.ubParm_SPC_DAT = HS2_FW_VERSION_MAJOR;
+                            objDir.ubParm_SPC_DAT = HS2A2_FW_VERSION_MAJOR;
                             break;
 
                         default:
