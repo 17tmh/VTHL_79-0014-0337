@@ -151,6 +151,15 @@
 - However, if a sub-test fails, DO6+DO7 will blink for a long (500ms) time (=**ErrorSignal**) (also NEW). Then, all outputs are turned off.
 - If the control is encountered in this state, we can switch to a continuous loop with only this sub-test by turning the switch to the corresponding position (1 to 6). By evaluating SuccessSignal or ErrorSignal, it's then easy to determine which sub-test isn't functioning.
 
+## Updating
+
+- Increment the trailing 2-digit number of the updated version(s)
+- Update this README.md accordingly
+- In HL-EL (79-0014-0337-xx)
+  - Update the data sheet in `DOC` (for checksums, use `GetHexChecksums.py`)
+  - Update the doc ref in `DOC` (for checksums, use `GetHexChecksums.py`)
+  - Copy binaries to the correct location 
+
 ## Further notes
 
 ### ADC configuration
