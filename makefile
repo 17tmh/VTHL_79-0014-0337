@@ -124,12 +124,6 @@ DEBUG = -g3
 OPTIMIZATION = -O0
 LDSCRIPT = STM32G030C8TX_FLASH.ld
 
-ifeq ($(RELEASE),1)
-DEFINES += -DNDEBUG
-undefine DEBUG
-OPTIMIZATION = -O2
-endif
-
 # Make BIN-File
 $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $< $@

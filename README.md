@@ -65,8 +65,8 @@
   - `make -j all`
     - Uses default `HS2_FW_VERSION=0`
 	- For different value, e.g. 4: `make -j all HS2_FW_VERSION=3`
-  - For release build, append `RELEASE=1` as well
-  - Use script `MakeAllVersions.ps1` to build all firmware versions in one go (with or without `-ReleaseSwitch`)
+  - Note: There is no option for a release build, as the code is adapted for optimisations (empty while loops are optimised away). 
+  - Use script `MakeAllVersions.ps1` to build all firmware versions in one go.
   - In Eclipse: Use defined *Build Targets* (green circle) and corresponding *Debug Configurations* for flashing/debugging
     - Check out `Doc/Debugger/HS2-A3_with_Debugger_via_SWD-Adapter.jpg` to see how to connect JLing (mind coloring of the SWD-cable)
 - Purpose of `config_filter_eclipse_env_hash.ps1`:

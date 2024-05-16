@@ -55,7 +55,6 @@
 		<buildTargets>
 			<target name="make --version" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
-				<buildArguments/>
 				<buildTarget>--version</buildTarget>
 				<stopOnError>true</stopOnError>
 				<useDefaultCommand>false</useDefaultCommand>
@@ -63,7 +62,6 @@
 			</target>
 			<target name="arm-none-eabi-gcc --version" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>arm-none-eabi-gcc</buildCommand>
-				<buildArguments/>
 				<buildTarget>--version</buildTarget>
 				<stopOnError>true</stopOnError>
 				<useDefaultCommand>false</useDefaultCommand>
@@ -150,14 +148,8 @@
 			</target>
 			<target name="make clean" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
 				<buildCommand>make</buildCommand>
+				<buildArguments/>
 				<buildTarget>clean</buildTarget>
-				<stopOnError>true</stopOnError>
-				<useDefaultCommand>false</useDefaultCommand>
-				<runAllBuilders>true</runAllBuilders>
-			</target>
-			<target name="powershell.exe -File MakeAllVersions.ps1 -ReleaseSwitch" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
-				<buildCommand>powershell.exe</buildCommand>
-				<buildArguments>-File MakeAllVersions.ps1 -ReleaseSwitch</buildArguments>
 				<stopOnError>true</stopOnError>
 				<useDefaultCommand>false</useDefaultCommand>
 				<runAllBuilders>true</runAllBuilders>
