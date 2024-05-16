@@ -184,6 +184,7 @@ static uint8_t SelftestComRS232();
 static void SuccessSignal();
 static void ErrorSignal();
 static bool ExecuteTest(uint8_t (*test)());
+static void DoubleHs2ReadDINs();
 
 static void ResetVariables()
 {
@@ -398,7 +399,8 @@ static void Selftest()
     }
     while (1)
     {
-        Hs2ReadDINs();
+        DoubleHs2ReadDINs();
+
         switch (ubDilSwitch)
         {
         case 1:
@@ -429,6 +431,21 @@ static void Selftest()
             break;
         }
     }
+}
+
+static void DoubleHs2ReadDINs()
+{
+    uint8_t first;
+    uint8_t second;
+
+    do
+    {
+        Hs2ReadDINs();
+        first = ubDilSwitch;
+        HAL_Delay(50);
+        Hs2ReadDINs();
+        second = ubDilSwitch;
+    } while (first != second);
 }
 
 static bool ExecuteTest(uint8_t (*test)())
