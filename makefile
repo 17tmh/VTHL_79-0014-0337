@@ -124,10 +124,6 @@ DEBUG = -g3
 OPTIMIZATION = -O0
 LDSCRIPT = STM32G030C8TX_FLASH.ld
 
-# Make BIN-File
-$(TARGET).bin: $(TARGET).elf
-	$(OBJCOPY) -O binary $< $@
-
 # Make HEX-File
 $(TARGET).hex: $(TARGET).elf
 	$(OBJCOPY) -O ihex --set-start 0x8000000 $< $@
@@ -155,7 +151,7 @@ $(BUILDFOLDER)/%.o: %.s
 $(C_DEPENDENCIES):
 	@echo "Dependency file $@ will be created as a side-effect of compilation."
 
-all: $(TARGET).elf $(TARGET).hex $(TARGET).bin size
+all: $(TARGET).elf $(TARGET).hex size
 
 clean:
 	rm -dfr $(BUILDFOLDER)
