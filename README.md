@@ -141,8 +141,8 @@
 
 - Test-Hardware: `Doc/ProductionTest_P0337-00/79-3003-0045-00-lpe5.pdf`
 - Principally, everything functions as usual (i.e. compared to an HS2-A2 with firmware P0053-02), but we've incorporated a bit more feedback for the user.
-- For this purpose, DO6 (X3-9) and DO7 (X3-10) are utilized.
-- **NEW:** Immediately after startup, DO6+DO7 briefly (50ms) blink (=**SuccessSignal**), three times.
+- For this purpose, DO5 (X2-5) is utilized.
+- **NEW:** Immediately after startup, DO5 briefly (50ms) blinks (=**SuccessSignal**), three times.
 - After that, it begins. As before, depending on the switch position at the start, the tests are run in a continuous loop:
   - Switch set to E:
     - SelftestBoost01 (Test1)
@@ -155,7 +155,7 @@
     - SelftestComRS232 (Test6)
 - **NEW:** After each successful sub-test, there's a SuccessSignal (see above) before the next sub-test starts.
 - In the ideal scenario, we let it run for the usual time and then end the successful test.
-- However, if a sub-test fails, DO6+DO7 will blink for a long (500ms) time (=**ErrorSignal**) (also NEW). Then, all outputs are turned off.
+- However, if a sub-test fails, DO5 blinks for a long (500ms) time (=**ErrorSignal**) (also NEW). Then, all outputs are turned off.
 - If the control is encountered in this state, we can switch to a continuous loop with only this sub-test by turning the switch to the corresponding position (1 to 6). By evaluating SuccessSignal or ErrorSignal, it's then easy to determine which sub-test isn't functioning.
 
 ## Updating

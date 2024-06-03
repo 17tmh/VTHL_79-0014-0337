@@ -833,21 +833,17 @@ static uint8_t SendAndReceiveByte(uint8_t data)
 
 static void SuccessSignal()
 {
-    Hs2DOut_DOUT6_SET();
-    Hs2DOut_DOUT7_SET();
+    Hs2DOut_DOUT5_SET();
     HAL_Delay(50);
-    Hs2DOut_DOUT6_RESET();
-    Hs2DOut_DOUT7_RESET();
+    Hs2DOut_DOUT5_RESET();
     HAL_Delay(50);
 }
 
 static void ErrorSignal()
 {
-    Hs2DOut_DOUT6_SET();
-    Hs2DOut_DOUT7_SET();
+    Hs2DOut_DOUT5_SET();
     HAL_Delay(500);
-    Hs2DOut_DOUT6_RESET();
-    Hs2DOut_DOUT7_RESET();
+    Hs2DOut_DOUT5_RESET();
     HAL_Delay(500);
 }
 
